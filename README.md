@@ -1,7 +1,7 @@
-# CheckMa: 함께 만드는 글, 함께 읽는 글
+# Mongeul: 함께 만드는 글, 함께 읽는 글
 
 ## ✨ 프로젝트 개요
-**CheckMa**는 실시간 릴레이 소설, 투표 기반 스토리 발전, 일일 백일장 등 다양한 글쓰기와 독서 활동을 즐길 수 있는 플랫폼입니다. 사용자는 AI의 도움을 받아 글을 작성하고, 다른 사람들과 함께 이야기를 만들어나갈 수 있습니다.
+**Mongeul**는 실시간 릴레이 소설, 투표 기반 스토리 발전, 일일 백일장 등 다양한 글쓰기와 독서 활동을 즐길 수 있는 플랫폼입니다. 사용자는 AI의 도움을 받아 글을 작성하고, 다른 사람들과 함께 이야기를 만들어나갈 수 있습니다.
 
 ## 🎯 주요 기능
 
@@ -25,11 +25,22 @@
 ## 🏗️ 프로젝트 구조
 
 ```plaintext
-📂 CheckMa
+📂 Mongeul
 ├── 📁 frontend/               # 프론트엔드: React 기반 UI 코드
 │   ├── 📁 public/             # 정적 파일
 │   ├── 📁 src/                # React 컴포넌트와 페이지
-│   └── package.json           # 프론트엔드 의존성 및 스크립트
+│   │   ├ 📁 components/.      # 재사용 가능한 UI 컴포넌트
+│   │   ├ 📁 assets/           # 이미지, 폰트, 동영상 등 정적 리소스
+│   │   ├ 📁 hooks/            # 커스텀 훅 및 React 훅
+│   │   ├ 📁 pages/            # 개별 페이지 단위 컴포넌트
+│   │   ├ 📁 constants/        # 전역 상수
+│   │   ├ 📁 styles/           # 전역 또는 페이지별 스타일 파일(css)
+│   │   ├ 📁 utils/            # 유틸리티
+│   │   ├ App.js
+│   │   └ index.js
+│   ├── .gitignore
+│.  ├── README.md              # 프로젝트 설명 및 실행 가이드
+│   └── package.json           # 프론트엔드 의존성 및 스크립트.  
 │
 ├── 📁 backend/                # 백엔드: Spring Boot 기반 API 서버
 │   ├── 📁 src/                # 백엔드 소스 코드
@@ -113,9 +124,8 @@
 ---
 
 ## 📆 개발 일정 및 목업
-- **목업**: 현재 준비 중입니다. 곧 공개됩니다! 🎨
-- **기능 확장**: 사용자 피드백을 기반으로 지속적으로 업데이트 예정입니다.
-
+- **목업**: https://www.figma.com/design/jdETmgyjGSXUpMzxKxLRhU/자율?node-id=3-2&t=AysjwK27P0sfxejJ-1
+- **기능 명세서**: https://burly-pirate-cc2.notion.site/2e00e217a012429baab265d05a50175f
 ---
 
 ## 🧑‍💻 팀 구성
