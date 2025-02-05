@@ -11,9 +11,8 @@ const ArticleCard = ({
   linesToShow = 2, // 본문 최대 표시 줄 수 (넘으면 잘림)
   width = "400px",
 }) => {
-  // 글꼴 크기 및 줄 간격을 사용하여 최소 높이 계산
-  const fontSize = 13; // 제목+본문 font 크기 px
-  const lineHeight = 1.4; // 글자 간격 비율
+  const fontSize = 13; // px
+  const lineHeight = 1.4; // 줄 간격 비율
   const minHeight = `${fontSize * lineHeight * linesToShow}px`; // 최소 높이 계산
 
   return (
@@ -31,7 +30,7 @@ const ArticleCard = ({
       {/* 제목 영역 */}
       <h2
         style={{
-          fontSize: `${fontSize}px`,
+          fontSize: "13px",
           margin: "0 0 12px 0",
           color: "#333",
           textAlign: "left",
@@ -47,12 +46,13 @@ const ArticleCard = ({
           lineHeight,
           color: "#333",
           textAlign: "left",
-          display: "-webkit-box", // 줄 수 제한과 함께 동작
-          WebkitBoxOrient: "vertical", // -webkit-line-clamp는 수직 정렬(vertical)에서만 동작
-          WebkitLineClamp: linesToShow,
-          overflow: "hidden", // 글자 수 넘으면 hidden
-          marginBottom: "12px",
-          minHeight, // 줄 수를 유지하기 위한 최소 높이
+          minHeight, // 최소 높이 설정 (줄 수에 맞게 자동 조절)
+          overflow: "hidden", // 넘치는 내용 숨김
+          display: "-webkit-box",
+          WebkitBoxOrient: "vertical",
+          WebkitLineClamp: linesToShow, // 최대 표시 줄 수
+          wordBreak: "break-word", // 긴 단어 줄바꿈
+          margin: "0 0 6px 0",
         }}
       >
         {content}
