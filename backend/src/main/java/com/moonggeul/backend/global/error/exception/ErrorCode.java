@@ -19,6 +19,9 @@ public enum ErrorCode {
     /* 403 UNAUTHORIZED : 인가되지 않은 사용자 */
     REGISTER_EXPIRED_TOKEN(HttpStatus.FORBIDDEN.value(),"refreshToken 만료."),
 
+    /* 404 NOT_FOUND : Resource를 찾을 수 없음 */
+    USER_NOT_FOUND(404, "사용자를 찾을 수 없습니다."),
+
     /* 500 */
     INTERNAL_SERVER_ERROR(500,"서버 에러"),
     NO_SUCH_PUBLIC_KEY(500, " kid 값이 일치하는 데이터가 없습니다."),
