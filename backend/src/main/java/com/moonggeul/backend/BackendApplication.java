@@ -10,7 +10,6 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @EnableJpaAuditing
 @EnableScheduling
 @SpringBootApplication
-@ConfigurationPropertiesScan
 public class BackendApplication {
 
 	public static void main(String[] args) {
