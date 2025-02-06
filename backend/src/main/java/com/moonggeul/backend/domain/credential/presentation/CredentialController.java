@@ -1,5 +1,7 @@
 package com.moonggeul.backend.domain.credential.presentation;
 
+import com.moonggeul.backend.domain.credential.presentation.dto.request.OauthCodeRequest;
+import com.moonggeul.backend.domain.credential.presentation.dto.response.AfterOauthResponse;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.OauthLoginLinkResponse;
 import com.moonggeul.backend.domain.credential.service.CredentialService;
 import com.moonggeul.backend.domain.credential.service.OauthProvider;
@@ -18,6 +20,12 @@ public class CredentialController {
     @GetMapping("/oauth/link/kakao")
     public OauthLoginLinkResponse getKakaoOauthLink() {
         return new OauthLoginLinkResponse(credentialService.getOauthLink(OauthProvider.KAKAO));
+    }
+
+    @GetMapping("/oauth/kakao")
+    public AfterOauthResponse kakaoAuth(OauthCodeRequest oauthCodeRequest) {
+        log.info("code = {}",oauthCodeRequest.getCode());
+        return credentialService.getTokenToCode(OauthProvider.KAKAO, oauthCodeRequest.getCode());
     }
 
 }
