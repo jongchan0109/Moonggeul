@@ -108,5 +108,9 @@ public class JwtTokenProvider {
                 .compact();
     }
 
+    public Long getRefreshTokenTTlSecond() {
+        return jwtProperties.getRefreshExp();
+    }
+
 
 }
