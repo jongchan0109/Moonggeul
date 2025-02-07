@@ -1,8 +1,11 @@
 package com.moonggeul.backend.global.api.client;
 
+import com.moonggeul.backend.global.api.dto.OIDCKeysResponse;
 import com.moonggeul.backend.global.api.dto.OauthTokenResponse;
 import feign.Headers;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 @FeignClient(name = "GoogleAuthClient", url = "https://www.googleapis.com/oauth2")
@@ -16,5 +19,9 @@ public interface GoogleAuthClient {
             @PathVariable("REDIRECT_URI") String redirectUri,
             @PathVariable("CODE") String code,
             @PathVariable("CLIENT_SECRET") String client_secret);
+
+    @Cacheable(cacheNames = "GoogleOICD", cacheManager = "oidcKeyCacheManager")
+    @GetMapping("/v3/certs")
+    OIDCKeysResponse getGoogleOIDCOpenKeys();
 }
 
