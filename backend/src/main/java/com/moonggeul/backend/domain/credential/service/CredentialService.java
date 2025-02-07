@@ -1,16 +1,21 @@
 package com.moonggeul.backend.domain.credential.service;
 
+import com.moonggeul.backend.domain.credential.domain.RefreshTokenRedisEntity;
+import com.moonggeul.backend.domain.credential.domain.repository.RefreshTokenRedisEntityRepository;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.AfterOauthResponse;
+import com.moonggeul.backend.domain.credential.presentation.dto.response.AuthTokensResponse;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.CheckRegisteredResponse;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.OauthTokenInfoDto;
 import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.domain.user.domain.repository.UserRepository;
+import com.moonggeul.backend.global.security.JwtTokenProvider;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 @AllArgsConstructor
@@ -20,6 +25,8 @@ public class CredentialService {
 
     private final OauthFactory oauthFactory;
     private final UserRepository userRepository;
+    private final JwtTokenProvider jwtTokenProvider;
+    private final RefreshTokenRedisEntityRepository refreshTokenRedisEntityRepository;
 
     @Transactional(readOnly = true)
     public String getOauthLink(OauthProvider oauthProvider) {
@@ -48,6 +55,19 @@ public class CredentialService {
                 userRepository.findByOauthIdAndOauthProvider(
                         oidcDecodePayload.getSub(), oauthProvider.getValue());
         return user.isEmpty();
+    }
+
+    private String generateRefreshToken(Long userId) {
+        String refreshToken = jwtTokenProvider.generateRefreshToken(userId);
+        Long tokenExpiredAt = jwtTokenProvider.getRefreshTokenTTlSecond();
+        RefreshTokenRedisEntity build =
+                RefreshTokenRedisEntity.builder()
+                        .id(userId.toString())
+                        .refreshTokenTtl(tokenExpiredAt)
+                        .refreshToken(refreshToken)
+                        .build();
+        refreshTokenRedisEntityRepository.save(build);
+        return refreshToken;
     }
 
 }
