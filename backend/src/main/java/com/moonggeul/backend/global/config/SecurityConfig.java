@@ -35,8 +35,7 @@ public class SecurityConfig {
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
                 .authorizeHttpRequests((registry) ->
-                        registry.requestMatchers("/").permitAll()
-                                .anyRequest().authenticated()
+                        registry.anyRequest().permitAll()
                 );
 
         return http.build();
