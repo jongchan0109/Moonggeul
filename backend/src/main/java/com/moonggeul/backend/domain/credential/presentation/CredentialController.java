@@ -2,6 +2,7 @@ package com.moonggeul.backend.domain.credential.presentation;
 
 import com.moonggeul.backend.domain.credential.presentation.dto.request.OauthCodeRequest;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.AfterOauthResponse;
+import com.moonggeul.backend.domain.credential.presentation.dto.response.CheckRegisteredResponse;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.OauthLoginLinkResponse;
 import com.moonggeul.backend.domain.credential.service.CredentialService;
 import com.moonggeul.backend.domain.credential.service.OauthProvider;
@@ -37,6 +38,14 @@ public class CredentialController {
     public AfterOauthResponse googleAuth(OauthCodeRequest oauthCodeRequest) {
         log.info("code = {}",oauthCodeRequest.getCode());
         return credentialService.getTokenToCode(OauthProvider.GOOGLE, oauthCodeRequest.getCode());
+    }
+
+    @GetMapping("/oauth/valid/register")
+    public CheckRegisteredResponse valid(
+            @RequestParam("idToken") String token,
+            @RequestParam("provider") OauthProvider oauthProvider) {
+        log.info("controller token = {}",token);
+        return credentialService.getUserAvailableRegister(token, oauthProvider);
     }
 
 
