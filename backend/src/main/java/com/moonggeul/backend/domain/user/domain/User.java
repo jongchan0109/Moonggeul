@@ -1,5 +1,6 @@
 package com.moonggeul.backend.domain.user.domain;
 
+import com.moonggeul.backend.domain.user.domain.vo.UserInfoVo;
 import com.moonggeul.backend.global.database.BaseEntity;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
@@ -40,6 +41,18 @@ public class User extends BaseEntity {
         this.oauthProvider = oauthProvider;
         this.oauthId = oauthId;
         this.profileImgUrl = profileImgUrl;
+    }
+
+    public UserInfoVo getUserInfo() {
+        return UserInfoVo.builder()
+            .userId(id)
+            .nickname(nickname)
+            .oauthProvider(oauthProvider)
+            .oauthId(oauthId)
+            .profileImgUrl(profileImgUrl)
+            .createdAt(getCreatedAt())
+            .lastModifiedAt(getLastModifiedAt())
+            .build();
     }
 
 }
