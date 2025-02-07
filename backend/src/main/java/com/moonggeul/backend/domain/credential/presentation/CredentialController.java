@@ -60,5 +60,12 @@ public class CredentialController {
         return credentialService.registerUserByOCIDToken(token, oauthProvider);
     }
 
+    @PostMapping("/login")
+    public AuthTokensResponse loginUser(
+            @RequestParam("idToken") String token,
+            @RequestParam("provider") OauthProvider oauthProvider) {
+        return credentialService.loginUserByOCIDToken(token, oauthProvider);
+    }
+
 
 }
