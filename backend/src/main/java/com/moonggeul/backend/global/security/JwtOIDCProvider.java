@@ -2,6 +2,7 @@ package com.moonggeul.backend.global.security;
 
 import com.moonggeul.backend.global.exception.ExpiredTokenException;
 import com.moonggeul.backend.global.exception.InvalidTokenException;
+import com.moonggeul.backend.global.exception.RSAAlgorithmException;
 import io.jsonwebtoken.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -46,6 +47,22 @@ public class JwtOIDCProvider {
         } catch (ExpiredJwtException e) {
             throw ExpiredTokenException.EXCEPTION;
         } catch (Exception e) {
+            throw InvalidTokenException.EXCEPTION;
+        }
+    }
+
+    public Jws<Claims> getOIDCTokenJws(String token, String modulus, String exponent) {
+        try {
+            return Jwts.parserBuilder()
+                    .setSigningKey(getRSAPublicKey(modulus, exponent))
+                    .build()
+                    .parseClaimsJws(token);
+        } catch (ExpiredJwtException e) {
+            throw ExpiredTokenException.EXCEPTION;
+        } catch (NoSuchAlgorithmException e) {
+            throw RSAAlgorithmException.EXCEPTION;
+        }catch (Exception e) {
+            log.error(e.toString());
             throw InvalidTokenException.EXCEPTION;
         }
     }
