@@ -49,6 +49,39 @@ public class CredentialService {
         return new CheckRegisteredResponse(isRegistered);
     }
 
+    public AuthTokensResponse registerUserByOCIDToken(
+            String token , OauthProvider oauthProvider) {
+
+        log.info("=== register [service]  ===");
+        log.info("token={}", token);
+        OauthStrategy oauthStrategy = oauthFactory.getOauthstrategy(oauthProvider);
+
+        log.info("getOuathStreadgy={}", oauthStrategy.getClass());
+        OIDCDecodePayload oidcDecodePayload = oauthStrategy.getOIDCDecodePayload(token);
+
+        User user =
+                User.builder()
+                        .oauthProvider(oauthProvider.getValue())
+                        .oauthId(oidcDecodePayload.getSub())
+                        .nickname(generateDefaultNickname())
+                        .build();
+        userRepository.save(user);
+
+        String accessToken =
+                jwtTokenProvider.generateAccessToken(user.getId(), user.getAccountRole());
+        String refreshToken = generateRefreshToken(user.getId());
+
+        return AuthTokensResponse.builder()
+                .accessToken(accessToken)
+                .refreshToken(refreshToken)
+                .build();
+    }
+
+    private String generateDefaultNickname() {
+        return "user-" + UUID.randomUUID().toString().substring(0, 8);
+    }
+
+
     private Boolean checkUserCanRegister(
             OIDCDecodePayload oidcDecodePayload, OauthProvider oauthProvider) {
         Optional<User> user =
