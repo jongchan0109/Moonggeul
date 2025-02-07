@@ -28,4 +28,16 @@ public class CredentialController {
         return credentialService.getTokenToCode(OauthProvider.KAKAO, oauthCodeRequest.getCode());
     }
 
+    @GetMapping("/oauth/link/google")
+    public OauthLoginLinkResponse getGoogleOauthLink() {
+        return new OauthLoginLinkResponse(credentialService.getOauthLink(OauthProvider.GOOGLE));
+    }
+
+    @GetMapping("/oauth/google")
+    public AfterOauthResponse googleAuth(OauthCodeRequest oauthCodeRequest) {
+        log.info("code = {}",oauthCodeRequest.getCode());
+        return credentialService.getTokenToCode(OauthProvider.GOOGLE, oauthCodeRequest.getCode());
+    }
+
+
 }
