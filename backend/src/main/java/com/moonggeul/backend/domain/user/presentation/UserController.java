@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.domain.user.presentation.dto.response.UserDetailResponse;
-import com.moonggeul.backend.domain.user.service.UserServiceImpl;
+import com.moonggeul.backend.domain.user.service.UserService;
 import com.moonggeul.backend.global.utils.user.UserUtils;
 
 import lombok.RequiredArgsConstructor;
@@ -17,12 +17,12 @@ import lombok.RequiredArgsConstructor;
 public class UserController {
 
 	private final UserUtils userUtils;
-	private final UserServiceImpl userServiceImpl;
+	private final UserService userService;
 
 	@GetMapping("/my")
 	public UserDetailResponse getMyInfo() {
 		User user = userUtils.getUserFromSecurityContext();
-		return userServiceImpl.getUserInfo(user.getId());
+		return userService.getUserInfo(user.getId());
 	}
 
 }
