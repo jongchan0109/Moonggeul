@@ -29,6 +29,7 @@ public class JwtTokenProvider {
 
     private final JwtProperties jwtProperties;
     private final String ACCESS_TOKEN = "access_token";
+    private final String REFRESH_TOKEN = "refresh_token";
     private final String ROLE = "role";
     private final String TYPE = "type";
     private final String ISSUER = "moonggeul";
@@ -38,6 +39,13 @@ public class JwtTokenProvider {
         final Date accessTokenExpiresIn =
                 new Date(issuedAt.getTime() + jwtProperties.getAccessExp() * 1000);
         return createAccessToken(id, issuedAt, accessTokenExpiresIn, accountRole);
+    }
+
+    public String generateRefreshToken(Long id) {
+        final Date issuedAt = new Date();
+        final Date refreshTokenExpiresIn =
+                new Date(issuedAt.getTime() + jwtProperties.getRefreshExp() * 1000);
+        return createRefreshToken(id, issuedAt, refreshTokenExpiresIn);
     }
 
     public String resolveToken(HttpServletRequest request) {
@@ -87,5 +95,18 @@ public class JwtTokenProvider {
                 .signWith(encodedKey)
                 .compact();
     }
+
+    private String createRefreshToken(Long id, Date issuedAt, Date accessTokenExpiresIn) {
+        final Key encodedKey = getSecretKey();
+        return Jwts.builder()
+                .setIssuer(ISSUER)
+                .setIssuedAt(issuedAt)
+                .setSubject(id.toString())
+                .claim(TYPE, REFRESH_TOKEN)
+                .setExpiration(accessTokenExpiresIn)
+                .signWith(encodedKey)
+                .compact();
+    }
+
 
 }
