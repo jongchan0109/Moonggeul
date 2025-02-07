@@ -1,0 +1,29 @@
+package com.moonggeul.backend.domain.user.presentation.dto.response;
+
+import java.time.LocalDateTime;
+
+import com.moonggeul.backend.domain.user.domain.vo.UserInfoVo;
+
+import lombok.Getter;
+
+@Getter
+public class UserDetailResponse {
+
+	private final Long userId;
+	private final String nickname;
+	private final String profileImgUrl;
+	private final String role;
+
+	private final LocalDateTime createdAt;
+	private final LocalDateTime lastModifiedAt;
+
+
+	public UserDetailResponse(UserInfoVo userInfo) {
+		this.userId = userInfo.getUserId();
+		this.nickname = userInfo.getNickname();
+		this.profileImgUrl = userInfo.getProfileImgUrl();
+		this.role = userInfo.getRole();
+		this.createdAt = userInfo.getCreatedAt();
+		this.lastModifiedAt = userInfo.getLastModifiedAt();
+	}
+}
