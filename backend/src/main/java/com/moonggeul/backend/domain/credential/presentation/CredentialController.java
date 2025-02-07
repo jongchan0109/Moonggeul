@@ -2,6 +2,7 @@ package com.moonggeul.backend.domain.credential.presentation;
 
 import com.moonggeul.backend.domain.credential.presentation.dto.request.OauthCodeRequest;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.AfterOauthResponse;
+import com.moonggeul.backend.domain.credential.presentation.dto.response.AuthTokensResponse;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.CheckRegisteredResponse;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.OauthLoginLinkResponse;
 import com.moonggeul.backend.domain.credential.service.CredentialService;
@@ -46,6 +47,17 @@ public class CredentialController {
             @RequestParam("provider") OauthProvider oauthProvider) {
         log.info("controller token = {}",token);
         return credentialService.getUserAvailableRegister(token, oauthProvider);
+    }
+
+    @PostMapping
+    public AuthTokensResponse registerUser(
+            @RequestParam("idToken") String token,
+            @RequestParam("provider") OauthProvider oauthProvider
+            ) {
+
+        log.info("=========== register api start ============");
+        log.info("[controller] register token = {}",token);
+        return credentialService.registerUserByOCIDToken(token, oauthProvider);
     }
 
 
