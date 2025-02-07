@@ -1,5 +1,6 @@
 package com.moonggeul.backend.global.security;
 
+import com.moonggeul.backend.domain.credential.service.OIDCDecodePayload;
 import com.moonggeul.backend.global.exception.ExpiredTokenException;
 import com.moonggeul.backend.global.exception.InvalidTokenException;
 import com.moonggeul.backend.global.exception.RSAAlgorithmException;
@@ -49,6 +50,16 @@ public class JwtOIDCProvider {
         } catch (Exception e) {
             throw InvalidTokenException.EXCEPTION;
         }
+    }
+
+    public OIDCDecodePayload getOIDCTokenBody(String token, String modulus, String exponent) {
+        Claims body = getOIDCTokenJws(token, modulus, exponent).getBody();
+        return new OIDCDecodePayload(
+                body.getIssuer(),
+                body.getAudience(),
+                body.getSubject(),
+                body.get("email", String.class),
+                body.get("profile",String.class));
     }
 
     public Jws<Claims> getOIDCTokenJws(String token, String modulus, String exponent) {
