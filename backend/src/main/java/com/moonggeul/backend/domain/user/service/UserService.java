@@ -1,12 +1,7 @@
 package com.moonggeul.backend.domain.user.service;
 
-import com.moonggeul.backend.domain.user.domain.repository.UserRepository;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
+import com.moonggeul.backend.domain.user.presentation.dto.response.UserDetailResponse;
 
-@Service
-@RequiredArgsConstructor
-public class UserService {
-
-    private final UserRepository userRepository;
+public interface UserService {
+	UserDetailResponse getUserInfo(Long id);
 }
