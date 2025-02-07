@@ -10,6 +10,7 @@ import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.domain.user.domain.repository.UserRepository;
 import com.moonggeul.backend.global.exception.UserNotFoundException;
 import com.moonggeul.backend.global.security.JwtTokenProvider;
+import com.moonggeul.backend.global.utils.user.UserUtils;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -28,6 +29,26 @@ public class CredentialService {
     private final UserRepository userRepository;
     private final JwtTokenProvider jwtTokenProvider;
     private final RefreshTokenRedisEntityRepository refreshTokenRedisEntityRepository;
+    private final UserUtils userUtils;
+
+    public void singUpTest(){
+        User user =
+                User.builder()
+                        .oauthProvider(UUID.randomUUID().toString())
+                        .oauthId(UUID.randomUUID().toString())
+                        .nickname(generateDefaultNickname())
+                        .build();
+        userRepository.save(user);
+    }
+
+    public AuthTokensResponse testLogin(Long userId){
+        User user = userUtils.getUserById(userId);
+        String accessToken = jwtTokenProvider.generateAccessToken(userId, user.getAccountRole());
+        String refreshToken = generateRefreshToken(userId);
+        return AuthTokensResponse.builder()
+                .accessToken(accessToken)
+                .refreshToken(refreshToken).build();
+    }
 
     @Transactional(readOnly = true)
     public String getOauthLink(OauthProvider oauthProvider) {
