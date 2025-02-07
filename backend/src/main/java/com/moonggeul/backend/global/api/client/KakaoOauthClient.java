@@ -1,13 +1,20 @@
 package com.moonggeul.backend.global.api.client;
 
+import com.moonggeul.backend.global.api.dto.OIDCKeysResponse;
 import com.moonggeul.backend.global.api.dto.OauthTokenResponse;
 import feign.Headers;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
 @FeignClient(name = "KakaoAuthClient", url = "https://kauth.kakao.com")
 public interface KakaoOauthClient {
+
+    @Cacheable(cacheNames = "KakaoOICD", cacheManager = "oidcKeyCacheManager")
+    @GetMapping("/.well-known/jwks.json")
+    OIDCKeysResponse getKakaoOIDCOpenKeys();
 
     @Headers("Content-type: application/x-www-form-urlencoded;charset=utf-8")
     @PostMapping(
