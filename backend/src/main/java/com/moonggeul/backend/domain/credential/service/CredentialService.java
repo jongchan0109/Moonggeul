@@ -8,6 +8,7 @@ import com.moonggeul.backend.domain.credential.presentation.dto.response.CheckRe
 import com.moonggeul.backend.domain.credential.presentation.dto.response.OauthTokenInfoDto;
 import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.domain.user.domain.repository.UserRepository;
+import com.moonggeul.backend.global.exception.UserNotFoundException;
 import com.moonggeul.backend.global.security.JwtTokenProvider;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -69,6 +70,27 @@ public class CredentialService {
 
         String accessToken =
                 jwtTokenProvider.generateAccessToken(user.getId(), user.getAccountRole());
+        String refreshToken = generateRefreshToken(user.getId());
+
+        return AuthTokensResponse.builder()
+                .accessToken(accessToken)
+                .refreshToken(refreshToken)
+                .build();
+    }
+
+    public AuthTokensResponse loginUserByOCIDToken(String token, OauthProvider oauthProvider) {
+        OauthStrategy oauthStrategy = oauthFactory.getOauthstrategy(oauthProvider);
+        OIDCDecodePayload oidcDecodePayload = oauthStrategy.getOIDCDecodePayload(token);
+
+        User user =
+                userRepository
+                        .findByOauthIdAndOauthProvider(
+                                oidcDecodePayload.getSub(), oauthProvider.getValue())
+                        .orElseThrow(() -> UserNotFoundException.EXCEPTION);
+
+        String accessToken =
+                jwtTokenProvider.generateAccessToken(user.getId(), user.getAccountRole());
+
         String refreshToken = generateRefreshToken(user.getId());
 
         return AuthTokensResponse.builder()
