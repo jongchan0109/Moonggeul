@@ -24,7 +24,7 @@ public class User extends BaseEntity {
 
     private String oauthId;
 
-    private String profilePath;
+    private String profileImgUrl;
 
     @Enumerated(EnumType.STRING)
     private final AccountRole accountRole = AccountRole.USER;
@@ -34,12 +34,12 @@ public class User extends BaseEntity {
             String nickname,
             String oauthProvider,
             String oauthId,
-            String profilePath
+            String profileImgUrl
     ) {
         this.nickname = nickname;
         this.oauthProvider = oauthProvider;
         this.oauthId = oauthId;
-        this.profilePath = profilePath;
+        this.profileImgUrl = profileImgUrl;
     }
 
 }
