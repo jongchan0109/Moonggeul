@@ -1,16 +1,23 @@
 package com.moonggeul.backend.domain.credential.service;
 
+import com.moonggeul.backend.domain.credential.domain.RefreshTokenRedisEntity;
+import com.moonggeul.backend.domain.credential.domain.repository.RefreshTokenRedisEntityRepository;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.AfterOauthResponse;
+import com.moonggeul.backend.domain.credential.presentation.dto.response.AuthTokensResponse;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.CheckRegisteredResponse;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.OauthTokenInfoDto;
 import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.domain.user.domain.repository.UserRepository;
+import com.moonggeul.backend.global.exception.UserNotFoundException;
+import com.moonggeul.backend.global.security.JwtTokenProvider;
+import com.moonggeul.backend.global.utils.user.UserUtils;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 @AllArgsConstructor
@@ -20,6 +27,28 @@ public class CredentialService {
 
     private final OauthFactory oauthFactory;
     private final UserRepository userRepository;
+    private final JwtTokenProvider jwtTokenProvider;
+    private final RefreshTokenRedisEntityRepository refreshTokenRedisEntityRepository;
+    private final UserUtils userUtils;
+
+    public void singUpTest(){
+        User user =
+                User.builder()
+                        .oauthProvider(UUID.randomUUID().toString())
+                        .oauthId(UUID.randomUUID().toString())
+                        .nickname(generateDefaultNickname())
+                        .build();
+        userRepository.save(user);
+    }
+
+    public AuthTokensResponse testLogin(Long userId){
+        User user = userUtils.getUserById(userId);
+        String accessToken = jwtTokenProvider.generateAccessToken(userId, user.getAccountRole());
+        String refreshToken = generateRefreshToken(userId);
+        return AuthTokensResponse.builder()
+                .accessToken(accessToken)
+                .refreshToken(refreshToken).build();
+    }
 
     @Transactional(readOnly = true)
     public String getOauthLink(OauthProvider oauthProvider) {
@@ -42,12 +71,79 @@ public class CredentialService {
         return new CheckRegisteredResponse(isRegistered);
     }
 
+    public AuthTokensResponse registerUserByOCIDToken(
+            String token , OauthProvider oauthProvider) {
+
+        log.info("=== register [service]  ===");
+        log.info("token={}", token);
+        OauthStrategy oauthStrategy = oauthFactory.getOauthstrategy(oauthProvider);
+
+        log.info("getOuathStreadgy={}", oauthStrategy.getClass());
+        OIDCDecodePayload oidcDecodePayload = oauthStrategy.getOIDCDecodePayload(token);
+
+        User user =
+                User.builder()
+                        .oauthProvider(oauthProvider.getValue())
+                        .oauthId(oidcDecodePayload.getSub())
+                        .nickname(generateDefaultNickname())
+                        .build();
+        userRepository.save(user);
+
+        String accessToken =
+                jwtTokenProvider.generateAccessToken(user.getId(), user.getAccountRole());
+        String refreshToken = generateRefreshToken(user.getId());
+
+        return AuthTokensResponse.builder()
+                .accessToken(accessToken)
+                .refreshToken(refreshToken)
+                .build();
+    }
+
+    public AuthTokensResponse loginUserByOCIDToken(String token, OauthProvider oauthProvider) {
+        OauthStrategy oauthStrategy = oauthFactory.getOauthstrategy(oauthProvider);
+        OIDCDecodePayload oidcDecodePayload = oauthStrategy.getOIDCDecodePayload(token);
+
+        User user =
+                userRepository
+                        .findByOauthIdAndOauthProvider(
+                                oidcDecodePayload.getSub(), oauthProvider.getValue())
+                        .orElseThrow(() -> UserNotFoundException.EXCEPTION);
+
+        String accessToken =
+                jwtTokenProvider.generateAccessToken(user.getId(), user.getAccountRole());
+
+        String refreshToken = generateRefreshToken(user.getId());
+
+        return AuthTokensResponse.builder()
+                .accessToken(accessToken)
+                .refreshToken(refreshToken)
+                .build();
+    }
+
+    private String generateDefaultNickname() {
+        return "user-" + UUID.randomUUID().toString().substring(0, 8);
+    }
+
+
     private Boolean checkUserCanRegister(
             OIDCDecodePayload oidcDecodePayload, OauthProvider oauthProvider) {
         Optional<User> user =
                 userRepository.findByOauthIdAndOauthProvider(
                         oidcDecodePayload.getSub(), oauthProvider.getValue());
         return user.isEmpty();
+    }
+
+    private String generateRefreshToken(Long userId) {
+        String refreshToken = jwtTokenProvider.generateRefreshToken(userId);
+        Long tokenExpiredAt = jwtTokenProvider.getRefreshTokenTTlSecond();
+        RefreshTokenRedisEntity build =
+                RefreshTokenRedisEntity.builder()
+                        .id(userId.toString())
+                        .refreshTokenTtl(tokenExpiredAt)
+                        .refreshToken(refreshToken)
+                        .build();
+        refreshTokenRedisEntityRepository.save(build);
+        return refreshToken;
     }
 
 }
