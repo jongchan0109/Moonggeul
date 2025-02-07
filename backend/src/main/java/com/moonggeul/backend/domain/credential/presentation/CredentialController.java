@@ -19,6 +19,16 @@ public class CredentialController {
 
     private final CredentialService credentialService;
 
+    @PostMapping("/test-login/{userId}")
+    public AuthTokensResponse loginTest(@PathVariable("userId") Long userId){
+        return credentialService.testLogin(userId);
+    }
+
+    @PostMapping("/sign-up-test")
+    public void signUptTest(){
+        credentialService.singUpTest();
+    }
+
     @GetMapping("/oauth/link/kakao")
     public OauthLoginLinkResponse getKakaoOauthLink() {
         return new OauthLoginLinkResponse(credentialService.getOauthLink(OauthProvider.KAKAO));
