@@ -21,6 +21,7 @@ public class GoogleOauthStrategy implements OauthStrategy{
     private static final String QUERY_STRING = "/o/oauth2/v2/auth?client_id=%s&redirect_uri=%s&response_type=code&scope=%s";
     private static final String scope = "https://www.googleapis.com/auth/userinfo.email";
     private static final String ISSUER = "https://accounts.google.com";
+    private static final String PREFIX = "Bearer ";
 
     @Override
     public OIDCDecodePayload getOIDCDecodePayload(String token){
@@ -57,7 +58,7 @@ public class GoogleOauthStrategy implements OauthStrategy{
     }
 
     @Override
-    public UserInfoToOauthDto getUserInfo(String oauthAccessToken) {
-        return null;
+    public UserInfoToOauthDto getUserInfo(String accessToken){
+        return googleAuthClient.getGoogleInfo(PREFIX + accessToken);
     }
 }
