@@ -1,6 +1,7 @@
 package com.moonggeul.backend.domain.credential.presentation;
 
 import com.moonggeul.backend.domain.credential.presentation.dto.request.OauthCodeRequest;
+import com.moonggeul.backend.domain.credential.presentation.dto.request.TokenRefreshRequest;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.AfterOauthResponse;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.AuthTokensResponse;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.CheckRegisteredResponse;
@@ -80,6 +81,12 @@ public class CredentialController {
     @PostMapping("/logout")
     public void logout() {
         credentialService.logout();
+    }
+
+    @PostMapping("/refresh")
+    public AuthTokensResponse refreshingToken(
+            @RequestBody TokenRefreshRequest tokenRefreshRequest) {
+        return credentialService.tokenRefresh(tokenRefreshRequest.getRefreshToken());
     }
 
 }
