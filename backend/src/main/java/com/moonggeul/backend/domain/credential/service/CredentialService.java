@@ -178,6 +178,11 @@ public class CredentialService {
         return UnlinkRequest.builder().accessToken(oauthAccessToken).build();
     }
 
+    private void deleteUserData(User user) {
+        refreshTokenRedisEntityRepository.deleteById(user.getId().toString());
+        userRepository.delete(user);
+    }
+
     private String generateDefaultNickname() {
         return "user-" + UUID.randomUUID().toString().substring(0, 8);
     }
