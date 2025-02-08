@@ -162,6 +162,25 @@ public class CredentialService {
                 .build();
     }
 
+    @Transactional
+    public void deleteUser(String oauthAccessToken) {
+        User user = userUtils.getUserFromSecurityContext();
+        OauthProvider provider = OauthProvider.valueOf(user.getOauthProvider().toUpperCase());
+        OauthStrategy oauthStrategy = oauthFactory.getOauthstrategy(provider);
+        String userOauthId = user.getOauthId();
+
+        UserInfoToOauthDto userInfo = oauthStrategy.getUserInfo(oauthAccessToken);
+
+        log.info("userInfodto={}", userInfo.getId());
+
+        verifyUserOauthIdWithAccessToken(oauthAccessToken,userOauthId,userInfo);
+
+        deleteUserData(user);
+
+        UnlinkRequest unlinkRequest = createUnlinkRequest(oauthAccessToken);
+        oauthStrategy.unLink(unlinkRequest);
+    }
+
     private void verifyUserOauthIdWithAccessToken(String oauthAccessToken, String oauthId, UserInfoToOauthDto userInfo) {
 
         if(oauthAccessToken == null) {
