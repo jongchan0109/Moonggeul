@@ -77,8 +77,6 @@ public class CredentialService {
         log.info("=== register [service]  ===");
         log.info("token={}", token);
         OauthStrategy oauthStrategy = oauthFactory.getOauthstrategy(oauthProvider);
-
-        log.info("getOuathStreadgy={}", oauthStrategy.getClass());
         OIDCDecodePayload oidcDecodePayload = oauthStrategy.getOIDCDecodePayload(token);
 
         User user =
@@ -98,6 +96,7 @@ public class CredentialService {
                 .refreshToken(refreshToken)
                 .build();
     }
+
 
     public AuthTokensResponse loginUserByOCIDToken(String token, OauthProvider oauthProvider) {
         OauthStrategy oauthStrategy = oauthFactory.getOauthstrategy(oauthProvider);
@@ -120,10 +119,14 @@ public class CredentialService {
                 .build();
     }
 
+    public void logout() {
+        User user = userUtils.getUserFromSecurityContext();
+        refreshTokenRedisEntityRepository.deleteById(user.getId().toString());
+    }
+
     private String generateDefaultNickname() {
         return "user-" + UUID.randomUUID().toString().substring(0, 8);
     }
-
 
     private Boolean checkUserCanRegister(
             OIDCDecodePayload oidcDecodePayload, OauthProvider oauthProvider) {
