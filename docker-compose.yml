@@ -73,6 +73,7 @@ services:
 
 volumes:
   mysql-data:
+    name: mysql-data
 
 networks:
   moonggeul-network:
