@@ -21,6 +21,9 @@ RUN ./gradlew clean build --no-daemon -x test
 # 경량화 JRE 이미지 사용
 FROM eclipse-temurin:21-jre-alpine
 
+# alpine 기반 컨테이너에 curl 명령어 설치
+RUN apk add --no-cache curl
+
 # 작업 디렉토리 생성
 WORKDIR /app
 

@@ -5,9 +5,9 @@ spring:
     name: moonggeul
 
   datasource:
-    url: jdbc:mysql://localhost:3306/moonggeul?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
-    username: root
-    password: 1234
+    url: jdbc:mysql://${MYSQL_HOST}:${MYSQL_PORT}/${MYSQL_DATABASE}?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    username: ${MYSQL_USER}
+    password: ${MYSQL_PASSWORD}
   jpa:
     database-platform: org.hibernate.dialect.MySQLDialect
     open-in-view: false
@@ -46,3 +46,15 @@ auth:
     refreshExp: ${JWT_REFRESH_EXP}
     header: ${JWT_HEADER}
     prefix: ${JWT_PREFIX}
+
+# Health, Prometheus
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,info,prometheus"
+  endpoint:
+    health:
+      show-details: always
+    prometheus:
+      enabled: true
