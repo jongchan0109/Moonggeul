@@ -2,12 +2,14 @@ package com.moonggeul.backend.domain.credential.service;
 
 import com.moonggeul.backend.domain.credential.domain.RefreshTokenRedisEntity;
 import com.moonggeul.backend.domain.credential.domain.repository.RefreshTokenRedisEntityRepository;
+import com.moonggeul.backend.domain.credential.exception.RefreshTokenExpiredException;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.AfterOauthResponse;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.AuthTokensResponse;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.CheckRegisteredResponse;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.OauthTokenInfoDto;
 import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.domain.user.domain.repository.UserRepository;
+import com.moonggeul.backend.global.exception.InvalidTokenException;
 import com.moonggeul.backend.global.exception.UserNotFoundException;
 import com.moonggeul.backend.global.security.JwtTokenProvider;
 import com.moonggeul.backend.global.utils.user.UserUtils;
@@ -122,6 +124,38 @@ public class CredentialService {
     public void logout() {
         User user = userUtils.getUserFromSecurityContext();
         refreshTokenRedisEntityRepository.deleteById(user.getId().toString());
+    }
+
+    public AuthTokensResponse tokenRefresh(String requestRefreshToken) {
+
+        log.info(requestRefreshToken);
+
+        Optional<RefreshTokenRedisEntity> entityOptional =
+                refreshTokenRedisEntityRepository.findByRefreshToken(requestRefreshToken);
+
+        RefreshTokenRedisEntity refreshTokenRedisEntity =
+                entityOptional.orElseThrow(() -> RefreshTokenExpiredException.EXCEPTION);
+
+        Long userId = jwtTokenProvider.parseRefreshToken(requestRefreshToken);
+
+        if (!userId.toString().equals(refreshTokenRedisEntity.getId())) {
+            throw InvalidTokenException.EXCEPTION;
+        }
+
+        User user = userUtils.getUserById(userId);
+        User loginUser = userUtils.getUserFromSecurityContext();
+
+        if (user != loginUser) {
+            throw UserNotFoundException.EXCEPTION;
+        }
+
+        String accessToken = jwtTokenProvider.generateAccessToken(userId, user.getAccountRole());
+        String refreshToken = generateRefreshToken(userId);
+
+        return AuthTokensResponse.builder()
+                .accessToken(accessToken)
+                .refreshToken(refreshToken)
+                .build();
     }
 
     private String generateDefaultNickname() {
