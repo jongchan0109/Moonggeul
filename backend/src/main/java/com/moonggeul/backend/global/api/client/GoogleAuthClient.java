@@ -2,12 +2,15 @@ package com.moonggeul.backend.global.api.client;
 
 import com.moonggeul.backend.global.api.dto.OIDCKeysResponse;
 import com.moonggeul.backend.global.api.dto.OauthTokenResponse;
+import com.moonggeul.backend.global.api.dto.UserInfoToOauthDto;
 import feign.Headers;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestHeader;
+
 @FeignClient(name = "GoogleAuthClient", url = "https://www.googleapis.com/oauth2")
 public interface GoogleAuthClient {
 
@@ -23,5 +26,8 @@ public interface GoogleAuthClient {
     @Cacheable(cacheNames = "GoogleOICD", cacheManager = "oidcKeyCacheManager")
     @GetMapping("/v3/certs")
     OIDCKeysResponse getGoogleOIDCOpenKeys();
+
+    @GetMapping("/v1/userinfo?alt=json")
+    UserInfoToOauthDto getGoogleInfo(@RequestHeader("Authorization") String token);
 }
 
