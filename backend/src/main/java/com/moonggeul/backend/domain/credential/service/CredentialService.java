@@ -173,6 +173,11 @@ public class CredentialService {
         }
     }
 
+
+    private UnlinkRequest createUnlinkRequest(String oauthAccessToken) {
+        return UnlinkRequest.builder().accessToken(oauthAccessToken).build();
+    }
+
     private String generateDefaultNickname() {
         return "user-" + UUID.randomUUID().toString().substring(0, 8);
     }
