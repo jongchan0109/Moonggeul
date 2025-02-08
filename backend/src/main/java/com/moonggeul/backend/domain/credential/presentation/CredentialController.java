@@ -77,5 +77,9 @@ public class CredentialController {
         return credentialService.loginUserByOCIDToken(token, oauthProvider);
     }
 
+    @PostMapping("/logout")
+    public void logout() {
+        credentialService.logout();
+    }
 
 }
