@@ -4,6 +4,7 @@ import com.moonggeul.backend.domain.credential.presentation.dto.response.OauthTo
 import com.moonggeul.backend.global.api.client.KakaoOauthClient;
 import com.moonggeul.backend.global.api.dto.OIDCKeysResponse;
 import com.moonggeul.backend.global.api.dto.OauthTokenResponse;
+import com.moonggeul.backend.global.api.dto.UserInfoToOauthDto;
 import com.moonggeul.backend.global.property.OauthProperties;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -46,5 +47,10 @@ public class KaKaoOauthStrategy implements OauthStrategy {
                 .idToken(oauthTokenResponse.getIdToken())
                 .accessToken(oauthTokenResponse.getAccessToken())
                 .build();
+    }
+
+    @Override
+    public UserInfoToOauthDto getUserInfo(String oauthAccessToken) {
+        return null;
     }
 }

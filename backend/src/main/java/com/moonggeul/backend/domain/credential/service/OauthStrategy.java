@@ -2,6 +2,7 @@ package com.moonggeul.backend.domain.credential.service;
 
 
 import com.moonggeul.backend.domain.credential.presentation.dto.response.OauthTokenInfoDto;
+import com.moonggeul.backend.global.api.dto.UserInfoToOauthDto;
 
 public interface OauthStrategy {
     OIDCDecodePayload getOIDCDecodePayload(String token);
@@ -9,5 +10,7 @@ public interface OauthStrategy {
     String getOauthLink();
 
     OauthTokenInfoDto getOauthToken(String code);
+
+    UserInfoToOauthDto getUserInfo(String oauthAccessToken);
 
 }

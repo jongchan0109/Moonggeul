@@ -4,6 +4,7 @@ import com.moonggeul.backend.domain.credential.presentation.dto.response.OauthTo
 import com.moonggeul.backend.global.api.client.GoogleAuthClient;
 import com.moonggeul.backend.global.api.dto.OIDCKeysResponse;
 import com.moonggeul.backend.global.api.dto.OauthTokenResponse;
+import com.moonggeul.backend.global.api.dto.UserInfoToOauthDto;
 import com.moonggeul.backend.global.property.OauthProperties;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -53,5 +54,10 @@ public class GoogleOauthStrategy implements OauthStrategy{
                 .accessToken(oauthTokenResponse.getAccessToken())
                 .build();
 
+    }
+
+    @Override
+    public UserInfoToOauthDto getUserInfo(String oauthAccessToken) {
+        return null;
     }
 }
