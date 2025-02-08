@@ -1,5 +1,6 @@
 package com.moonggeul.backend.domain.credential.service;
 
+import com.moonggeul.backend.domain.credential.exception.NotNullTokenException;
 import com.moonggeul.backend.domain.credential.presentation.dto.request.UnlinkRequest;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.OauthTokenInfoDto;
 import com.moonggeul.backend.global.api.client.KakaoOauthClient;
@@ -60,6 +61,11 @@ public class KaKaoOauthStrategy implements OauthStrategy {
 
     @Override
     public void unLink(UnlinkRequest unlinkRequest) {
+        if (unlinkRequest.getAccessToken() == null) {
+            throw NotNullTokenException.EXCEPTION;
+        }
+
+        kakaoUnlinkClient.unlinkUser(PREFIX + unlinkRequest.getAccessToken());
 
     }
 }
