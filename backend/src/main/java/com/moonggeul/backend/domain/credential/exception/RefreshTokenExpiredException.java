@@ -6,6 +6,6 @@ import com.moonggeul.backend.global.error.exception.MoonggeulException;
 public class RefreshTokenExpiredException extends MoonggeulException {
     public static final MoonggeulException EXCEPTION = new RefreshTokenExpiredException();
     private RefreshTokenExpiredException() {
-        super(ErrorCode.REGISTER_EXPIRED_TOKEN);
+        super(ErrorCode.REFRESH_TOKEN_EXPIRED_TOKEN);
     }
 }
