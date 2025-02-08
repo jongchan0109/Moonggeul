@@ -2,13 +2,17 @@ package com.moonggeul.backend.domain.credential.service;
 
 import com.moonggeul.backend.domain.credential.domain.RefreshTokenRedisEntity;
 import com.moonggeul.backend.domain.credential.domain.repository.RefreshTokenRedisEntityRepository;
+import com.moonggeul.backend.domain.credential.exception.NotNullTokenException;
 import com.moonggeul.backend.domain.credential.exception.RefreshTokenExpiredException;
+import com.moonggeul.backend.domain.credential.exception.UserIdMismatchException;
+import com.moonggeul.backend.domain.credential.presentation.dto.request.UnlinkRequest;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.AfterOauthResponse;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.AuthTokensResponse;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.CheckRegisteredResponse;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.OauthTokenInfoDto;
 import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.domain.user.domain.repository.UserRepository;
+import com.moonggeul.backend.global.api.dto.UserInfoToOauthDto;
 import com.moonggeul.backend.global.exception.InvalidTokenException;
 import com.moonggeul.backend.global.exception.UserNotFoundException;
 import com.moonggeul.backend.global.security.JwtTokenProvider;
@@ -156,6 +160,17 @@ public class CredentialService {
                 .accessToken(accessToken)
                 .refreshToken(refreshToken)
                 .build();
+    }
+
+    private void verifyUserOauthIdWithAccessToken(String oauthAccessToken, String oauthId, UserInfoToOauthDto userInfo) {
+
+        if(oauthAccessToken == null) {
+            throw NotNullTokenException.EXCEPTION;
+        }
+
+        if (!userInfo.getId().equals(oauthId)) {
+            throw UserIdMismatchException.EXCEPTION;
+        }
     }
 
     private String generateDefaultNickname() {
