@@ -5,5 +5,6 @@ import lombok.Getter;
 @Getter
 @Builder
 public class UnlinkRequest {
+
     private String accessToken;
 }

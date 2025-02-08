@@ -7,7 +7,6 @@ public class RSAAlgorithmException extends MoonggeulException {
 
     public static final MoonggeulException EXCEPTION = new RSAAlgorithmException();
 
-
     private RSAAlgorithmException() {
         super(ErrorCode.NO_SUCH_RSA_ALGORITHM);
     }

@@ -18,6 +18,7 @@ import com.moonggeul.backend.global.exception.UserNotFoundException;
 import com.moonggeul.backend.global.security.JwtTokenProvider;
 import com.moonggeul.backend.global.utils.user.UserUtils;
 import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,10 +26,11 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Optional;
 import java.util.UUID;
 
-@Service
-@AllArgsConstructor
+
 @Slf4j
 @Transactional
+@RequiredArgsConstructor
+@Service
 public class CredentialService {
 
     private final OauthFactory oauthFactory;
@@ -191,7 +193,6 @@ public class CredentialService {
             throw UserIdMismatchException.EXCEPTION;
         }
     }
-
 
     private UnlinkRequest createUnlinkRequest(String oauthAccessToken) {
         return UnlinkRequest.builder().accessToken(oauthAccessToken).build();
