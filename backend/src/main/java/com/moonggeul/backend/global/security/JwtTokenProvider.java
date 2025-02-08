@@ -1,5 +1,6 @@
 package com.moonggeul.backend.global.security;
 
+import com.moonggeul.backend.domain.credential.exception.RefreshTokenExpiredException;
 import com.moonggeul.backend.domain.user.domain.AccountRole;
 import com.moonggeul.backend.global.exception.ExpiredTokenException;
 import com.moonggeul.backend.global.exception.InvalidTokenException;
@@ -65,6 +66,22 @@ public class JwtTokenProvider {
         UserDetails userDetails = new AuthDetails(id, role);
         return new UsernamePasswordAuthenticationToken(
                 userDetails, "", userDetails.getAuthorities());
+    }
+
+    public Long parseRefreshToken(String token) {
+        try {
+            if (isRefreshToken(token)) {
+                Claims claims = getJws(token).getBody();
+                return Long.parseLong(claims.getSubject());
+            }
+        } catch (ExpiredTokenException e) {
+            throw RefreshTokenExpiredException.EXCEPTION;
+        }
+        throw InvalidTokenException.EXCEPTION;
+    }
+
+    private boolean isRefreshToken(String token) {
+        return getJws(token).getBody().get(TYPE).equals(REFRESH_TOKEN);
     }
 
     private Jws<Claims> getJws(String token) {
