@@ -6,6 +6,7 @@ import lombok.Getter;
 @Getter
 @Builder
 public class OauthTokenInfoDto {
+
     private String idToken;
     private String accessToken;
 }

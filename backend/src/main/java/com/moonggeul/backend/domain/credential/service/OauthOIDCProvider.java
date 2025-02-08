@@ -39,5 +39,4 @@ public class OauthOIDCProvider {
                 jwtOIDCProvider.getOIDCTokenBody(token, matchedKey.getN(), matchedKey.getE());
     }
 
-
 }

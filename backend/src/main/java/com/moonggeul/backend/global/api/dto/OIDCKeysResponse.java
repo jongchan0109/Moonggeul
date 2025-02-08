@@ -8,5 +8,6 @@ import java.util.List;
 @Getter
 @NoArgsConstructor
 public class OIDCKeysResponse {
+
     List<OIDCKeyDto> keys;
 }

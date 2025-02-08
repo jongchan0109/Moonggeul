@@ -12,10 +12,11 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
-@RestController
-@RequestMapping("/api/v1/credentials")
-@RequiredArgsConstructor
+
 @Slf4j
+@RequiredArgsConstructor
+@RequestMapping("/api/v1/credentials")
+@RestController
 public class CredentialController {
 
     private final CredentialService credentialService;
@@ -87,6 +88,11 @@ public class CredentialController {
     public AuthTokensResponse refreshingToken(
             @RequestBody TokenRefreshRequest tokenRefreshRequest) {
         return credentialService.tokenRefresh(tokenRefreshRequest.getRefreshToken());
+    }
+
+    @DeleteMapping
+    public void deleteUser(@RequestParam(value = "oauth_access_token", required = false) String token) {
+        credentialService.deleteUser(token);
     }
 
 }

@@ -1,9 +1,13 @@
 package com.moonggeul.backend.domain.credential.service;
 
+import com.moonggeul.backend.domain.credential.exception.NotNullTokenException;
+import com.moonggeul.backend.domain.credential.presentation.dto.request.UnlinkRequest;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.OauthTokenInfoDto;
 import com.moonggeul.backend.global.api.client.KakaoOauthClient;
+import com.moonggeul.backend.global.api.client.KakaoUnlinkClient;
 import com.moonggeul.backend.global.api.dto.OIDCKeysResponse;
 import com.moonggeul.backend.global.api.dto.OauthTokenResponse;
+import com.moonggeul.backend.global.api.dto.UserInfoToOauthDto;
 import com.moonggeul.backend.global.property.OauthProperties;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -17,8 +21,10 @@ public class KaKaoOauthStrategy implements OauthStrategy {
     private final OauthProperties oauthProperties;
     private final KakaoOauthClient kakaoOauthClient;
     private final OauthOIDCProvider oauthOIDCProvider;
+    private final KakaoUnlinkClient kakaoUnlinkClient;
     private static final String QUERY_STRING = "/oauth/authorize?client_id=%s&redirect_uri=%s&response_type=code";
     private static final String ISSUER = "https://kauth.kakao.com";
+    private static final String PREFIX = "Bearer ";
 
     @Override
     public OIDCDecodePayload getOIDCDecodePayload(String token){
@@ -46,5 +52,20 @@ public class KaKaoOauthStrategy implements OauthStrategy {
                 .idToken(oauthTokenResponse.getIdToken())
                 .accessToken(oauthTokenResponse.getAccessToken())
                 .build();
+    }
+
+    @Override
+    public UserInfoToOauthDto getUserInfo(String oauthAccessToken) {
+        return kakaoUnlinkClient.getKakaoInfo(PREFIX + oauthAccessToken);
+    }
+
+    @Override
+    public void unLink(UnlinkRequest unlinkRequest) {
+        if (unlinkRequest.getAccessToken() == null) {
+            throw NotNullTokenException.EXCEPTION;
+        }
+
+        kakaoUnlinkClient.unlinkUser(PREFIX + unlinkRequest.getAccessToken());
+
     }
 }

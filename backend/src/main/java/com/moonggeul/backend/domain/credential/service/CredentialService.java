@@ -2,18 +2,23 @@ package com.moonggeul.backend.domain.credential.service;
 
 import com.moonggeul.backend.domain.credential.domain.RefreshTokenRedisEntity;
 import com.moonggeul.backend.domain.credential.domain.repository.RefreshTokenRedisEntityRepository;
+import com.moonggeul.backend.domain.credential.exception.NotNullTokenException;
 import com.moonggeul.backend.domain.credential.exception.RefreshTokenExpiredException;
+import com.moonggeul.backend.domain.credential.exception.UserIdMismatchException;
+import com.moonggeul.backend.domain.credential.presentation.dto.request.UnlinkRequest;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.AfterOauthResponse;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.AuthTokensResponse;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.CheckRegisteredResponse;
 import com.moonggeul.backend.domain.credential.presentation.dto.response.OauthTokenInfoDto;
 import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.domain.user.domain.repository.UserRepository;
+import com.moonggeul.backend.global.api.dto.UserInfoToOauthDto;
 import com.moonggeul.backend.global.exception.InvalidTokenException;
 import com.moonggeul.backend.global.exception.UserNotFoundException;
 import com.moonggeul.backend.global.security.JwtTokenProvider;
 import com.moonggeul.backend.global.utils.user.UserUtils;
 import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,10 +26,11 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Optional;
 import java.util.UUID;
 
-@Service
-@AllArgsConstructor
+
 @Slf4j
 @Transactional
+@RequiredArgsConstructor
+@Service
 public class CredentialService {
 
     private final OauthFactory oauthFactory;
@@ -156,6 +162,45 @@ public class CredentialService {
                 .accessToken(accessToken)
                 .refreshToken(refreshToken)
                 .build();
+    }
+
+    @Transactional
+    public void deleteUser(String oauthAccessToken) {
+        User user = userUtils.getUserFromSecurityContext();
+        OauthProvider provider = OauthProvider.valueOf(user.getOauthProvider().toUpperCase());
+        OauthStrategy oauthStrategy = oauthFactory.getOauthstrategy(provider);
+        String userOauthId = user.getOauthId();
+
+        UserInfoToOauthDto userInfo = oauthStrategy.getUserInfo(oauthAccessToken);
+
+        log.info("userInfodto={}", userInfo.getId());
+
+        verifyUserOauthIdWithAccessToken(oauthAccessToken,userOauthId,userInfo);
+
+        deleteUserData(user);
+
+        UnlinkRequest unlinkRequest = createUnlinkRequest(oauthAccessToken);
+        oauthStrategy.unLink(unlinkRequest);
+    }
+
+    private void verifyUserOauthIdWithAccessToken(String oauthAccessToken, String oauthId, UserInfoToOauthDto userInfo) {
+
+        if(oauthAccessToken == null) {
+            throw NotNullTokenException.EXCEPTION;
+        }
+
+        if (!userInfo.getId().equals(oauthId)) {
+            throw UserIdMismatchException.EXCEPTION;
+        }
+    }
+
+    private UnlinkRequest createUnlinkRequest(String oauthAccessToken) {
+        return UnlinkRequest.builder().accessToken(oauthAccessToken).build();
+    }
+
+    private void deleteUserData(User user) {
+        refreshTokenRedisEntityRepository.deleteById(user.getId().toString());
+        userRepository.delete(user);
     }
 
     private String generateDefaultNickname() {

@@ -9,7 +9,9 @@ import java.util.Map;
 @AllArgsConstructor
 @Slf4j
 public class OauthFactory {
+
     private final Map<String, OauthStrategy> oauthStrategyMap;
+
     public OauthStrategy getOauthstrategy(OauthProvider oauthProvider) {
 
         return oauthStrategyMap.get(oauthProvider.getValue());
