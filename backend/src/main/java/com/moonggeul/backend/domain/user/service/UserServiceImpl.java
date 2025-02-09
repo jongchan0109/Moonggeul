@@ -26,7 +26,14 @@ public class UserServiceImpl implements UserService {
 
 	@Override
 	public UserDetailResponse updateUserInfo(UpdateUserRequest updateUserRequest, User user) {
-			return null;
+		User updateUser = userRepository.findById(user.getId())
+			.orElseThrow(() -> UserNotFoundException.EXCEPTION);
+
+		if (!updateUser.getNickname().equals(updateUserRequest.getNickname())) {
+			validateDuplicatedNickname(updateUserRequest.getNickname());
+		}
+		user.update(updateUserRequest.getNickname(), updateUserRequest.getProfileImgUrl(), updateUserRequest.getBiography());
+		return new UserDetailResponse(updateUser.getUserInfo());
 	}
 
 	private void validateDuplicatedNickname(String nickname) {
