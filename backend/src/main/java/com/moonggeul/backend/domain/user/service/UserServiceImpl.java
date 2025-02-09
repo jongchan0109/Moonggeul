@@ -32,7 +32,7 @@ public class UserServiceImpl implements UserService {
 		if (!updateUser.getNickname().equals(updateUserRequest.getNickname())) {
 			validateDuplicatedNickname(updateUserRequest.getNickname());
 		}
-		user.update(updateUserRequest.getNickname(), updateUserRequest.getProfileImgUrl(), updateUserRequest.getBiography());
+		updateUser.update(updateUserRequest.getNickname(), updateUserRequest.getProfileImgUrl(), updateUserRequest.getBiography());
 		return new UserDetailResponse(updateUser.getUserInfo());
 	}
 
