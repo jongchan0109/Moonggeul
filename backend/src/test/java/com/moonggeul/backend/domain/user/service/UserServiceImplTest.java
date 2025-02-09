@@ -79,7 +79,7 @@ class UserServiceImplTest {
 
         // then 사용자 정보가 변경된다.
         assertThat(testUser.getNickname()).isEqualTo(updateUserRequest.getNickname());
-        assertThat(testUser.getBiography()).isEqualTo(updateUserRequest.getBiography());
+        assertThat(testUser.getProfileImgUrl()).isEqualTo(updateUserRequest.getProfileImgUrl());
         assertThat(testUser.getBiography()).isEqualTo(updateUserRequest.getBiography());
     }
 
