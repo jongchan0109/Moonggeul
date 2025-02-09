@@ -27,6 +27,8 @@ public class User extends BaseEntity {
 
     private String profileImgUrl;
 
+    private String biography;
+
     @Enumerated(EnumType.STRING)
     private final AccountRole accountRole = AccountRole.USER;
 
@@ -55,4 +57,9 @@ public class User extends BaseEntity {
             .build();
     }
 
+    public void update(String nickname, String profileImgUrl, String biography) {
+        this.nickname = nickname;
+        this.profileImgUrl = profileImgUrl;
+        this.biography = biography;
+    }
 }
