@@ -50,6 +50,7 @@ public class UserServiceImpl implements UserService {
         if (nickname == null || nickname.isEmpty()) {
             all = userRepository.findAllByIdNot(user.getId(), pageable);
         } else {
+            nickname = nickname.toLowerCase();
             all = userRepository.findAllByNicknameContainingExcludeSelf(nickname, user.getId(),
                 pageable);
         }
