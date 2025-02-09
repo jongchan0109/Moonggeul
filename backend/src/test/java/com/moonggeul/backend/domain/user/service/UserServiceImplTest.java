@@ -9,12 +9,15 @@ import com.moonggeul.backend.domain.user.domain.repository.UserRepository;
 import com.moonggeul.backend.domain.user.exception.DuplicatedNickname;
 import com.moonggeul.backend.domain.user.presentation.dto.request.UpdateUserRequest;
 import com.moonggeul.backend.domain.user.presentation.dto.response.UserDetailResponse;
+import com.moonggeul.backend.domain.user.presentation.dto.response.UserSimpleResponse;
 import com.moonggeul.backend.global.exception.UserNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Slice;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -94,5 +97,42 @@ class UserServiceImplTest {
             DuplicatedNickname.class,
             () -> userService.updateUserInfo(updateUserRequest, testUser2));
     }
+
+    @Test
+    @DisplayName("여러 사용자 조회")
+    void userListSearch_success() {
+        // given 여러 사용자가 있을 때
+        for (int i = 0; i < 10; i++) {
+            User tempUser = User.builder()
+                .nickname(String.format("tempUser%d", i))
+                .build();
+            userRepository.save(tempUser);
+        }
+
+        // when 여러 사용자를 조회하면
+        Slice<UserSimpleResponse> users = userService.findAll(null, PageRequest.of(0, 10), testUser);
+
+        // size 만큼 조회된다.
+        assertEquals(10, users.getContent().size());
+    }
+
+    @Test
+    @DisplayName("여러 사용자 별명 조회")
+    void userListSearchNickname_success() {
+        // given 별명이 tempUser 로 시작하는 여러 사용자가 있을 때
+        for (int i = 0; i < 10; i++) {
+            User tempUser = User.builder()
+                .nickname(String.format("tempUser%d", i))
+                .build();
+            userRepository.save(tempUser);
+        }
+
+        // when 여러 사용자를 조회하면
+        Slice<UserSimpleResponse> users = userService.findAll("tempUser", PageRequest.of(0, 10), testUser);
+
+        // size 만큼 조회된다.
+        assertTrue(users.getContent().stream().allMatch(user -> user.getNickname().startsWith("tempUser")));
+    }
+
 
 }
