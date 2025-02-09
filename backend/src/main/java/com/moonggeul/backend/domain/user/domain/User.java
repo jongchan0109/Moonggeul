@@ -27,6 +27,8 @@ public class User extends BaseEntity {
 
     private String profileImgUrl;
 
+    private String biography;
+
     @Enumerated(EnumType.STRING)
     private final AccountRole accountRole = AccountRole.USER;
 
@@ -47,12 +49,19 @@ public class User extends BaseEntity {
         return UserInfoVo.builder()
             .userId(id)
             .nickname(nickname)
+            .role(accountRole.getValue())
             .oauthProvider(oauthProvider)
             .oauthId(oauthId)
             .profileImgUrl(profileImgUrl)
+            .biography(biography)
             .createdAt(getCreatedAt())
             .lastModifiedAt(getLastModifiedAt())
             .build();
     }
 
+    public void update(String nickname, String profileImgUrl, String biography) {
+        this.nickname = nickname;
+        this.profileImgUrl = profileImgUrl;
+        this.biography = biography;
+    }
 }
