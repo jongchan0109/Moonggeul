@@ -49,9 +49,11 @@ public class User extends BaseEntity {
         return UserInfoVo.builder()
             .userId(id)
             .nickname(nickname)
+            .role(accountRole.getValue())
             .oauthProvider(oauthProvider)
             .oauthId(oauthId)
             .profileImgUrl(profileImgUrl)
+            .biography(biography)
             .createdAt(getCreatedAt())
             .lastModifiedAt(getLastModifiedAt())
             .build();

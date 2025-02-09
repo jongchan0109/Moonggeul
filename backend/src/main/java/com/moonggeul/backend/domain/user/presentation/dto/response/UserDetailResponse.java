@@ -13,6 +13,7 @@ public class UserDetailResponse {
 	private final String nickname;
 	private final String profileImgUrl;
 	private final String role;
+	private final String biography;
 
 	private final LocalDateTime createdAt;
 	private final LocalDateTime lastModifiedAt;
@@ -23,6 +24,7 @@ public class UserDetailResponse {
 		this.nickname = userInfo.getNickname();
 		this.profileImgUrl = userInfo.getProfileImgUrl();
 		this.role = userInfo.getRole();
+		this.biography = userInfo.getBiography();
 		this.createdAt = userInfo.getCreatedAt();
 		this.lastModifiedAt = userInfo.getLastModifiedAt();
 	}
