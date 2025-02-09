@@ -1,6 +1,7 @@
 package com.moonggeul.backend.domain.user.presentation;
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -23,6 +24,11 @@ public class UserController {
 	public UserDetailResponse getMyInfo() {
 		User user = userUtils.getUserFromSecurityContext();
 		return userService.getUserInfo(user.getId());
+	}
+
+	@GetMapping("/{userId}")
+	public UserDetailResponse getUser(@PathVariable("userId") Long userId) {
+		return userService.getUserInfo(userId);
 	}
 
 }
