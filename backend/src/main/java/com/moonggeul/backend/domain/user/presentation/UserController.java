@@ -1,7 +1,10 @@
 package com.moonggeul.backend.domain.user.presentation;
 
+import com.moonggeul.backend.domain.user.presentation.dto.request.UpdateUserRequest;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -30,5 +33,12 @@ public class UserController {
 	public UserDetailResponse getUser(@PathVariable("userId") Long userId) {
 		return userService.getUserInfo(userId);
 	}
+
+	@PatchMapping
+	public UserDetailResponse updateUserInfo(@RequestBody UpdateUserRequest updateUserRequest) {
+		User user = userUtils.getUserFromSecurityContext();
+		return userService.updateUserInfo(updateUserRequest, user);
+	}
+
 
 }
