@@ -7,6 +7,7 @@ import com.moonggeul.backend.domain.user.domain.repository.UserRepository;
 import com.moonggeul.backend.domain.user.exception.AlreadyFollowingException;
 import com.moonggeul.backend.domain.user.exception.CannotFollowSelfException;
 import com.moonggeul.backend.domain.user.exception.DuplicatedNicknameException;
+import com.moonggeul.backend.domain.user.exception.NotFollowingException;
 import com.moonggeul.backend.domain.user.presentation.dto.request.UpdateUserRequest;
 import com.moonggeul.backend.domain.user.presentation.dto.response.UserDetailResponse;
 import com.moonggeul.backend.domain.user.presentation.dto.response.UserSimpleResponse;
@@ -80,6 +81,20 @@ public class UserServiceImpl implements UserService {
 		followRepository.save(follow);
 		user.addFollowingList(follow);
 		toUser.addFollowerList(follow);
+	}
+
+	@Override
+	public void unfollow(Long toId, User user) {
+		if (user.getId().equals(toId)) {
+			throw CannotFollowSelfException.EXCEPTION;
+		}
+		User toUser = userRepository.findById(toId).orElseThrow(() -> UserNotFoundException.EXCEPTION);
+		Follow follow = followRepository.findByFromUserIdAndToUserId(user.getId(), toUser.getId())
+			.orElseThrow(() -> NotFollowingException.EXCEPTION);
+		followRepository.delete(follow);
+
+		user.removeFollowing(follow);
+		toUser.removeFollower(follow);
 	}
 
 	private void validateDuplicatedNickname(String nickname) {

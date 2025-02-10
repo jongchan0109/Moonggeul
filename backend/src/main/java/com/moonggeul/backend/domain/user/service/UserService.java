@@ -15,4 +15,6 @@ public interface UserService {
     Slice<UserSimpleResponse> findAll(String nickname, Pageable pageable, User user);
 
 	void follow(Long userId, User user);
+
+	void unfollow(Long userId, User user);
 }
