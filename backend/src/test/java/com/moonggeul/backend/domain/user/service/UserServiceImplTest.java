@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.domain.user.domain.repository.UserRepository;
-import com.moonggeul.backend.domain.user.exception.DuplicatedNickname;
+import com.moonggeul.backend.domain.user.exception.DuplicatedNicknameException;
 import com.moonggeul.backend.domain.user.presentation.dto.request.UpdateUserRequest;
 import com.moonggeul.backend.domain.user.presentation.dto.response.UserDetailResponse;
 import com.moonggeul.backend.domain.user.presentation.dto.response.UserSimpleResponse;
@@ -94,7 +94,7 @@ class UserServiceImplTest {
 
         // when & then 중복된 별명으로 업데이트를 요청하면 예외가 발생한다.
         assertThrows(
-            DuplicatedNickname.class,
+            DuplicatedNicknameException.class,
             () -> userService.updateUserInfo(updateUserRequest, testUser2));
     }
 

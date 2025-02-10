@@ -2,7 +2,7 @@ package com.moonggeul.backend.domain.user.service;
 
 import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.domain.user.domain.repository.UserRepository;
-import com.moonggeul.backend.domain.user.exception.DuplicatedNickname;
+import com.moonggeul.backend.domain.user.exception.DuplicatedNicknameException;
 import com.moonggeul.backend.domain.user.presentation.dto.request.UpdateUserRequest;
 import com.moonggeul.backend.domain.user.presentation.dto.response.UserDetailResponse;
 import com.moonggeul.backend.domain.user.presentation.dto.response.UserSimpleResponse;
@@ -60,7 +60,7 @@ public class UserServiceImpl implements UserService {
     private void validateDuplicatedNickname(String nickname) {
         userRepository.findByNickname(nickname)
             .ifPresent(user -> {
-                throw DuplicatedNickname.EXCEPTION;
+                throw DuplicatedNicknameException.EXCEPTION;
             });
     }
 }
