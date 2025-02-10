@@ -75,4 +75,12 @@ public class User extends BaseEntity {
         this.profileImgUrl = profileImgUrl;
         this.biography = biography;
     }
+
+    public void addFollowingList(Follow follow) {
+        this.followingList.add(follow);
+    }
+
+    public void addFollowerList(Follow follow) {
+        this.followerList.add(follow);
+    }
 }

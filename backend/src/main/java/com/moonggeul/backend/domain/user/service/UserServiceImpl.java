@@ -78,6 +78,8 @@ public class UserServiceImpl implements UserService {
 
 		Follow follow = new Follow(user, toUser);
 		followRepository.save(follow);
+		user.addFollowingList(follow);
+		toUser.addFollowerList(follow);
 	}
 
 	private void validateDuplicatedNickname(String nickname) {
