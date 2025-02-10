@@ -25,6 +25,7 @@ public enum ErrorCode {
 
     /* 404 NOT_FOUND : Resource를 찾을 수 없음 */
     USER_NOT_FOUND(404, "사용자를 찾을 수 없습니다."),
+    ESSAY_DRAFT_NOT_FOUND(404, "임시 저장된 장필이 없습니다."),
 
     /* 500 */
     INTERNAL_SERVER_ERROR(500,"서버 에러"),
