@@ -20,7 +20,6 @@ import org.springframework.data.domain.Slice;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-@Transactional
 @Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
@@ -34,6 +33,7 @@ public class UserServiceImpl implements UserService {
 		return new UserDetailResponse(user.getUserInfo());
 	}
 
+	@Transactional
 	@Override
 	public UserDetailResponse updateUserInfo(UpdateUserRequest updateUserRequest, User user) {
 		User updateUser = userRepository.findById(user.getId())
@@ -65,6 +65,7 @@ public class UserServiceImpl implements UserService {
 		return all.map(u -> new UserSimpleResponse(u.getUserInfo()));
 	}
 
+	@Transactional
 	@Override
 	public void follow(Long toId, User user) {
 		if (user.getId().equals(toId)) {
@@ -72,6 +73,7 @@ public class UserServiceImpl implements UserService {
 		}
 
 		User toUser = userRepository.findById(toId).orElseThrow(() -> UserNotFoundException.EXCEPTION);
+		user = userRepository.findById(user.getId()).orElseThrow(() -> UserNotFoundException.EXCEPTION);
 
 		followRepository.findByFromUserIdAndToUserId(user.getId(), toUser.getId()).ifPresent((f) -> {
 			throw AlreadyFollowingException.EXCEPTION;
@@ -83,12 +85,15 @@ public class UserServiceImpl implements UserService {
 		toUser.addFollowerList(follow);
 	}
 
+	@Transactional
 	@Override
 	public void unfollow(Long toId, User user) {
 		if (user.getId().equals(toId)) {
 			throw CannotFollowSelfException.EXCEPTION;
 		}
 		User toUser = userRepository.findById(toId).orElseThrow(() -> UserNotFoundException.EXCEPTION);
+		user = userRepository.findById(user.getId()).orElseThrow(() -> UserNotFoundException.EXCEPTION);
+
 		Follow follow = followRepository.findByFromUserIdAndToUserId(user.getId(), toUser.getId())
 			.orElseThrow(() -> NotFollowingException.EXCEPTION);
 		followRepository.delete(follow);
