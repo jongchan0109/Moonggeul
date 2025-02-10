@@ -5,6 +5,7 @@ import com.moonggeul.backend.domain.user.presentation.dto.response.UserSimpleRes
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -58,6 +59,12 @@ public class UserController {
     public void follow(@PathVariable("userId") Long userId) {
         User user = userUtils.getUserFromSecurityContext();
         userService.follow(userId, user);
+    }
+
+    @DeleteMapping("/{userId}/follow")
+    public void unfollow(@PathVariable("userId") Long userId) {
+        User user = userUtils.getUserFromSecurityContext();
+        userService.unfollow(userId, user);
     }
 
 
