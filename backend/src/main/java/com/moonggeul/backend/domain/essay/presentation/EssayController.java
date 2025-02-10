@@ -1,5 +1,7 @@
 package com.moonggeul.backend.domain.essay.presentation;
 
+import com.moonggeul.backend.domain.essay.presentation.dto.request.CreateEssayRequest;
+import com.moonggeul.backend.domain.essay.presentation.dto.response.EssayResponse;
 import com.moonggeul.backend.domain.essay.service.EssayService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -10,5 +12,10 @@ import org.springframework.web.bind.annotation.*;
 public class EssayController {
 
     private final EssayService essayService;
+
+    @PostMapping
+    public EssayResponse createEssay(@RequestBody CreateEssayRequest essayRequest) {
+        return essayService.createEssay(essayRequest);
+    }
 
 }
