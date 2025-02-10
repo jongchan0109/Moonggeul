@@ -65,6 +65,10 @@ public class Essay extends BaseEntity {
                 .build();
     }
 
+    public void updateIsDraft() {
+        this.isDraft = false;
+    }
+
     public int getLikeNum() {
         return essayLikes.size();
     }
