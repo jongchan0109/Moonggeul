@@ -74,6 +74,10 @@ public class Essay extends BaseEntity {
         this.isDraft = false;
     }
 
+    public Boolean checkUserIsHost(Long id) {
+        return user.getId().equals(id);
+    }
+
     public int getLikeNum() {
         return essayLikes.size();
     }
