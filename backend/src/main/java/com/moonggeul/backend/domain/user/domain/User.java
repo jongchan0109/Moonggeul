@@ -83,4 +83,12 @@ public class User extends BaseEntity {
     public void addFollowerList(Follow follow) {
         this.followerList.add(follow);
     }
+
+    public void removeFollowing(Follow follow) {
+        this.followingList.remove(follow);
+    }
+
+    public void removeFollower(Follow follow) {
+        this.followerList.remove(follow);
+    }
 }

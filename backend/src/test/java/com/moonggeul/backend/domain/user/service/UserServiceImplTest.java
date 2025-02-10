@@ -9,6 +9,7 @@ import com.moonggeul.backend.domain.user.domain.repository.UserRepository;
 import com.moonggeul.backend.domain.user.exception.AlreadyFollowingException;
 import com.moonggeul.backend.domain.user.exception.CannotFollowSelfException;
 import com.moonggeul.backend.domain.user.exception.DuplicatedNicknameException;
+import com.moonggeul.backend.domain.user.exception.NotFollowingException;
 import com.moonggeul.backend.domain.user.presentation.dto.request.UpdateUserRequest;
 import com.moonggeul.backend.domain.user.presentation.dto.response.UserDetailResponse;
 import com.moonggeul.backend.domain.user.presentation.dto.response.UserSimpleResponse;
@@ -163,6 +164,28 @@ class UserServiceImplTest {
     void userFollowSelf_fail() {
         // given when then 자기 자신을 팔로우하면 얘외가 발생한다.
         assertThrows(CannotFollowSelfException.class, () -> userService.follow(testUser.getId(), testUser));
+    }
+
+    @Test
+    @DisplayName("언팔로우 성공")
+    void userUnfollow_success() {
+        // given testUser가 testUser2를 팔로우 했을 때
+        userService.follow(testUser2.getId(), testUser);
+
+        // when testUser가 testUser2를 언팔로우 하면
+        userService.unfollow(testUser2.getId(), testUser);
+
+        // then testUser와 testUser2의 팔로잉 팔로워 수가 감소한다.
+        assertThat(testUser.getUserInfo().getFollowingCount()).isEqualTo(0);
+        assertThat(testUser2.getUserInfo().getFollowerCount()).isEqualTo(0);
+    }
+
+    @Test
+    @DisplayName("언팔로우 실패")
+    void userUnfollow_fail() {
+        // when & then 팔로우한적 없는 사용자를 언팔로우 하면 예외가 발생한다.
+        assertThrows(NotFollowingException.class, () -> userService.unfollow(testUser2.getId(), testUser));
+
     }
 
 
