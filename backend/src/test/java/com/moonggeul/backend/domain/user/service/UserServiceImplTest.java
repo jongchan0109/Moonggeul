@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.domain.user.domain.repository.UserRepository;
+import com.moonggeul.backend.domain.user.exception.AlreadyFollowingException;
+import com.moonggeul.backend.domain.user.exception.CannotFollowSelfException;
 import com.moonggeul.backend.domain.user.exception.DuplicatedNicknameException;
 import com.moonggeul.backend.domain.user.presentation.dto.request.UpdateUserRequest;
 import com.moonggeul.backend.domain.user.presentation.dto.response.UserDetailResponse;
@@ -132,6 +134,35 @@ class UserServiceImplTest {
 
         // size 만큼 조회된다.
         assertTrue(users.getContent().stream().allMatch(user -> user.getNickname().startsWith("tempUser")));
+    }
+
+    @Test
+    @DisplayName("사용자 팔로우 성공")
+    void userFollow_success() {
+        // when testUser가 testUser2 유저를 팔로우 하면
+        userService.follow(testUser2.getId(), testUser);
+
+        // then testUser와 testUser2의 팔로잉, 팔로워 수가 증가한다.
+        assertThat(testUser.getUserInfo().getFollowingCount()).isEqualTo(1);
+        assertThat(testUser2.getUserInfo().getFollowerCount()).isEqualTo(1);
+
+    }
+
+    @Test
+    @DisplayName("사용자 팔로우 실패_이미 팔로우")
+    void userFollowAlreadyFollow_fail() {
+        // given testUser2가 testUser를 파롤우 했을 때
+        userService.follow(testUser2.getId(), testUser);
+
+        // when & then testUser2가 testUser를 팔로우하면 예외가 발생한다.
+        assertThrows(AlreadyFollowingException.class, () -> userService.follow(testUser2.getId(), testUser));
+    }
+
+    @Test
+    @DisplayName("사용자 팔로우 실패_자기 자신 팔로우")
+    void userFollowSelf_fail() {
+        // given when then 자기 자신을 팔로우하면 얘외가 발생한다.
+        assertThrows(CannotFollowSelfException.class, () -> userService.follow(testUser.getId(), testUser));
     }
 
 
