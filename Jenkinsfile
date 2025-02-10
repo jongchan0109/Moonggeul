@@ -62,7 +62,7 @@ pipeline {
                     sh "ssh -o StrictHostKeyChecking=no ${DEPLOY_HOST} 'chmod 600 ${DEPLOY_PATH}/.env'"
                     // 2. docker-compose.yml 파일도 전송 (이미 EC2에 존재하지 않는다면)
                     sh "scp -o StrictHostKeyChecking=no docker-compose.yml ${DEPLOY_HOST}:${DEPLOY_PATH}/docker-compose.yml"
-                    sh "scp -o StrictHostKeyChecking=no prometheus.yml ${DEPLOY_HOST}:${DEPLOY_PATH}/prometheus.yml"
+                    // sh "scp -o StrictHostKeyChecking=no prometheus.yml ${DEPLOY_HOST}:${DEPLOY_PATH}/prometheus.yml"
                     // 3. 원격 서버에서 docker-compose를 실행하여 컨테이너를 재기동합니다.
                     //    (docker-compose.yml 내에 env_file 옵션을 통해 .env 파일을 로드함)
                     sh """
