@@ -41,7 +41,7 @@ public class SecurityConfig {
                 )
                 .authorizeHttpRequests((registry) ->
                         registry
-                                .requestMatchers("/api/v1/credentials/test-login/**", "/api/v1/credentials/sign-up-test",
+                                .requestMatchers("/api/v1/credentials/test-login/**", "/api/v1/credentials/sign-up-test", "/api/v1/credentials",
                                         "/api/v1/credentials/oauth/link/kakao", "/api/v1/credentials/oauth/kakao",
                                         "/api/v1/credentials/oauth/link/google", "/api/v1/credentials/oauth/google",
                                         "/api/v1/credentials/oauth/valid/register", "/api/v1/credentials/login",
