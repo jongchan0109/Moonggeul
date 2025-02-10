@@ -13,4 +13,6 @@ public interface UserService {
     UserDetailResponse updateUserInfo(UpdateUserRequest updateUserRequest, User user);
 
     Slice<UserSimpleResponse> findAll(String nickname, Pageable pageable, User user);
+
+	void follow(Long userId, User user);
 }
