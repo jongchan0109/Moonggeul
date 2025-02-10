@@ -108,6 +108,13 @@ public class UserServiceImpl implements UserService {
 
 	}
 
+	@Override
+	public Slice<UserSimpleResponse> getFollowers(Pageable pageable, Long userId) {
+		User user = getUser(userId);
+		Slice<Follow> followers = followRepository.findByToUserIdWithUser(user.getId(), pageable);
+		return followers.map(follow -> new UserSimpleResponse(follow.getToUser().getUserInfo()));
+	}
+
 	private User getUser(Long userId) {
 		return userRepository.findById(userId).orElseThrow(() -> UserNotFoundException.EXCEPTION);
 	}
