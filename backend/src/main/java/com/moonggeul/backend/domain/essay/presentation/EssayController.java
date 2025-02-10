@@ -18,4 +18,9 @@ public class EssayController {
         return essayService.createEssay(essayRequest);
     }
 
+    @PostMapping("/draft")
+    public EssayResponse createDraftEssay(@RequestBody CreateEssayRequest createEssayRequest) {
+        return essayService.createEssayDraft(createEssayRequest);
+    }
+
 }
