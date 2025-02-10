@@ -65,6 +65,11 @@ public class Essay extends BaseEntity {
                 .build();
     }
 
+    public void updateEssay(UpdateEssayDto updateEssayDto) {
+        this.title = updateEssayDto.getTitle();
+        this.content = updateEssayDto.getContent();
+    }
+
     public void updateIsDraft() {
         this.isDraft = false;
     }
