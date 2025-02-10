@@ -3,9 +3,17 @@ import axios from "axios";
 import "../styles/Login.css"; // 스타일 파일 경로
 
 const Login = () => {
-  const handleGoogleLogin = () => {
-    console.log("Google 로그인");
-    // Google 로그인 로직 추가 필요
+  const handleGoogleLogin = async () => {
+    try {
+      // 백엔드에서 구글 인증 URL 가져오기
+      const response = await axios.get(
+        "http://i12b206.p.ssafy.io:8080/api/v1/credentials/oauth/link/google"
+      );
+      const googleAuthUrl = response.data.data.link; // 백엔드가 반환하는 인증 URL
+      window.location.href = googleAuthUrl; // 해당 URL로 리다이렉션
+    } catch (error) {
+      console.error("구글 로그인 요청 실패:", error);
+    }
   };
 
   const handleKakaoLogin = async () => {
@@ -32,8 +40,8 @@ const Login = () => {
         <button className="kakao-login" onClick={handleKakaoLogin}></button>
       </div>
       <p className="login-footer">
-        By continuing, you agree to ChatMe's Terms of Service and acknowledge
-        ChatMe's Privacy Policy.
+        By continuing, you agree to Moongeul's Terms of Service and acknowledge
+        Moongeul's Privacy Policy.
       </p>
     </div>
   );
