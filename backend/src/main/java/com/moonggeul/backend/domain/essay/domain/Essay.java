@@ -1,11 +1,16 @@
 package com.moonggeul.backend.domain.essay.domain;
 
+import com.moonggeul.backend.domain.essay.domain.vo.EssayInfoVo;
+import com.moonggeul.backend.domain.essay.service.dto.UpdateEssayDto;
+import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.global.database.BaseEntity;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import java.util.ArrayList;
+import java.util.List;
 
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
@@ -17,17 +22,34 @@ public class Essay extends BaseEntity {
     @Column(name = "essay_id")
     private Long id;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private User user;
+
+    @OneToMany(mappedBy = "essay",cascade = CascadeType.ALL)
+    private List<EssayComment> essayComments = new ArrayList<>();
+
+    @OneToMany(mappedBy = "essay",cascade = CascadeType.ALL)
+    private List<EssayLike> essayLikes = new ArrayList<>();
+
+    private String sentence;
+
     private String title;
 
     @Lob
+    @Column(length = 5000)
     private String content;
 
-    private String imageUrl;
+    @Column(name = "is_draft")
+    private Boolean isDraft;
 
     @Builder
-    public Essay(String title, String content, String imageUrl) {
+    public Essay(User user, String title, String content, boolean isDraft, String sentence) {
+        this.user = user;
         this.title = title;
         this.content = content;
-        this.imageUrl = imageUrl;
+        this.isDraft = isDraft;
+        this.sentence = sentence;
     }
+
 }
