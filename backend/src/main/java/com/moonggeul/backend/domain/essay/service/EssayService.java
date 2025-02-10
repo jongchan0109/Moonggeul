@@ -3,7 +3,9 @@ package com.moonggeul.backend.domain.essay.service;
 import com.moonggeul.backend.domain.essay.domain.Essay;
 import com.moonggeul.backend.domain.essay.domain.repository.EssayRepository;
 import com.moonggeul.backend.domain.essay.presentation.dto.request.CreateEssayRequest;
+import com.moonggeul.backend.domain.essay.presentation.dto.response.EssayResponse;
 import com.moonggeul.backend.domain.user.domain.User;
+import com.moonggeul.backend.global.utils.user.UserUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -27,5 +29,16 @@ public class EssayService {
                 .isDraft(false)
                 .build();
     }
+
+    private EssayResponse getEssayResponse(Essay essay, Long currentUserId) {
+        return new EssayResponse(
+                essay.getEssayInfoVo(),
+                essay.checkUserIsHost(currentUserId),
+                essay.getLikeNum(),
+                essay.getCommentNum(),
+                false);
+    }
+
+
 
 }
