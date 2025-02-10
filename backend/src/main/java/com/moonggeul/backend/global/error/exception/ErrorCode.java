@@ -14,6 +14,7 @@ public enum ErrorCode {
     DUPLICATED_NICKNAME(400,"중복된 작가명입니다." ),
     ALREADY_FOLLOWING(400,"이미 팔로우한 상대입니다," ),
     CANNOT_FOLLOW_SELF(400, "자기 자신을 팔로우할 수 없습니다."),
+    NOT_FOLLOWING(400, "팔로우를 하지 않았습니다."),
 
     /* 401 UNAUTHORIZED : 인증되지 않은 사용자 */
     INVALID_TOKEN(401, "토큰이 유효하지 않습니다."),
