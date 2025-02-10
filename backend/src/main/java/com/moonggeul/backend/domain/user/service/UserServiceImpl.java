@@ -29,15 +29,14 @@ public class UserServiceImpl implements UserService {
 
 	@Transactional(readOnly = true)
 	public UserDetailResponse getUserInfo(Long id) {
-		User user = userRepository.findById(id).orElseThrow(() -> UserNotFoundException.EXCEPTION);
+		User user = getUser(id);
 		return new UserDetailResponse(user.getUserInfo());
 	}
 
 	@Transactional
 	@Override
 	public UserDetailResponse updateUserInfo(UpdateUserRequest updateUserRequest, User user) {
-		User updateUser = userRepository.findById(user.getId())
-			.orElseThrow(() -> UserNotFoundException.EXCEPTION);
+		User updateUser = getUser(user.getId());
 
 		if (!updateUser.getNickname().equals(updateUserRequest.getNickname())) {
 			validateDuplicatedNickname(updateUserRequest.getNickname());
@@ -52,8 +51,7 @@ public class UserServiceImpl implements UserService {
 	public Slice<UserSimpleResponse> findAll(String nickname, Pageable pageable, User currentUser) {
 		Slice<User> all;
 
-		User user = userRepository.findById(currentUser.getId())
-			.orElseThrow(() -> UserNotFoundException.EXCEPTION);
+		User user = getUser(currentUser.getId());
 
 		if (nickname == null || nickname.isEmpty()) {
 			all = userRepository.findAllByIdNot(user.getId(), pageable);
@@ -72,8 +70,8 @@ public class UserServiceImpl implements UserService {
 			throw CannotFollowSelfException.EXCEPTION;
 		}
 
-		User toUser = userRepository.findById(toId).orElseThrow(() -> UserNotFoundException.EXCEPTION);
-		user = userRepository.findById(user.getId()).orElseThrow(() -> UserNotFoundException.EXCEPTION);
+		User toUser = getUser(toId);
+		user = getUser(user.getId());
 
 		followRepository.findByFromUserIdAndToUserId(user.getId(), toUser.getId()).ifPresent((f) -> {
 			throw AlreadyFollowingException.EXCEPTION;
@@ -91,7 +89,7 @@ public class UserServiceImpl implements UserService {
 		if (user.getId().equals(toId)) {
 			throw CannotFollowSelfException.EXCEPTION;
 		}
-		User toUser = userRepository.findById(toId).orElseThrow(() -> UserNotFoundException.EXCEPTION);
+		User toUser = getUser(toId);
 		user = userRepository.findById(user.getId()).orElseThrow(() -> UserNotFoundException.EXCEPTION);
 
 		Follow follow = followRepository.findByFromUserIdAndToUserId(user.getId(), toUser.getId())
@@ -100,6 +98,18 @@ public class UserServiceImpl implements UserService {
 
 		user.removeFollowing(follow);
 		toUser.removeFollower(follow);
+	}
+
+	@Override
+	public Slice<UserSimpleResponse> getFollowings(Pageable pageable, Long userId) {
+		User user = getUser(userId);
+		Slice<Follow> followings = followRepository.findByFromUserIdWithUser(user.getId(), pageable);
+		return followings.map(follow -> new UserSimpleResponse(follow.getToUser().getUserInfo()));
+
+	}
+
+	private User getUser(Long userId) {
+		return userRepository.findById(userId).orElseThrow(() -> UserNotFoundException.EXCEPTION);
 	}
 
 	private void validateDuplicatedNickname(String nickname) {

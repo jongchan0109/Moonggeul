@@ -17,4 +17,6 @@ public interface UserService {
 	void follow(Long userId, User user);
 
 	void unfollow(Long userId, User user);
+
+	Slice<UserSimpleResponse> getFollowings(Pageable pageable, Long userId);
 }
