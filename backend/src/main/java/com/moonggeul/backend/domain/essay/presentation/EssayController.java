@@ -18,6 +18,11 @@ public class EssayController {
         return essayService.createEssay(essayRequest);
     }
 
+    @DeleteMapping("/{id}")
+    public void deleteEssay(@PathVariable("id") Long essayId) {
+        essayService.deleteEssay(essayId);
+    }
+
     @GetMapping("/draft")
     public EssayResponse getDraftEssay() {
         return essayService.getEssayDraft();
