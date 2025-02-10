@@ -21,4 +21,6 @@ public interface FollowRepository extends JpaRepository<Follow, Long> {
 
 	@Query("SELECT f FROM Follow f JOIN FETCH f.fromUser WHERE f.toUser.id = :userId")
 	Slice<Follow> findByToUserIdWithUser(@Param("userId") Long userId, Pageable pageable);
+
+	boolean existsByFromUserIdAndToUserId(Long userId, Long findUserId);
 }

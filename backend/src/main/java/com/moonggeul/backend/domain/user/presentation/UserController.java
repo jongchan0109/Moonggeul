@@ -34,12 +34,13 @@ public class UserController {
 	@GetMapping("/my")
 	public UserDetailResponse getMyInfo() {
 		User user = userUtils.getUserFromSecurityContext();
-		return userService.getUserInfo(user.getId());
+		return userService.getUserInfo(user.getId(), user);
 	}
 
 	@GetMapping("/{userId}")
 	public UserDetailResponse getUser(@PathVariable("userId") Long userId) {
-		return userService.getUserInfo(userId);
+		User user = userUtils.getUserFromSecurityContext();
+		return userService.getUserInfo(userId, user);
 	}
 
 	@PatchMapping

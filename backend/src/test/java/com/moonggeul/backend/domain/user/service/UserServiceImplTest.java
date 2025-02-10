@@ -58,7 +58,7 @@ class UserServiceImplTest {
         Long userId = testUser.getId();
 
         // when 사용자를 조회하면
-        UserDetailResponse userInfo = userService.getUserInfo(userId);
+        UserDetailResponse userInfo = userService.getUserInfo(userId, testUser);
 
         // then 사용자가 반환된다.
         assertThat(userInfo.getUserId()).isEqualTo(userId);
@@ -71,7 +71,7 @@ class UserServiceImplTest {
         Long userId = 999L;
 
         // when & then: 사용자를 조회하면 예외가 발생한다.
-        assertThrows(UserNotFoundException.class, () -> userService.getUserInfo(userId));
+        assertThrows(UserNotFoundException.class, () -> userService.getUserInfo(userId, testUser));
     }
 
     @Test

@@ -8,7 +8,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
 
 public interface UserService {
-	UserDetailResponse getUserInfo(Long id);
+	UserDetailResponse getUserInfo(Long id, User user);
 
     UserDetailResponse updateUserInfo(UpdateUserRequest updateUserRequest, User user);
 
