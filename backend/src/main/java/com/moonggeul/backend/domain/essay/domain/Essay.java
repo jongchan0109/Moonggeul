@@ -52,4 +52,17 @@ public class Essay extends BaseEntity {
         this.sentence = sentence;
     }
 
+    public EssayInfoVo getEssayInfoVo() {
+        return EssayInfoVo.builder()
+                .essayId(id)
+                .title(title)
+                .content(content)
+                .createAt(getCreatedAt())
+                .lastModifyAt(getLastModifiedAt())
+                .hostInfoVO(user.getUserInfo())
+                .isDraft(isDraft)
+                .sentence(sentence)
+                .build();
+    }
+
 }
