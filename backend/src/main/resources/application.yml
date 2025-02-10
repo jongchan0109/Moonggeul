@@ -12,7 +12,7 @@ spring:
     database-platform: org.hibernate.dialect.MySQLDialect
     open-in-view: false
     hibernate:
-      ddl-auto: create-drop
+      ddl-auto: update
     properties:
       hibernate:
         format_sql: true
@@ -29,10 +29,10 @@ logging.level:
 oauth:
   kakao:
     app-id: ${KAKAO_APP_ID}
-    client-id: ${CLIENT_ID}
-    redirect-url: ${REDIRECT_URL}
-    base-url: ${BASE_URL}
-    admin-key: ${ADMIN_KEY}
+    client-id: ${KAKAO_CLIENT_ID}
+    redirect-url: ${KAKAO_REDIRECT_URL}
+    base-url: ${KAKAO_BASE_URL}
+    admin-key: ${KAKAO_ADMIN_KEY}
   google:
     app-id: ${GOOGLE_APP_ID}
     redirect-url: ${GOOGLE_REDIRECT_URL}
