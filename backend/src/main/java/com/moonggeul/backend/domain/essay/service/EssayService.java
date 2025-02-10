@@ -18,6 +18,26 @@ import org.springframework.transaction.annotation.Transactional;
 public class EssayService {
 
     private final EssayRepository essayRepository;
+    private final UserUtils userUtils;
+
+    @Transactional
+    public EssayResponse createEssay(CreateEssayRequest createEssayRequest){
+
+        User user = userUtils.getUserFromSecurityContext();
+
+        return essayRepository.findDraftByUser(user.getId())
+                .map(essay -> {
+                    essay.updateEssay(createEssayRequest.toUpdateEssayDto());
+                    essay.updateIsDraft();
+                    return getEssayResponse(essay, user.getId());
+                })
+                .orElseGet(() -> {
+                    Essay newEssay = makeEssay(createEssayRequest, user);
+                    essayRepository.save(newEssay);
+                    return getEssayResponse(newEssay,user.getId());
+                });
+
+    }
 
     private Essay makeEssay(CreateEssayRequest createEssayRequest,User user){
 
