@@ -3,6 +3,7 @@ package com.moonggeul.backend.domain.essay.service;
 import com.moonggeul.backend.domain.essay.domain.Essay;
 import com.moonggeul.backend.domain.essay.domain.repository.EssayRepository;
 import com.moonggeul.backend.domain.essay.exception.EssayDraftNotFoundException;
+import com.moonggeul.backend.domain.essay.exception.EssayNotFoundException;
 import com.moonggeul.backend.domain.essay.presentation.dto.request.CreateEssayRequest;
 import com.moonggeul.backend.domain.essay.presentation.dto.response.EssayResponse;
 import com.moonggeul.backend.domain.user.domain.User;
@@ -43,6 +44,18 @@ public class EssayService {
     }
 
     @Transactional
+    public void deleteEssay(Long essayId){
+
+        User user = userUtils.getUserFromSecurityContext();
+
+        Essay essay = queryEssay(essayId);
+
+        essay.validUserIsHost(user.getId());
+
+        essayRepository.delete(essay);
+    }
+
+    @Transactional
     public EssayResponse createEssayDraft(CreateEssayRequest createEssayRequest) {
         User user = userUtils.getUserFromSecurityContext();
 
@@ -66,6 +79,12 @@ public class EssayService {
                 .orElseThrow(() -> EssayDraftNotFoundException.EXCEPTION);
 
         return getEssayResponse(essay,currentUserId);
+    }
+
+    public Essay queryEssay(Long id) {
+        return essayRepository
+                .findById(id)
+                .orElseThrow(()-> EssayNotFoundException.EXCEPTION);
     }
 
     private Essay makeEssay(CreateEssayRequest createEssayRequest,User user){
