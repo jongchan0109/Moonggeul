@@ -1,3 +1,8 @@
+/* 폰트 적용 */
+* {
+  font-family: "Spoqa Han Sans Neo", sans-serif;
+}
+
 /* 전체 배경 */
 body {
   margin: 0;
@@ -16,10 +21,12 @@ body {
 
 /* 제목 */
 .login-title {
-  font-size: 2rem;
-  font-weight: bold;
-  color: #333333; /* 어두운 글자 색 */
-  margin-bottom: 20px;
+  color: #0f0f0f;
+  text-align: center;
+  font-size: 36px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
 }
 
 /* 로고 */
@@ -33,6 +40,21 @@ body {
   display: flex;
   flex-direction: column;
   gap: 15px; /* 버튼 간격 */
+}
+
+/* 구글 로그인 버튼 */
+.google-login {
+  width: 300px; /* 카카오 버튼과 동일한 폭 */
+  height: 45px; /* 카카오 버튼과 동일한 높이 */
+  background-image: url("../assets/icons/google-icon.png"); /* 구글 버튼 이미지 경로 */
+  background-repeat: no-repeat; /* 이미지 반복 방지 */
+  background-position: center; /* 이미지 중앙 정렬 */
+  background-size: contain; /* 이미지 비율을 유지하며 크기에 맞춤 */
+  border: none; /* 기본 테두리 제거 */
+}
+
+.google-login:hover {
+  cursor: pointer; /* 마우스 오버 시 포인터 표시 */
 }
 
 /* 카카오 로그인 버튼 (PNG 파일을 배경으로 설정) */
