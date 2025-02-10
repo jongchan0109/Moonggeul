@@ -73,4 +73,9 @@ public class UserController {
 		return userService.getFollowings(pageable, userId);
 	}
 
+	@GetMapping("/{userId}/follower")
+	public Slice<UserSimpleResponse> getFollowers(@PathVariable Long userId, @PageableDefault Pageable pageable) {
+		return userService.getFollowers(pageable, userId);
+	}
+
 }
