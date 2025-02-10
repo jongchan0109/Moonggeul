@@ -65,4 +65,11 @@ public class Essay extends BaseEntity {
                 .build();
     }
 
+    public int getLikeNum() {
+        return essayLikes.size();
+    }
+
+    public int getCommentNum() {
+        return essayComments.size();
+    }
 }
