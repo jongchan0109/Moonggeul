@@ -28,9 +28,11 @@ public class UserServiceImpl implements UserService {
 	private final FollowRepository followRepository;
 
 	@Transactional(readOnly = true)
-	public UserDetailResponse getUserInfo(Long id) {
-		User user = getUser(id);
-		return new UserDetailResponse(user.getUserInfo());
+	public UserDetailResponse getUserInfo(Long id, User user) {
+		User findUser = getUser(id);
+		user = getUser(user.getId());
+		UserDetailResponse userDetailResponse = new UserDetailResponse(findUser.getUserInfo());
+		return checkIsOwnerAndFollowing(userDetailResponse, findUser.getId(), user);
 	}
 
 	@Transactional
@@ -43,7 +45,8 @@ public class UserServiceImpl implements UserService {
 		}
 		updateUser.update(updateUserRequest.getNickname(), updateUserRequest.getProfileImgUrl(),
 			updateUserRequest.getBiography());
-		return new UserDetailResponse(updateUser.getUserInfo());
+		UserDetailResponse userDetailResponse = new UserDetailResponse(updateUser.getUserInfo());
+		return checkIsOwnerAndFollowing(userDetailResponse, updateUser.getId(), updateUser);
 	}
 
 	@Transactional(readOnly = true)
@@ -113,6 +116,12 @@ public class UserServiceImpl implements UserService {
 		User user = getUser(userId);
 		Slice<Follow> followers = followRepository.findByToUserIdWithUser(user.getId(), pageable);
 		return followers.map(follow -> new UserSimpleResponse(follow.getToUser().getUserInfo()));
+	}
+
+	private UserDetailResponse checkIsOwnerAndFollowing(UserDetailResponse userDetailResponse, Long findUser, User currentUser) {
+		userDetailResponse.checkOwner(findUser.equals(currentUser.getId()));
+		userDetailResponse.checkFollowed(followRepository.existsByFromUserIdAndToUserId(currentUser.getId(), findUser));
+		return userDetailResponse;
 	}
 
 	private User getUser(Long userId) {

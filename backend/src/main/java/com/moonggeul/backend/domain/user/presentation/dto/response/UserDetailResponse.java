@@ -18,9 +18,11 @@ public class UserDetailResponse {
 	private final Integer followingCount;
 	private final Integer followerCount;
 
+	private Boolean isOwner;
+	private Boolean isFollowed;
+
 	private final LocalDateTime createdAt;
 	private final LocalDateTime lastModifiedAt;
-
 
 	public UserDetailResponse(UserInfoVo userInfo) {
 		this.userId = userInfo.getUserId();
@@ -32,5 +34,13 @@ public class UserDetailResponse {
 		this.followerCount = userInfo.getFollowerCount();
 		this.createdAt = userInfo.getCreatedAt();
 		this.lastModifiedAt = userInfo.getLastModifiedAt();
+	}
+
+	public void checkOwner(boolean isOwner) {
+		this.isOwner = isOwner;
+	}
+
+	public void checkFollowed(boolean isFollowed) {
+		this.isFollowed = isFollowed;
 	}
 }
