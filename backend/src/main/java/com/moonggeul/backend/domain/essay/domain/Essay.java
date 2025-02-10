@@ -1,6 +1,7 @@
 package com.moonggeul.backend.domain.essay.domain;
 
 import com.moonggeul.backend.domain.essay.domain.vo.EssayInfoVo;
+import com.moonggeul.backend.domain.essay.exception.NotEssayHostException;
 import com.moonggeul.backend.domain.essay.service.dto.UpdateEssayDto;
 import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.global.database.BaseEntity;
@@ -72,6 +73,13 @@ public class Essay extends BaseEntity {
 
     public void updateIsDraft() {
         this.isDraft = false;
+    }
+
+    public void validUserIsHost(Long id) {
+        if (!checkUserIsHost(id)) {
+            throw NotEssayHostException.EXCEPTION;
+        }
+
     }
 
     public Boolean checkUserIsHost(Long id) {
