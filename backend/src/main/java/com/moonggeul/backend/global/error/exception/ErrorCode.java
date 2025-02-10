@@ -12,6 +12,8 @@ public enum ErrorCode {
     NOT_NULL_TOKEN(400, "토큰 값이 NULL일 수 없습니다"),
     MISMATCH_USER_OAUTH_ID(400, "유저의  OAuth ID값이 토큰 ID 값과 일치하지 않습니다"),
     DUPLICATED_NICKNAME(400,"중복된 작가명입니다." ),
+    ALREADY_FOLLOWING(400,"이미 팔로우한 상대입니다," ),
+    CANNOT_FOLLOW_SELF(400, "자기 자신을 팔로우할 수 없습니다."),
 
     /* 401 UNAUTHORIZED : 인증되지 않은 사용자 */
     INVALID_TOKEN(401, "토큰이 유효하지 않습니다."),

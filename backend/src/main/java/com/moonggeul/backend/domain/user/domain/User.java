@@ -1,5 +1,8 @@
 package com.moonggeul.backend.domain.user.domain;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.moonggeul.backend.domain.user.domain.vo.UserInfoVo;
 import com.moonggeul.backend.global.database.BaseEntity;
 import jakarta.persistence.*;
@@ -32,6 +35,12 @@ public class User extends BaseEntity {
     @Enumerated(EnumType.STRING)
     private final AccountRole accountRole = AccountRole.USER;
 
+    @OneToMany(mappedBy = "toUser", cascade = CascadeType.ALL)
+    private final List<Follow> followerList = new ArrayList<>();
+
+    @OneToMany(mappedBy = "fromUser", cascade = CascadeType.ALL)
+    private final List<Follow> followingList = new ArrayList<>();
+
     @Builder
     public User(
             String nickname,
@@ -54,6 +63,8 @@ public class User extends BaseEntity {
             .oauthId(oauthId)
             .profileImgUrl(profileImgUrl)
             .biography(biography)
+            .followerCount(followerList.size())
+            .followingCount(followingList.size())
             .createdAt(getCreatedAt())
             .lastModifiedAt(getLastModifiedAt())
             .build();
@@ -63,5 +74,13 @@ public class User extends BaseEntity {
         this.nickname = nickname;
         this.profileImgUrl = profileImgUrl;
         this.biography = biography;
+    }
+
+    public void addFollowingList(Follow follow) {
+        this.followingList.add(follow);
+    }
+
+    public void addFollowerList(Follow follow) {
+        this.followerList.add(follow);
     }
 }

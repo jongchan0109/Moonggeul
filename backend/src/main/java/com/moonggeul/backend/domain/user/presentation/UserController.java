@@ -8,6 +8,7 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -51,6 +52,12 @@ public class UserController {
         @RequestParam(value = "nickname", required = false) String nickname) {
         User user = userUtils.getUserFromSecurityContext();
         return userService.findAll(nickname, pageable, user);
+    }
+
+    @PostMapping("/{userId}/follow")
+    public void follow(@PathVariable("userId") Long userId) {
+        User user = userUtils.getUserFromSecurityContext();
+        userService.follow(userId, user);
     }
 
 
