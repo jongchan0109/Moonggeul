@@ -81,6 +81,17 @@ public class EssayService {
         return getEssayResponse(essay,currentUserId);
     }
 
+    public EssayResponse getEssayDetail(Long essayId) {
+
+        Long currentUserId = securityUtils.getCurrentUserId();
+
+        Essay essay = queryEssay(essayId);
+
+        essay.validDraft();
+
+        return getEssayResponse(essay,currentUserId);
+    }
+
     public Essay queryEssay(Long id) {
         return essayRepository
                 .findById(id)
