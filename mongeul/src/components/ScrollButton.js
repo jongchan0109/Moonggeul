@@ -1,25 +1,20 @@
 import React from "react";
+import "./ScrollButton.css"; //  CSS 파일 추가
 
 const ScrollButton = ({ onClick }) => {
   return (
     <button
       onClick={onClick}
-      style={{
-        border: "none",
-        background: "none",
-        cursor: "pointer",
-        fontSize: "20px",
-        display: "block",
-        margin: "20px auto",
-      }}
+      className="scroll-button" //  CSS 애니메이션 적용
     >
-      <p style={{ maxWidth: "400px", fontSize: "16px", color: "#666" }}>
-        지금까지 만들어진 뭉글의 단필
-      </p>
+      {/* 설명 텍스트 */}
+      <p className="scroll-text">지금까지 만들어진 뭉글의 단필</p>
+
+      {/* 이미지 */}
       <img
-        src="/scrollimg.png" // public 폴더에서 직접 불러오기
+        src="/scrollimg.png"
         alt="Scroll Down"
-        style={{ width: "40px", height: "40px" }}
+        className="scroll-img" //  CSS 애니메이션 적용
       />
     </button>
   );
