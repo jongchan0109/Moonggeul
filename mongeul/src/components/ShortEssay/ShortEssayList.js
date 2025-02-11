@@ -28,8 +28,6 @@ const ShortEssayList = ({ posts }) => {
           <div
             key={post.shortEssayId}
             style={{
-              transform: index === currentSlide ? "scale(1.0)" : "scale(0.85)", //  중앙 카드만 크게
-              opacity: index === currentSlide ? "1" : "0.5", //  양옆 카드는 흐리게
               transition:
                 "transform 0.3s ease-in-out, opacity 0.3s ease-in-out", //  부드러운 전환 효과
               padding: "10px",
@@ -37,9 +35,10 @@ const ShortEssayList = ({ posts }) => {
               justifyContent: "center",
               alignItems: "center",
               overflow: "hidden", //  슬라이드 겹침 방지
+              width: "100%",
             }}
           >
-            <ShortEssay post={post} width="350px" height="500px" />{" "}
+            <ShortEssay post={post} width="350px" height="500px" />
             {/*  카드 크기 조정 */}
           </div>
         ))}
