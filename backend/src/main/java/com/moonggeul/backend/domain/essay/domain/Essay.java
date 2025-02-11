@@ -1,6 +1,7 @@
 package com.moonggeul.backend.domain.essay.domain;
 
 import com.moonggeul.backend.domain.essay.domain.vo.EssayInfoVo;
+import com.moonggeul.backend.domain.essay.exception.EssayNotFoundException;
 import com.moonggeul.backend.domain.essay.exception.NotEssayHostException;
 import com.moonggeul.backend.domain.essay.service.dto.UpdateEssayDto;
 import com.moonggeul.backend.domain.user.domain.User;
@@ -92,5 +93,11 @@ public class Essay extends BaseEntity {
 
     public int getCommentNum() {
         return essayComments.size();
+    }
+
+    public void validDraft() {
+        if (isDraft) {
+            throw EssayNotFoundException.EXCEPTION;
+        }
     }
 }

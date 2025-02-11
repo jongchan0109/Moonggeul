@@ -33,4 +33,9 @@ public class EssayController {
         return essayService.createEssayDraft(createEssayRequest);
     }
 
+    @GetMapping("/{id}")
+    public EssayResponse getEssayDetail(@PathVariable("id") Long essayId) {
+        return essayService.getEssayDetail(essayId);
+    }
+
 }
