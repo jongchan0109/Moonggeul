@@ -5,8 +5,13 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
     image: rublin322/moonggeul-frontend:latest
+    volumes:
+      - /etc/letsencrypt/live/i12b206.p.ssafy.io:/etc/letsencrypt/live/i12b206.p.ssafy.io:ro
+      - /etc/letsencrypt/archive/i12b206.p.ssafy.io:/etc/letsencrypt/archive/i12b206.p.ssafy.io:ro
+      - /etc/letsencrypt/privkey.pem:/etc/letsencrypt/privkey.pem:ro
     ports:
       - "80:80"
+      - "443:443"
     env_file:
       - .env
     depends_on:
