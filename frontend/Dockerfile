@@ -1,22 +1,22 @@
-# Stage 1: React 앱 빌드
+# # Stage 1: React 앱 빌드
 	
-# Node LTS 버전 사용
-FROM node:22.13-alpine AS builder
+# # Node LTS 버전 사용
+# FROM node:22.13-alpine AS builder
 
-# 작업 디렉토리 설정
-WORKDIR /app
+# # 작업 디렉토리 설정
+# WORKDIR /app
 
-# 의존성 파일을 먼저 복사하여 캐시 활용
-COPY package.json package-lock.json ./
+# # 의존성 파일을 먼저 복사하여 캐시 활용
+# COPY package.json package-lock.json ./
 
-# npm 캐시 사용을 위해 node_modules 볼륨 설정
-RUN npm ci --omit=dev
+# # npm 캐시 사용을 위해 node_modules 볼륨 설정
+# RUN npm ci --omit=dev
 
-# 전체 소스 복사
-COPY . .
+# # 전체 소스 복사
+# COPY . .
 
-# React 빌드
-RUN npm run build
+# # React 빌드
+# RUN npm run build
 
 
 # Stage 2: Nginx로 정적 파일 서빙
@@ -28,7 +28,7 @@ FROM nginx:1.26-alpine
 COPY nginx.conf /etc/nginx/nginx.conf
 
 # React 빌드 산출물 복사
-COPY --from=builder /app/build /usr/share/nginx/html
+# COPY --from=builder /app/build /usr/share/nginx/html
 
 # 실행 포트
 EXPOSE 80
