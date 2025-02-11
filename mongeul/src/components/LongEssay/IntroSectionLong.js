@@ -25,7 +25,7 @@ const IntroSectionLong = () => {
   return (
     <div className={styles.cardlarge3}>
       <div className={styles.rectangleParent}>
-        <img className={styles.groupChild} alt="" src="/LongMainImg.jpg" />
+        <img className={styles.groupChild} alt="" src="/longmainimg.jpg" />
         <div className={styles.groupItem} />
       </div>
 
