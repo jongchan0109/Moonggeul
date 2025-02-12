@@ -1,10 +1,12 @@
 package com.moonggeul.backend.domain.shortessay.service;
 
 import static org.assertj.core.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -15,6 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.moonggeul.backend.domain.asset.keyword.domain.Keyword;
 import com.moonggeul.backend.domain.asset.keyword.domain.repository.KeywordRepository;
+import com.moonggeul.backend.domain.shortessay.exception.ShortEssayNotFoundException;
 import com.moonggeul.backend.domain.shortessay.presentation.request.WriteShortEssayRequest;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayDetailResponse;
 import com.moonggeul.backend.domain.user.domain.User;
@@ -68,7 +71,35 @@ class ShortEssayServiceImplTest {
 		assertThat(response.getHostInfo().getUserNickname()).isEqualTo(testUser.getNickname());
 		assertThat(response.getContent()).isEqualTo(writeShortEssayRequest.getContent());
 		assertThat(response.getImgUrl()).isEqualTo(writeShortEssayRequest.getImgUrl());
+	}
 
+	@Test
+	@DisplayName("단필 조회 성공")
+	void getShortEssay_success() {
+
+		// given 단필이 작성되어 있을 때
+		List<String> keywords = new ArrayList<>();
+		keywords.add("단어1");
+		keywords.add("단어2");
+		WriteShortEssayRequest writeShortEssayRequest = new WriteShortEssayRequest("단필 테스트", "단필테스트2", keywords);
+		ShortEssayDetailResponse response = shortEssayService.write(writeShortEssayRequest, testUser);
+
+		// when 단필을 조회하면
+		ShortEssayDetailResponse shortEssay = shortEssayService.getShortEssay(response.getShortEssayId(), testUser);
+
+		// then
+		assertThat(shortEssay).isNotNull();
+		assertThat(shortEssay.getContent()).isEqualTo(writeShortEssayRequest.getContent());
+		assertThat(shortEssay.getImgUrl()).isEqualTo(writeShortEssayRequest.getImgUrl());
+		assertThat(shortEssay.getHostInfo().getUserNickname()).isEqualTo(testUser.getNickname());
+		assertThat(shortEssay.getHostInfo().getUserId()).isEqualTo(testUser.getId());
+	}
+
+	@Test
+	@DisplayName("단필 조회 실패")
+	void getShortEssay_fail() {
+		// when & then 없는 단필을 조회하면 예외가 발생한다.
+		assertThrows(ShortEssayNotFoundException.class, () -> shortEssayService.getShortEssay(999L, testUser));
 	}
 
 }
