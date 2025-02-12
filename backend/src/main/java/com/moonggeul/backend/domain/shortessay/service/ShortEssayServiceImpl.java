@@ -1,6 +1,8 @@
 package com.moonggeul.backend.domain.shortessay.service;
 
 import com.moonggeul.backend.domain.shortessay.exception.ShortEssayNotLikedException;
+import com.moonggeul.backend.domain.user.domain.repository.UserRepository;
+import com.moonggeul.backend.global.exception.UserNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -43,6 +45,7 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 	private final KeywordService keywordService;
 	private final ShortEssayCommentRepository shortEssayCommentRepository;
 	private final ShortEssayLikeRepository shortEssayLikeRepository;
+	private final UserRepository userRepository;
 
 
 	@Override
@@ -197,6 +200,13 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 			.map(shortEssay -> createShortEssayDetailResponse(
                 shortEssay, user))
 			.collect(Collectors.toList());
+	}
+
+	@Override
+	public Slice<ShortEssayDetailResponse> getUserShortEssays(Long userId, Pageable pageable, User currentUser) {
+		userRepository.findById(userId).orElseThrow(() -> UserNotFoundException.EXCEPTION);
+		Slice<ShortEssay> shortEssays = shortEssayRepository.findAllByUserId(userId, pageable);
+		return shortEssays.map(shortEssay -> createShortEssayDetailResponse(shortEssay, currentUser));
 	}
 
 	private ShortEssay findById(Long shortEssayId) {

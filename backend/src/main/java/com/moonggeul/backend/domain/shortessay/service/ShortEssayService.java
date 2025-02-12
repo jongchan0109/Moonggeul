@@ -29,4 +29,6 @@ public interface ShortEssayService {
     void unlike(Long shortEssayId, User user);
 
 	List<ShortEssayDetailResponse> getShortEssayShorts(Long currentShortEssayId, int size, String direction, User user);
+
+	Slice<ShortEssayDetailResponse> getUserShortEssays(Long userId, Pageable pageable, User currentUser);
 }
