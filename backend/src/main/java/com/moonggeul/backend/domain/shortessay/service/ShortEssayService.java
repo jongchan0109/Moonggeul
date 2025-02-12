@@ -1,5 +1,6 @@
 package com.moonggeul.backend.domain.shortessay.service;
 
+import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayCommentResponse;
 import java.util.List;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
@@ -31,4 +32,6 @@ public interface ShortEssayService {
 	List<ShortEssayDetailResponse> getShortEssayShorts(Long currentShortEssayId, int size, String direction, User user);
 
 	Slice<ShortEssayDetailResponse> getUserShortEssays(Long userId, Pageable pageable, User currentUser);
+
+	Slice<ShortEssayCommentResponse> getComments(Long shortEssayId, Pageable pageable, User user);
 }
