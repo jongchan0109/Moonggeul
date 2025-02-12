@@ -99,4 +99,9 @@ public class EssayController {
         essayService.createEssayComment(essayId, createEssayCommentRequest);
     }
 
+    @DeleteMapping("comment/{commentId}")
+    public void deleteEssayComment(@PathVariable("commentId") Long commentId) {
+        essayService.deleteEssayComment(commentId);
+    }
+
 }
