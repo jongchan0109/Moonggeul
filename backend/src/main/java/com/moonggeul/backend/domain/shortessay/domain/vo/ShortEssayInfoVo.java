@@ -22,7 +22,7 @@ public class ShortEssayInfoVo {
 	private final Integer commentCount;
 
 	private final List<String> keywords;
-	private final List<String> todayKeywords;
+	private final List<String> currentKeywords;
 
 	private final LocalDateTime createdAt;
 	private final LocalDateTime lastModifiedAt;

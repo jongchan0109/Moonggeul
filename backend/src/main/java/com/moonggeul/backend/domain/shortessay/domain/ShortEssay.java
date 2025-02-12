@@ -33,9 +33,9 @@ public class ShortEssay extends BaseEntity {
     private final List<String> keywords = new ArrayList<>();
 
     @ElementCollection
-    @CollectionTable(name = "today_shory-essay_keyword", joinColumns = @JoinColumn(name = "short_essay_id"))
-    @Column(name = "today_keyword")
-    private final List<String> todayKeywords = new ArrayList<>();
+    @CollectionTable(name = "current_shory_essay_keyword", joinColumns = @JoinColumn(name = "short_essay_id"))
+    @Column(name = "current_keyword")
+    private final List<String> currentKeywords = new ArrayList<>();
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
@@ -48,12 +48,12 @@ public class ShortEssay extends BaseEntity {
     private final List<ShortEssayLike> likes = new ArrayList<>();
 
     @Builder
-    public ShortEssay(String content, String imgUrl, User user, List<String> keywords, List<String> todayKeywords) {
+    public ShortEssay(String content, String imgUrl, User user, List<String> keywords, List<String> currentKeywords) {
         this.content = content;
         this.imgUrl = imgUrl;
         this.user = user;
         this.keywords.addAll(keywords);
-        this.todayKeywords.addAll(todayKeywords);
+        this.currentKeywords.addAll(currentKeywords);
     }
 
     public ShortEssayInfoVo getShortEssayInfo() {
@@ -69,7 +69,7 @@ public class ShortEssay extends BaseEntity {
             .createdAt(getCreatedAt())
             .lastModifiedAt(getLastModifiedAt())
             .keywords(new ArrayList<>(keywords))
-            .todayKeywords(new ArrayList<>(todayKeywords))
+            .currentKeywords(new ArrayList<>(currentKeywords))
             .build();
     }
 

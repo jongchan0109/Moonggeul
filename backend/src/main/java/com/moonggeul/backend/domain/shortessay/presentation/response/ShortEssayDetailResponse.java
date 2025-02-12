@@ -21,7 +21,7 @@ public class ShortEssayDetailResponse {
 	private final HostInfo hostInfo;
 
 	private final List<String> keywords;
-	private final List<String> todayKeywords;
+	private final List<String> currentKeywords;
 
 	private boolean isOwner;
 	private boolean isLiked;
@@ -38,7 +38,7 @@ public class ShortEssayDetailResponse {
 		this.createdAt = shortEssayInfo.getCreatedAt();
 		this.lastModifiedAt = shortEssayInfo.getLastModifiedAt();
 		this.keywords = shortEssayInfo.getKeywords();
-		this.todayKeywords = shortEssayInfo.getTodayKeywords();
+		this.currentKeywords = shortEssayInfo.getCurrentKeywords();
 
 		this.hostInfo = new HostInfo(shortEssayInfo.getUserId(), shortEssayInfo.getUserNickname(),
 			shortEssayInfo.getUserProfileImgUrl());
