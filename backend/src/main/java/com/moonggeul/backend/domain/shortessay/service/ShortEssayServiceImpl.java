@@ -16,8 +16,6 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.moonggeul.backend.domain.asset.keyword.presentation.dto.response.KeywordResponse;
-import com.moonggeul.backend.domain.asset.keyword.service.KeywordService;
 import com.moonggeul.backend.domain.shortessay.domain.ShortEssay;
 import com.moonggeul.backend.domain.shortessay.domain.ShortEssayComment;
 import com.moonggeul.backend.domain.shortessay.domain.ShortEssayLike;
@@ -43,7 +41,6 @@ import lombok.RequiredArgsConstructor;
 public class ShortEssayServiceImpl implements ShortEssayService {
 
 	private final ShortEssayRepository shortEssayRepository;
-	private final KeywordService keywordService;
 	private final ShortEssayCommentRepository shortEssayCommentRepository;
 	private final ShortEssayLikeRepository shortEssayLikeRepository;
 	private final UserRepository userRepository;
@@ -52,19 +49,12 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 	@Override
 	public ShortEssayDetailResponse write(WriteShortEssayRequest writeShortEssayRequest,
 		User user) {
-
-		List<KeywordResponse> currentWords = keywordService.getCurrentWords();
-		List<String> currentKeywords = new ArrayList<>();
-		for (KeywordResponse keywordResponse : currentWords) {
-			currentKeywords.add(keywordResponse.getWord());
-		}
-
 		ShortEssay shortEssay = ShortEssay.builder()
 			.content(writeShortEssayRequest.getContent())
 			.imgUrl(writeShortEssayRequest.getImgUrl())
 			.user(user)
 			.keywords(getKeywordsOrDefault(writeShortEssayRequest.getKeywords()))
-			.todayKeywords(currentKeywords)
+			.currentKeywords(writeShortEssayRequest.getCurrentKeywords())
 			.build();
 
 		ShortEssay savedShortEssay = shortEssayRepository.save(shortEssay);
