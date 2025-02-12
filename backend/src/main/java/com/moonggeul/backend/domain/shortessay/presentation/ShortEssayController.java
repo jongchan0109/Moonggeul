@@ -107,4 +107,15 @@ public class ShortEssayController {
         return shortEssayService.getShortEssayShorts(currentId, size, direction, user);
     }
 
+    @GetMapping("users/{userId}")
+    public Slice<ShortEssayDetailResponse> getUserShortEssays(@PathVariable Long userId, @PageableDefault Pageable pageable) {
+        User user = userUtils.getUserFromSecurityContext();
+        return shortEssayService.getUserShortEssays(userId, pageable, user);
+    }
+    @GetMapping("users/my")
+    public Slice<ShortEssayDetailResponse> getMyShortEssays(@PageableDefault Pageable pageable) {
+        User user = userUtils.getUserFromSecurityContext();
+        return shortEssayService.getUserShortEssays(user.getId(), pageable, user);
+    }
+
 }

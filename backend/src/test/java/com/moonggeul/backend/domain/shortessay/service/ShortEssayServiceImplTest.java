@@ -356,7 +356,7 @@ class ShortEssayServiceImplTest {
     @DisplayName("단필 쇼츠")
     void readShortEssayList() {
 
-        // given
+        // given 단필들이 있을 때
         List<String> keywords = new ArrayList<>();
         keywords.add("단어1");
         keywords.add("단어2");
@@ -367,10 +367,11 @@ class ShortEssayServiceImplTest {
                 testUser);
         }
 
-        // when
+        // when 단필 목록을 조회하면
         List<ShortEssayDetailResponse> next = shortEssayService.getShortEssayShorts(
             last.getShortEssayId(), 10, "next", testUser);
 
+        // then 성공적으로 조회된다.
         for (int i = 0; i < 10; i++) {
             ShortEssayDetailResponse shortEssayDetailResponse = next.get(i);
             assertThat(shortEssayDetailResponse.getContent()).isEqualTo("내용" + (100 - i - 1));
@@ -382,7 +383,7 @@ class ShortEssayServiceImplTest {
     @DisplayName("단필 쇼츠 반대 방향")
     void readShortEssayList_circular() {
 
-        // given
+        // given 단필들이 있을 때
         List<String> keywords = new ArrayList<>();
         keywords.add("단어1");
         keywords.add("단어2");
@@ -393,13 +394,42 @@ class ShortEssayServiceImplTest {
                 testUser);
         }
 
-        // when
+        // when 단필 목록을 조회하면
         List<ShortEssayDetailResponse> next = shortEssayService.getShortEssayShorts(
             last.getShortEssayId(), 10, "prev", testUser);
 
+        // then 성공적으로 조회된다.
         for (int i = 0; i < 10; i++) {
             ShortEssayDetailResponse shortEssayDetailResponse = next.get(i);
             assertThat(shortEssayDetailResponse.getContent()).isEqualTo("내용" + (i + 1));
         }
     }
+
+    @Test
+    @DisplayName("사용자의 장필 조회")
+    void shortEssayList() {
+
+        // given 단필들이 있을 때
+        List<String> keywords = new ArrayList<>();
+        keywords.add("단어1");
+        keywords.add("단어2");
+        for (int i = 1; i <= 10; i++) {
+            shortEssayService.write(
+                new WriteShortEssayRequest("내용" + i, "imageUrl" + i, keywords),
+                testUser);
+        }
+
+        // when 사용자의 단필 목록을 조회하면
+        Slice<ShortEssayDetailResponse> result = shortEssayService.getUserShortEssays(
+            testUser.getId(), PageRequest.of(0, 10), testUser);
+
+        // then: 최신순으로 정렬되어 있다.
+        List<ShortEssayDetailResponse> essays = result.getContent();
+
+        assertThat(essays)
+            .isNotEmpty()
+            .isSortedAccordingTo((e1, e2) -> e2.getCreatedAt().compareTo(e1.getCreatedAt()));
+
+    }
+
 }
