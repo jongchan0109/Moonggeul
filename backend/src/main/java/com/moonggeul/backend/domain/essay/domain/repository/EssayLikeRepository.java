@@ -12,4 +12,8 @@ public interface EssayLikeRepository extends JpaRepository<EssayLike,Long> {
 
     boolean existsByEssayAndUser(Essay essay, User user);
 
+    @Modifying
+    @Query("DELETE FROM EssayLike el WHERE el.essay = :essay AND el.user = :user")
+    void deleteByEssayAndUser(@Param("essay") Essay essay, @Param("user") User user);
+
 }
