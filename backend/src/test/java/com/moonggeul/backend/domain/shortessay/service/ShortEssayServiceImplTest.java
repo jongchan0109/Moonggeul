@@ -163,15 +163,14 @@ class ShortEssayServiceImplTest {
 		}
 
 		// when 페이징을 조회하면
-		Slice<ShortEssayDetailResponse> result = shortEssayService.getShortEssays("latest", PageRequest.of(0, 10),
+		Slice<ShortEssayDetailResponse> result = shortEssayService.getShortEssays("latest", "단어", PageRequest.of(0, 10),
 			testUser);
 
 		// then 조회된다.
 		assertNotNull(result);
+
 		assertEquals(10, result.getContent().size());
-
 		assertTrue(result.getContent().get(0).getCreatedAt().isAfter(result.getContent().get(1).getCreatedAt()));
-
 		assertTrue(result.getContent().get(0).getCreatedAt().isAfter(result.getContent().get(9).getCreatedAt()));
 	}
 
