@@ -130,6 +130,9 @@ services:
       - prometheus
     env_file:
       - .env
+    environment:
+      - GF_SERVER_ROOT_URL=https://i12b206.p.ssafy.io/grafana/
+      - GF_SERVER_SERVE_FROM_SUB_PATH=true
     networks:
       - moonggeul-network
 
