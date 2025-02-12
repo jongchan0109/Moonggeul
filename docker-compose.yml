@@ -24,7 +24,6 @@ services:
 
   backend1:
     container_name: backend1
-    # hostname: backend
     build:
       context: ./backend
       dockerfile: Dockerfile
@@ -45,14 +44,9 @@ services:
       retries: 5
     networks:
       - moonggeul-network
-    # deploy:
-    #   replicas: 2
-    #   restart_policy:
-    #     condition: any
 
   backend2:
     container_name: backend2
-    # hostname: backend
     build:
       context: ./backend
       dockerfile: Dockerfile
@@ -73,10 +67,6 @@ services:
       retries: 5
     networks:
       - moonggeul-network
-    # deploy:
-    #   replicas: 2
-    #   restart_policy:
-    #     condition: any
 
   mysql:
     container_name: mysql
@@ -138,34 +128,6 @@ services:
       - prometheus
     env_file:
       - .env
-    networks:
-      - moonggeul-network
-
-  mysqld_exporter:
-    image: prom/mysqld-exporter:v0.16.0
-    container_name: mysqld_exporter
-    restart: always
-    ports:
-      - "9104:9104"
-    environment:
-      - DATA_SOURCE_NAME=moonggeul_user:mysecretpassword@tcp(mysql:3306)/moonggeul
-    depends_on:
-      mysql:
-        condition: service_healthy
-    networks:
-      - moonggeul-network
-
-  redis_exporter:
-    image: oliver006/redis_exporter:v1.67.0
-    container_name: redis_exporter
-    restart: always
-    ports:
-      - "9121:9121"
-    environment:
-      - REDIS_ADDR=redis:6379
-    depends_on:
-      redis:
-        condition: service_healthy
     networks:
       - moonggeul-network
 
