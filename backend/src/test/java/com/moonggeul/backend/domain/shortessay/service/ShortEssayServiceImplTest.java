@@ -28,7 +28,9 @@ import com.moonggeul.backend.domain.shortessay.presentation.request.WriteShortEs
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayDetailResponse;
 import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.domain.user.domain.repository.UserRepository;
+import org.springframework.transaction.annotation.Transactional;
 
+@Transactional
 @SpringBootTest
 @ActiveProfiles("test")
 class ShortEssayServiceImplTest {
@@ -41,6 +43,7 @@ class ShortEssayServiceImplTest {
 
     @Autowired
     private UserRepository userRepository;
+
 
     User testUser;
     User testUser2;
@@ -349,4 +352,54 @@ class ShortEssayServiceImplTest {
             () -> shortEssayService.unlike(response.getShortEssayId(), testUser));
     }
 
+    @Test
+    @DisplayName("단필 쇼츠")
+    void readShortEssayList() {
+
+        // given
+        List<String> keywords = new ArrayList<>();
+        keywords.add("단어1");
+        keywords.add("단어2");
+        ShortEssayDetailResponse last = null;
+        for (int i = 1; i <= 100; i++) {
+            last = shortEssayService.write(
+                new WriteShortEssayRequest("내용" + i, "imageUrl" + i, keywords),
+                testUser);
+        }
+
+        // when
+        List<ShortEssayDetailResponse> next = shortEssayService.getShortEssayShorts(
+            last.getShortEssayId(), 10, "next", testUser);
+
+        for (int i = 0; i < 10; i++) {
+            ShortEssayDetailResponse shortEssayDetailResponse = next.get(i);
+            assertThat(shortEssayDetailResponse.getContent()).isEqualTo("내용" + (100 - i - 1));
+        }
+    }
+
+
+    @Test
+    @DisplayName("단필 쇼츠 반대 방향")
+    void readShortEssayList_circular() {
+
+        // given
+        List<String> keywords = new ArrayList<>();
+        keywords.add("단어1");
+        keywords.add("단어2");
+        ShortEssayDetailResponse last = null;
+        for (int i = 1; i <= 100; i++) {
+            last = shortEssayService.write(
+                new WriteShortEssayRequest("내용" + i, "imageUrl" + i, keywords),
+                testUser);
+        }
+
+        // when
+        List<ShortEssayDetailResponse> next = shortEssayService.getShortEssayShorts(
+            last.getShortEssayId(), 10, "prev", testUser);
+
+        for (int i = 0; i < 10; i++) {
+            ShortEssayDetailResponse shortEssayDetailResponse = next.get(i);
+            assertThat(shortEssayDetailResponse.getContent()).isEqualTo("내용" + (i + 1));
+        }
+    }
 }

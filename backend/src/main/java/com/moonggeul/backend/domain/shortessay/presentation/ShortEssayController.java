@@ -1,5 +1,6 @@
 package com.moonggeul.backend.domain.shortessay.presentation;
 
+import java.util.List;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
 import org.springframework.data.web.PageableDefault;
@@ -94,7 +95,16 @@ public class ShortEssayController {
     public void unLikeShortEssay(@PathVariable(name = "shortEssayId") Long shortEssayId) {
         User user = userUtils.getUserFromSecurityContext();
         shortEssayService.unlike(shortEssayId, user);
+    }
 
+    @GetMapping("/shorts")
+    public List<ShortEssayDetailResponse> getShorts(
+        @RequestParam(required = false) Long currentId,
+        @RequestParam(defaultValue = "10") int size,
+        @RequestParam(defaultValue = "next") String direction
+    ) {
+        User user = userUtils.getUserFromSecurityContext();
+        return shortEssayService.getShortEssayShorts(currentId, size, direction, user);
     }
 
 }
