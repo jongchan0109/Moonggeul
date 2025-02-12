@@ -1,5 +1,10 @@
 package com.moonggeul.backend.domain.shortessay.domain;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import com.moonggeul.backend.domain.shortessay.domain.vo.ShortEssayInfoVo;
+import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.global.database.BaseEntity;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
@@ -19,11 +24,43 @@ public class ShortEssay extends BaseEntity {
 
     private String content;
 
-    private String imageUrl;
+    private String imgUrl;
+
+    @ElementCollection
+    @CollectionTable(name = "short_essay_keyword", joinColumns = @JoinColumn(name = "short_essay_id"))
+    @Column(name = "keyword")
+    private final List<String> keywords = new ArrayList<>();
+
+    @ElementCollection
+    @CollectionTable(name = "today_shory-essay_keyword", joinColumns = @JoinColumn(name = "short_essay_id"))
+    @Column(name = "today_keyword")
+    private final List<String> todayKeywords = new ArrayList<>();
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private User user;
 
     @Builder
-    public ShortEssay(String content, String imageUrl) {
+    public ShortEssay(String content, String imgUrl, User user, List<String> keywords, List<String> todayKeywords) {
         this.content = content;
-        this.imageUrl = imageUrl;
+        this.imgUrl = imgUrl;
+        this.user = user;
+        this.keywords.addAll(keywords);
+        this.todayKeywords.addAll(todayKeywords);
+    }
+
+    public ShortEssayInfoVo getShortEssayInfo() {
+        return ShortEssayInfoVo.builder()
+            .shortEssayId(id)
+            .content(content)
+            .imgUrl(imgUrl)
+            .userId(user.getId())
+            .userNickname(user.getNickname())
+            .userProfileImgUrl(user.getProfileImgUrl())
+            .createdAt(getCreatedAt())
+            .lastModifiedAt(getLastModifiedAt())
+            .keywords(new ArrayList<>(keywords))
+            .todayKeywords(new ArrayList<>(todayKeywords))
+            .build();
     }
 }
