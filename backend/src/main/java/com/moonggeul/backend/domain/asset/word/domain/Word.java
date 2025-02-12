@@ -1,5 +1,7 @@
 package com.moonggeul.backend.domain.asset.word.domain;
 
+import com.moonggeul.backend.global.database.BaseEntity;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -11,7 +13,7 @@ import lombok.Getter;
 @Getter
 @Table(name = "words")
 @Entity
-public class Word {
+public class Word extends BaseEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

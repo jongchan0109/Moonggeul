@@ -1,6 +1,7 @@
 package com.moonggeul.backend.domain.asset.keyword.domain;
 
 import com.moonggeul.backend.domain.asset.keyword.domain.vo.KeywordInfoVo;
+import com.moonggeul.backend.global.database.BaseEntity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -13,10 +14,10 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name = "keywrods")
+@Table(name = "keywords")
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
-public class Keyword {
+public class Keyword extends BaseEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
