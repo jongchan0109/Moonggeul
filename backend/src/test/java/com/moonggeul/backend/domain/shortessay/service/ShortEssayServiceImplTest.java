@@ -14,10 +14,11 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Slice;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.transaction.annotation.Transactional;
 
 import com.moonggeul.backend.domain.asset.keyword.domain.Keyword;
 import com.moonggeul.backend.domain.asset.keyword.domain.repository.KeywordRepository;
+import com.moonggeul.backend.domain.shortessay.domain.vo.ShortEssayCommentInfoVo;
+import com.moonggeul.backend.domain.shortessay.exception.ShortEssayCommentDeletionPermissionException;
 import com.moonggeul.backend.domain.shortessay.exception.ShortEssayDeletionPermissionException;
 import com.moonggeul.backend.domain.shortessay.exception.ShortEssayNotFoundException;
 import com.moonggeul.backend.domain.shortessay.presentation.request.WriteShortEssayCommentRequest;
@@ -27,7 +28,6 @@ import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.domain.user.domain.repository.UserRepository;
 
 @SpringBootTest
-@Transactional
 @ActiveProfiles("test")
 class ShortEssayServiceImplTest {
 
@@ -123,12 +123,14 @@ class ShortEssayServiceImplTest {
 		WriteShortEssayRequest writeShortEssayRequest = new WriteShortEssayRequest("단필 테스트", "단필테스트2", keywords);
 		ShortEssayDetailResponse response = shortEssayService.write(writeShortEssayRequest, testUser);
 
-		// when 단필을 조회하면
+		Long shortEssayId = response.getShortEssayId();
+
+		// when 단필을 삭제하면
 		shortEssayService.delete(response.getShortEssayId(), testUser);
 
 		// then 단필이 삭제된다.
 		assertThrows(ShortEssayNotFoundException.class,
-			() -> shortEssayService.getShortEssay(response.getShortEssayId(), testUser));
+			() -> shortEssayService.getShortEssay(shortEssayId, testUser));
 	}
 
 	@Test
@@ -167,6 +169,10 @@ class ShortEssayServiceImplTest {
 		Slice<ShortEssayDetailResponse> result = shortEssayService.getShortEssays("latest", "단어", PageRequest.of(0, 10),
 			testUser);
 
+		for (ShortEssayDetailResponse shortEssayDetailResponse : result) {
+			System.out.println(shortEssayDetailResponse.getCreatedAt());
+		}
+
 		// then 조회된다.
 		assertNotNull(result);
 
@@ -193,7 +199,48 @@ class ShortEssayServiceImplTest {
 		// then 댓글 수가 증가한다.
 		ShortEssayDetailResponse shortEssay = shortEssayService.getShortEssay(response.getShortEssayId(), testUser);
 		assertThat(shortEssay.getCommentCount()).isEqualTo(1);
+	}
 
+	@Test
+	@DisplayName("댓글 삭제 성공")
+	void deleteShortEssayComment_success() {
+
+		// given 단필과 댓글이 있을 때
+		List<String> keywords = new ArrayList<>();
+		keywords.add("단어1");
+		keywords.add("단어2");
+		WriteShortEssayRequest writeShortEssayRequest = new WriteShortEssayRequest("단필 테스트", "단필테스트2", keywords);
+		ShortEssayDetailResponse response = shortEssayService.write(writeShortEssayRequest, testUser);
+
+		WriteShortEssayCommentRequest request = new WriteShortEssayCommentRequest("테스트 댓글");
+		ShortEssayCommentInfoVo comment = shortEssayService.comment(response.getShortEssayId(), request, testUser);
+
+		// when 댓글을 삭제하면
+		shortEssayService.deleteComment(response.getShortEssayId(), comment.getShortEssayCommentId(), testUser);
+
+		// then 댓글이 삭제된다.
+		assertThat(response.getCommentCount()).isEqualTo(0);
+
+	}
+
+	@Test
+	@DisplayName("댓글 삭제 실패")
+	void deleteShortEssayComment_fail() {
+
+		// given 단필과 댓글이 있을 때
+		List<String> keywords = new ArrayList<>();
+		keywords.add("단어1");
+		keywords.add("단어2");
+		WriteShortEssayRequest writeShortEssayRequest = new WriteShortEssayRequest("단필 테스트", "단필테스트2", keywords);
+		ShortEssayDetailResponse response = shortEssayService.write(writeShortEssayRequest, testUser);
+
+		WriteShortEssayCommentRequest request = new WriteShortEssayCommentRequest("테스트 댓글");
+		ShortEssayCommentInfoVo comment = shortEssayService.comment(response.getShortEssayId(), request, testUser);
+
+		// when & then 예외가 발생한다.
+		assertThrows(ShortEssayCommentDeletionPermissionException.class,
+			() -> shortEssayService.deleteComment(response.getShortEssayId(), comment.getShortEssayCommentId(),
+				testUser2));
 	}
 
 }
