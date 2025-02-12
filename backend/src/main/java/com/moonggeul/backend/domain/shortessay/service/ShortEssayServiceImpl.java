@@ -72,12 +72,12 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 
 
 	@Override
-	public Slice<ShortEssayDetailResponse> getShortEssays(String sortRule, Pageable pageable, User user) {
+	public Slice<ShortEssayDetailResponse> getShortEssays(String sortRule, String word, Pageable pageable, User user) {
 
 		Slice<ShortEssay> shortEssays;
 
 		if (sortRule.equals("latest")) {
-			shortEssays = shortEssayRepository.findAllByOrderByCreatedAtDesc(pageable);
+			shortEssays = shortEssayRepository.findByContentContainingOrKeywordsContaining(word, pageable);
 		} else {
 			shortEssays = shortEssayRepository.findAll(pageable);
 		}

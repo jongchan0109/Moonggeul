@@ -15,5 +15,5 @@ public interface ShortEssayService {
 
 	void delete(Long shortEssayId, User user);
 
-	Slice<ShortEssayDetailResponse> getShortEssays(String sortRule, Pageable pageable, User user);
+	Slice<ShortEssayDetailResponse> getShortEssays(String sortRule, String word, Pageable pageable, User user);
 }
