@@ -11,6 +11,8 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Slice;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -124,7 +126,8 @@ class ShortEssayServiceImplTest {
 		shortEssayService.delete(response.getShortEssayId(), testUser);
 
 		// then 단필이 삭제된다.
-		assertThrows(ShortEssayNotFoundException.class, () -> shortEssayService.getShortEssay(response.getShortEssayId(), testUser));
+		assertThrows(ShortEssayNotFoundException.class,
+			() -> shortEssayService.getShortEssay(response.getShortEssayId(), testUser));
 	}
 
 	@Test
@@ -139,8 +142,37 @@ class ShortEssayServiceImplTest {
 		ShortEssayDetailResponse response = shortEssayService.write(writeShortEssayRequest, testUser);
 
 		// when & then 단필의 주인이 아닌 사람이 삭제하면, 예외가 발생한다.
-		assertThrows(ShortEssayDeletionPermissionException.class, () -> shortEssayService.delete(response.getShortEssayId(), testUser2));
+		assertThrows(ShortEssayDeletionPermissionException.class,
+			() -> shortEssayService.delete(response.getShortEssayId(), testUser2));
 
+	}
+
+	@Test
+	@DisplayName("단필 최신순 목록 조회")
+	void shortEssayList_latest() {
+		// given 100개의 단필이 있을 때
+
+		List<String> keywords = new ArrayList<>();
+		keywords.add("단어1");
+		keywords.add("단어2");
+
+		for (int i = 0; i < 100; i++) {
+			WriteShortEssayRequest request = new WriteShortEssayRequest("단필 테스트" + i, "이미지" + i,
+				keywords);
+			shortEssayService.write(request, testUser);
+		}
+
+		// when 페이징을 조회하면
+		Slice<ShortEssayDetailResponse> result = shortEssayService.getShortEssays("latest", PageRequest.of(0, 10),
+			testUser);
+
+		// then 조회된다.
+		assertNotNull(result);
+		assertEquals(10, result.getContent().size());
+
+		assertTrue(result.getContent().get(0).getCreatedAt().isAfter(result.getContent().get(1).getCreatedAt()));
+
+		assertTrue(result.getContent().get(0).getCreatedAt().isAfter(result.getContent().get(9).getCreatedAt()));
 	}
 
 }
