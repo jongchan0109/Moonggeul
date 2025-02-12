@@ -1,5 +1,7 @@
 package com.moonggeul.backend.domain.shortessay.presentation;
 
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -25,6 +27,12 @@ public class ShortEssayController {
 	public ShortEssayDetailResponse write(@RequestBody WriteShortEssayRequest writeShortEssayRequest) {
 		User user = userUtils.getUserFromSecurityContext();
 		return shortEssayService.write(writeShortEssayRequest, user);
+	}
+
+	@GetMapping("/{shortEssayId}")
+	public ShortEssayDetailResponse read(@PathVariable Long shortEssayId) {
+		User user = userUtils.getUserFromSecurityContext();
+		return shortEssayService.getShortEssay(shortEssayId, user);
 	}
 
 
