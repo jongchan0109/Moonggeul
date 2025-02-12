@@ -80,4 +80,9 @@ public class EssayController {
         return essayService.search(word,pageRequest);
     }
 
+    @PostMapping("/{id}/like")
+    public EssayResponse likeEssay(@PathVariable("id") Long essayId) {
+        return essayService.likeEssay(essayId);
+    }
+
 }
