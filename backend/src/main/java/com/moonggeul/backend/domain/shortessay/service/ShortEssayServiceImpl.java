@@ -1,5 +1,6 @@
 package com.moonggeul.backend.domain.shortessay.service;
 
+import com.moonggeul.backend.domain.shortessay.exception.ShortEssayNotLikedException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -143,6 +144,13 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 		shortEssay.like(shortEssayLike);
 	}
 
+	@Override
+	public void unlike(Long shortEssayId, User user) {
+		ShortEssayLike shortEssayLike = shortEssayLikeRepository.findByUserIdAndShortEssayId(
+			user.getId(), shortEssayId).orElseThrow(() -> ShortEssayNotLikedException.EXCEPTION);
+		shortEssayLikeRepository.delete(shortEssayLike);
+	}
+
 	private ShortEssay findById(Long shortEssayId) {
 		return shortEssayRepository.findById(shortEssayId).orElseThrow(() -> ShortEssayNotFoundException.EXCEPTION);
 	}
@@ -151,6 +159,9 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 		ShortEssayDetailResponse shortEssayDetailResponse = new ShortEssayDetailResponse(
 			savedShortEssay.getShortEssayInfo());
 		shortEssayDetailResponse.checkIsOwner(user.getId().equals(shortEssayDetailResponse.getHostInfo().getUserId()));
+
+		shortEssayDetailResponse.checkIsLiked(shortEssayLikeRepository.existsByShortEssayIdAndUserId(savedShortEssay.getId(), user.getId()));
+
 		return shortEssayDetailResponse;
 	}
 
