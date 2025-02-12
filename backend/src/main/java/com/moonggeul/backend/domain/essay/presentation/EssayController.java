@@ -5,6 +5,9 @@ import com.moonggeul.backend.domain.essay.presentation.dto.request.UpdateEssayRe
 import com.moonggeul.backend.domain.essay.presentation.dto.response.EssayResponse;
 import com.moonggeul.backend.domain.essay.service.EssayService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Slice;
+import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.*;
 
 @RequestMapping("/api/v1/essays")
@@ -45,6 +48,25 @@ public class EssayController {
     @GetMapping("/{id}")
     public EssayResponse getEssayDetail(@PathVariable("id") Long essayId) {
         return essayService.getEssayDetail(essayId);
+    }
+
+    @GetMapping
+    public Slice<EssayResponse> getEssays(
+            @RequestParam(value = "page", defaultValue = "0") Integer page,
+            @RequestParam(value = "size", defaultValue = "10") Integer size,
+            @RequestParam(value = "sortBy", defaultValue = "latest") String sortBy) {
+
+        PageRequest pageRequest = PageRequest.of(page, size);
+        return essayService.findAllEssay(pageRequest, sortBy);
+    }
+    
+    @GetMapping("/my")
+    public Slice<EssayResponse> getMyEssays(
+            @RequestParam(value = "page", defaultValue = "0") Integer page,
+            @RequestParam(value = "size", defaultValue = "10") Integer size) {
+
+        PageRequest pageRequest = PageRequest.of(page,size, Sort.Direction.DESC,"createdAt");
+        return essayService.findAllMyEssay(pageRequest);
     }
 
 }
