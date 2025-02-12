@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import com.moonggeul.backend.domain.shortessay.exception.ShortEssayAlreadyLikedException;
 import com.moonggeul.backend.domain.shortessay.exception.ShortEssayNotLikedException;
+import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayCommentResponse;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -431,5 +432,42 @@ class ShortEssayServiceImplTest {
             .isSortedAccordingTo((e1, e2) -> e2.getCreatedAt().compareTo(e1.getCreatedAt()));
 
     }
+
+    @Test
+    @DisplayName("단필 댓글 조회")
+    void shortEssayComments() {
+
+        // given
+        // given 단필이 있을 때
+        List<String> keywords = new ArrayList<>();
+        keywords.add("단어1");
+        keywords.add("단어2");
+        WriteShortEssayRequest writeShortEssayRequest = new WriteShortEssayRequest("단필 테스트",
+            "단필테스트2", keywords);
+        ShortEssayDetailResponse response = shortEssayService.write(writeShortEssayRequest,
+            testUser);
+
+        // when 댓글을 작성하면
+        for (int i = 9; i >= 0; i--) {
+            WriteShortEssayCommentRequest request = new WriteShortEssayCommentRequest("테스트 댓글" + i);
+            shortEssayService.comment(response.getShortEssayId(), request, testUser);
+
+        }
+
+        // then 댓글이 최신순으로 조회 된다.
+
+        Slice<ShortEssayCommentResponse> comments = shortEssayService.getComments(
+            response.getShortEssayId(), PageRequest.of(0, 10), testUser);
+
+        assertThat(comments.getSize()).isEqualTo(10);
+        List<ShortEssayCommentResponse> contents = comments.getContent();
+
+        for (int i = 0; i < 10; i++) {
+            assertThat(contents.get(i).getContent()).isEqualTo("테스트 댓글" + i);
+        }
+
+
+    }
+
 
 }
