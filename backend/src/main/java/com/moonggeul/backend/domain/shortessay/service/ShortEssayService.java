@@ -9,4 +9,6 @@ public interface ShortEssayService {
 	ShortEssayDetailResponse write(WriteShortEssayRequest writeShortEssayRequest, User user);
 
 	ShortEssayDetailResponse getShortEssay(Long shortEssayId, User user);
+
+	void delete(Long shortEssayId, User user);
 }
