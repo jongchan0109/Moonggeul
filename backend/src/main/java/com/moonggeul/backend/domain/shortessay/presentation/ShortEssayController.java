@@ -72,4 +72,12 @@ public class ShortEssayController {
 		return ResponseEntity.status(HttpStatus.CREATED).build();
 	}
 
+	@DeleteMapping("/{shortEssayId}/comments/{shortEssayCommentId}")
+	public void deleteShortEssayComment(@PathVariable(name = "shortEssayId") Long shortEssayId,
+		@PathVariable(name = "shortEssayCommentId") Long shortEssayCommentId) {
+
+		User user = userUtils.getUserFromSecurityContext();
+		shortEssayService.deleteComment(shortEssayId, shortEssayCommentId, user);
+	}
+
 }
