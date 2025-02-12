@@ -12,6 +12,8 @@ import com.moonggeul.backend.global.utils.security.SecurityUtils;
 import com.moonggeul.backend.global.utils.user.UserUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Slice;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -105,6 +107,21 @@ public class EssayService {
         essay.validDraft();
 
         return getEssayResponse(essay,currentUserId);
+    }
+
+    public Slice<EssayResponse> findAllEssay(PageRequest pageRequest, String sortBy) {
+
+        Long currentUserId = securityUtils.getCurrentUserId();
+        Slice<Essay> sliceReservation;
+
+        if ("likes".equals(sortBy)) {
+            sliceReservation = essayRepository.findAllSortedByLikes(pageRequest);
+        } else {
+            sliceReservation = essayRepository.findByIsDraftFalseOrderByLastModifiedAtDesc(pageRequest);
+        }
+
+        return sliceReservation.map(
+                essay -> getEssayResponse(essay,currentUserId));
     }
 
     public Essay queryEssay(Long id) {
