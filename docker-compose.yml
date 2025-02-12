@@ -15,20 +15,21 @@ services:
     env_file:
       - .env
     depends_on:
-      backend:
+      backend1:
+        condition: service_healthy
+      backend2:
         condition: service_healthy
     networks:
       - moonggeul-network
 
-  backend:
-    # container_name: backend
-    hostname: backend
+  backend1:
+    container_name: backend1
     build:
       context: ./backend
       dockerfile: Dockerfile
     image: rublin322/moonggeul-backend:latest
-    ports:
-      - "8080"
+    environment:
+      - INSTANCE_ID=backend1
     env_file:
       - .env
     depends_on:
@@ -43,10 +44,29 @@ services:
       retries: 5
     networks:
       - moonggeul-network
-    deploy:
-      replicas: 2
-      restart_policy:
-        condition: any
+
+  backend2:
+    container_name: backend2
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: rublin322/moonggeul-backend:latest
+    environment:
+      - INSTANCE_ID=backend2
+    env_file:
+      - .env
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - moonggeul-network
 
   mysql:
     container_name: mysql
@@ -81,9 +101,43 @@ services:
     networks:
       - moonggeul-network
 
+  prometheus:
+    image: prom/prometheus:v2.53.3
+    container_name: prometheus
+    restart: always
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    ports:
+      - "9090:9090"
+    depends_on:
+      backend1:
+        condition: service_healthy
+      backend2:
+        condition: service_healthy
+    networks:
+      - moonggeul-network
+
+  grafana:
+    image: grafana/grafana:11.5.1
+    container_name: grafana
+    restart: always
+    volumes:
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+    networks:
+      - moonggeul-network
+
 volumes:
   mysql-data:
     name: mysql-data
+  prometheus-data:
+    name: prometheus-data
+  grafana-data:
+    name: grafana-data
 
 networks:
   moonggeul-network:

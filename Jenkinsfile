@@ -59,13 +59,14 @@ pipeline {
                 sshagent(credentials: ['ec2-ssh-key']) {
                     sh "scp -o StrictHostKeyChecking=no .env ${DEPLOY_HOST}:${DEPLOY_PATH}/.env"
                     sh "scp -o StrictHostKeyChecking=no docker-compose.yml ${DEPLOY_HOST}:${DEPLOY_PATH}/docker-compose.yml"
-                    // sh "scp -o StrictHostKeyChecking=no prometheus.yml ${DEPLOY_HOST}:${DEPLOY_PATH}/prometheus.yml"
+                    sh "scp -o StrictHostKeyChecking=no prometheus.yml ${DEPLOY_HOST}:${DEPLOY_PATH}/prometheus.yml"
                     sh """
                     ssh -o StrictHostKeyChecking=no ${DEPLOY_HOST} '
                         cd ${DEPLOY_PATH} &&
                         docker compose down --remove-orphans &&
                         docker compose pull &&
                         docker compose up -d &&
+                        docker image prune -f &&
                         rm -f ${DEPLOY_PATH}/.env
                     '
                     """
