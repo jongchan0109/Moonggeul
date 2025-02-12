@@ -5,6 +5,10 @@ import "../styles/Login.css"; // 스타일 파일 경로
 const Login = () => {
   const handleGoogleLogin = async () => {
     try {
+      // 로컬 저장소에 Google 상태값 저장
+      localStorage.setItem("provider", "GOOGLE");
+      console.log("provider (GOOGLE):", localStorage.getItem("provider"));
+
       // 백엔드에서 구글 인증 URL 가져오기
       const response = await axios.get(
         "http://i12b206.p.ssafy.io/api/v1/credentials/oauth/link/google"
@@ -18,6 +22,10 @@ const Login = () => {
 
   const handleKakaoLogin = async () => {
     try {
+      // 로컬 저장소에 Kakao 상태값 저장
+      localStorage.setItem("provider", "KAKAO");
+      console.log("provider (KAKAO):", localStorage.getItem("provider"));
+
       // 백엔드에서 카카오 인증 URL 가져오기
       const response = await axios.get(
         "http://i12b206.p.ssafy.io/api/v1/credentials/oauth/link/kakao"
