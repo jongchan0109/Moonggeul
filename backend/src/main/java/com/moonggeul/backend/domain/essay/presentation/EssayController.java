@@ -1,7 +1,9 @@
 package com.moonggeul.backend.domain.essay.presentation;
 
+import com.moonggeul.backend.domain.essay.presentation.dto.request.CreateEssayCommentRequest;
 import com.moonggeul.backend.domain.essay.presentation.dto.request.CreateEssayRequest;
 import com.moonggeul.backend.domain.essay.presentation.dto.request.UpdateEssayRequest;
+import com.moonggeul.backend.domain.essay.presentation.dto.response.EssayCommentInfoDto;
 import com.moonggeul.backend.domain.essay.presentation.dto.response.EssayResponse;
 import com.moonggeul.backend.domain.essay.service.EssayService;
 import lombok.RequiredArgsConstructor;
@@ -88,6 +90,28 @@ public class EssayController {
     @DeleteMapping("/{id}/like")
     public EssayResponse unlikeEssay(@PathVariable("id") Long essayId) {
         return essayService.unlikeEssay(essayId);
+    }
+
+    @PostMapping("comment/{essayId}")
+    public void createEssayComment(
+            @PathVariable("essayId") Long essayId,
+            @RequestBody CreateEssayCommentRequest createEssayCommentRequest) {
+
+        essayService.createEssayComment(essayId, createEssayCommentRequest);
+    }
+
+    @DeleteMapping("comment/{commentId}")
+    public void deleteEssayComment(@PathVariable("commentId") Long commentId) {
+        essayService.deleteEssayComment(commentId);
+    }
+
+    @GetMapping("comment/{essayId}")
+    public Slice<EssayCommentInfoDto> getEssayComment(
+            @RequestParam(value = "page", defaultValue = "0") Integer page,
+            @RequestParam(value = "size", defaultValue = "10") Integer size) {
+
+        PageRequest pageRequest = PageRequest.of(page,size, Sort.Direction.DESC,"createdDate");
+        return essayService.findAllEssayComment(pageRequest);
     }
 
 }

@@ -1,15 +1,16 @@
 package com.moonggeul.backend.domain.essay.service;
 
 import com.moonggeul.backend.domain.essay.domain.Essay;
+import com.moonggeul.backend.domain.essay.domain.EssayComment;
 import com.moonggeul.backend.domain.essay.domain.EssayLike;
+import com.moonggeul.backend.domain.essay.domain.repository.EssayCommentRepository;
 import com.moonggeul.backend.domain.essay.domain.repository.EssayLikeRepository;
 import com.moonggeul.backend.domain.essay.domain.repository.EssayRepository;
-import com.moonggeul.backend.domain.essay.exception.EssayDraftNotFoundException;
-import com.moonggeul.backend.domain.essay.exception.EssayLikeAlreadyExistsException;
-import com.moonggeul.backend.domain.essay.exception.EssayLikeNotFoundException;
-import com.moonggeul.backend.domain.essay.exception.EssayNotFoundException;
+import com.moonggeul.backend.domain.essay.exception.*;
+import com.moonggeul.backend.domain.essay.presentation.dto.request.CreateEssayCommentRequest;
 import com.moonggeul.backend.domain.essay.presentation.dto.request.CreateEssayRequest;
 import com.moonggeul.backend.domain.essay.presentation.dto.request.UpdateEssayRequest;
+import com.moonggeul.backend.domain.essay.presentation.dto.response.EssayCommentInfoDto;
 import com.moonggeul.backend.domain.essay.presentation.dto.response.EssayResponse;
 import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.global.utils.security.SecurityUtils;
@@ -32,6 +33,7 @@ public class EssayService {
     private final UserUtils userUtils;
     private final SecurityUtils securityUtils;
     private final EssayLikeRepository essayLikeRepository;
+    private final EssayCommentRepository essayCommentRepository;
 
     @Transactional
     public EssayResponse createEssay(CreateEssayRequest createEssayRequest){
@@ -184,10 +186,54 @@ public class EssayService {
         return getEssayResponse(essay, user.getId());
     }
 
+    @Transactional
+    public void createEssayComment(Long essayId, CreateEssayCommentRequest createEssayCommentRequest) {
+
+        User user = userUtils.getUserFromSecurityContext();
+
+        Essay essay = queryEssay(essayId);
+
+        essay.validDraft();
+
+        EssayComment essayComment = makeEssayComment(user, essay, createEssayCommentRequest.getContent());
+
+        essayCommentRepository.save(essayComment);
+    }
+
+    @Transactional
+    public void deleteEssayComment(Long commentId) {
+
+        Long currentUserId = securityUtils.getCurrentUserId();
+
+        EssayComment essayComment = queryEssayComment(commentId);
+
+        essayComment.validUserIsHost(currentUserId);
+
+        essayCommentRepository.delete(essayComment);
+    }
+
+    @Transactional
+    public Slice<EssayCommentInfoDto> findAllEssayComment(PageRequest pageRequest) {
+
+        Long currentUserId = securityUtils.getCurrentUserId();
+
+        Slice<EssayComment> sliceEssayComments = essayCommentRepository.findSliceByOrderByCreatedAtDesc(pageRequest);
+
+        return sliceEssayComments.map(essayComment ->
+                new EssayCommentInfoDto(essayComment.getEssayCommentInfoVo(),essayComment.checkUserIsHost(currentUserId)));
+    }
+
+
     public Essay queryEssay(Long id) {
         return essayRepository
                 .findById(id)
                 .orElseThrow(()-> EssayNotFoundException.EXCEPTION);
+    }
+
+    private EssayComment queryEssayComment(Long id) {
+        return essayCommentRepository
+                .findById(id)
+                .orElseThrow(()-> EssayCommentNotFoundException.EXCEPTION);
     }
 
     private Essay makeEssay(CreateEssayRequest createEssayRequest,User user){
@@ -217,6 +263,15 @@ public class EssayService {
         return EssayLike.builder()
                 .essay(essay)
                 .user(user)
+                .build();
+    }
+
+    private EssayComment makeEssayComment(User user,Essay essay, String content) {
+
+        return EssayComment.builder()
+                .essay(essay)
+                .user(user)
+                .content(content)
                 .build();
     }
 

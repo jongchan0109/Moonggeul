@@ -1,5 +1,7 @@
 package com.moonggeul.backend.domain.essay.domain;
 
+import com.moonggeul.backend.domain.essay.domain.vo.EssayCommentInfoVo;
+import com.moonggeul.backend.domain.essay.exception.NotEssayCommentHostException;
 import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.global.database.BaseEntity;
 import jakarta.persistence.*;
@@ -33,6 +35,24 @@ public class EssayComment extends BaseEntity {
         this.essay = essay;
         this.user = user;
         this.content = content;
+    }
+
+    public EssayCommentInfoVo getEssayCommentInfoVo() {
+        return EssayCommentInfoVo.builder()
+                .essayCommentId(id)
+                .content(content)
+                .hostInfoVO(user.getUserInfo())
+                .build();
+    }
+
+    public void validUserIsHost(Long id) {
+        if (!checkUserIsHost(id)) {
+            throw NotEssayCommentHostException.EXCEPTION;
+        }
+    }
+
+    public boolean checkUserIsHost(Long id) {
+        return user.getId().equals(id);
     }
 
 }
