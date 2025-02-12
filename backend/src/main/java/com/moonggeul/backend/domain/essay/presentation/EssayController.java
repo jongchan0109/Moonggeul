@@ -80,4 +80,14 @@ public class EssayController {
         return essayService.search(word,pageRequest);
     }
 
+    @PostMapping("/{id}/like")
+    public EssayResponse likeEssay(@PathVariable("id") Long essayId) {
+        return essayService.likeEssay(essayId);
+    }
+
+    @DeleteMapping("/{id}/like")
+    public EssayResponse unlikeEssay(@PathVariable("id") Long essayId) {
+        return essayService.unlikeEssay(essayId);
+    }
+
 }
