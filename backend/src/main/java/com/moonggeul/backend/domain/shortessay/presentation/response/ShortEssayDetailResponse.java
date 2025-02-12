@@ -48,5 +48,9 @@ public class ShortEssayDetailResponse {
 		this.isOwner = isOwner;
 	}
 
+	public void checkIsLiked(boolean isLiked) {
+		this.isLiked = isLiked;
+	}
+
 }
 
