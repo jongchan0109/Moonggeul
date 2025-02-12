@@ -124,6 +124,16 @@ public class EssayService {
                 essay -> getEssayResponse(essay,currentUserId));
     }
 
+    public Slice<EssayResponse> findAllMyEssay(PageRequest pageRequest) {
+
+        Long currentUserId = securityUtils.getCurrentUserId();
+
+        Slice<Essay> sliceReservation = essayRepository.findAllMyEssay(currentUserId,pageRequest);
+
+        return sliceReservation.map(
+                essay -> getEssayResponse(essay,currentUserId));
+    }
+
     public Essay queryEssay(Long id) {
         return essayRepository
                 .findById(id)
