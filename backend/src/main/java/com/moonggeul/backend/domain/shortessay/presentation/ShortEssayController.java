@@ -4,6 +4,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.moonggeul.backend.domain.shortessay.presentation.request.WriteShortEssayCommentRequest;
 import com.moonggeul.backend.domain.shortessay.presentation.request.WriteShortEssayRequest;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayDetailResponse;
 import com.moonggeul.backend.domain.shortessay.service.ShortEssayService;
@@ -55,8 +57,27 @@ public class ShortEssayController {
 		@RequestParam(required = false, defaultValue = "") String word,
 		@PageableDefault Pageable pageable) {
 		User user = userUtils.getUserFromSecurityContext();
-		return shortEssayService.getShortEssays(sortRule,word, pageable, user);
+		return shortEssayService.getShortEssays(sortRule, word, pageable, user);
 
+	}
+
+	@PostMapping("/{shortEssayId}/comments")
+	public ResponseEntity<Void> commentShortEssay(
+		@PathVariable Long shortEssayId,
+		@RequestBody WriteShortEssayCommentRequest commentRequest) {
+
+		User user = userUtils.getUserFromSecurityContext();
+		shortEssayService.comment(shortEssayId, commentRequest, user);
+
+		return ResponseEntity.status(HttpStatus.CREATED).build();
+	}
+
+	@DeleteMapping("/{shortEssayId}/comments/{shortEssayCommentId}")
+	public void deleteShortEssayComment(@PathVariable(name = "shortEssayId") Long shortEssayId,
+		@PathVariable(name = "shortEssayCommentId") Long shortEssayCommentId) {
+
+		User user = userUtils.getUserFromSecurityContext();
+		shortEssayService.deleteComment(shortEssayId, shortEssayCommentId, user);
 	}
 
 }
