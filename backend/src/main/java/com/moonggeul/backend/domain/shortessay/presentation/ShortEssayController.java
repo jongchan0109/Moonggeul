@@ -80,4 +80,13 @@ public class ShortEssayController {
 		shortEssayService.deleteComment(shortEssayId, shortEssayCommentId, user);
 	}
 
+	@PostMapping("/{shortEssayId}/like")
+	public ResponseEntity<Void> likeShortEssay(@PathVariable Long shortEssayId) {
+		User user = userUtils.getUserFromSecurityContext();
+
+		shortEssayService.like(shortEssayId, user);
+
+		return ResponseEntity.status(HttpStatus.CREATED).build();
+	}
+
 }
