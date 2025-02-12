@@ -10,6 +10,7 @@ import com.moonggeul.backend.domain.asset.keyword.presentation.dto.response.Keyw
 import com.moonggeul.backend.domain.asset.keyword.service.KeywordService;
 import com.moonggeul.backend.domain.shortessay.domain.ShortEssay;
 import com.moonggeul.backend.domain.shortessay.domain.repository.ShortEssayRepository;
+import com.moonggeul.backend.domain.shortessay.exception.ShortEssayDeletionPermissionException;
 import com.moonggeul.backend.domain.shortessay.exception.ShortEssayNotFoundException;
 import com.moonggeul.backend.domain.shortessay.presentation.request.WriteShortEssayRequest;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayDetailResponse;
@@ -48,11 +49,23 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 		return createShortEssayDetailResponse(savedShortEssay, user);
 	}
 
+	@Transactional(readOnly = true)
 	@Override
 	public ShortEssayDetailResponse getShortEssay(Long shortEssayId, User user) {
 		ShortEssay shortEssay = shortEssayRepository.findById(shortEssayId)
 			.orElseThrow(() -> ShortEssayNotFoundException.EXCEPTION);
 		return createShortEssayDetailResponse(shortEssay, user);
+	}
+
+	@Override
+	public void delete(Long shortEssayId, User user) {
+		ShortEssay shortEssay = shortEssayRepository.findById(shortEssayId)
+			.orElseThrow(() -> ShortEssayNotFoundException.EXCEPTION);
+
+		if (!shortEssay.getUser().getId().equals(user.getId())) {
+			throw ShortEssayDeletionPermissionException.EXCEPTION;
+		}
+		shortEssayRepository.delete(shortEssay);
 	}
 
 	private ShortEssayDetailResponse createShortEssayDetailResponse(ShortEssay savedShortEssay, User user) {

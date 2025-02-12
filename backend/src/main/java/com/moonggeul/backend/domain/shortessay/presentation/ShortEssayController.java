@@ -1,10 +1,13 @@
 package com.moonggeul.backend.domain.shortessay.presentation;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.moonggeul.backend.domain.shortessay.presentation.request.WriteShortEssayRequest;
@@ -23,6 +26,7 @@ public class ShortEssayController {
 	private final ShortEssayService shortEssayService;
 	private final UserUtils userUtils;
 
+	@ResponseStatus(HttpStatus.CREATED)
 	@PostMapping
 	public ShortEssayDetailResponse write(@RequestBody WriteShortEssayRequest writeShortEssayRequest) {
 		User user = userUtils.getUserFromSecurityContext();
@@ -33,6 +37,12 @@ public class ShortEssayController {
 	public ShortEssayDetailResponse read(@PathVariable Long shortEssayId) {
 		User user = userUtils.getUserFromSecurityContext();
 		return shortEssayService.getShortEssay(shortEssayId, user);
+	}
+
+	@DeleteMapping("/{shortEssayId}")
+	public void delete(@PathVariable Long shortEssayId) {
+		User user = userUtils.getUserFromSecurityContext();
+		shortEssayService.delete(shortEssayId, user);
 	}
 
 
