@@ -5,6 +5,7 @@ import com.moonggeul.backend.domain.essay.domain.repository.EssayRepository;
 import com.moonggeul.backend.domain.essay.exception.EssayDraftNotFoundException;
 import com.moonggeul.backend.domain.essay.exception.EssayNotFoundException;
 import com.moonggeul.backend.domain.essay.presentation.dto.request.CreateEssayRequest;
+import com.moonggeul.backend.domain.essay.presentation.dto.request.UpdateEssayRequest;
 import com.moonggeul.backend.domain.essay.presentation.dto.response.EssayResponse;
 import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.global.utils.security.SecurityUtils;
@@ -53,6 +54,20 @@ public class EssayService {
         essay.validUserIsHost(user.getId());
 
         essayRepository.delete(essay);
+    }
+
+    @Transactional
+    public EssayResponse updateEssay(Long essayId, UpdateEssayRequest updateEssayRequest) {
+
+        Long currentUserId = securityUtils.getCurrentUserId();
+
+        Essay essay = queryEssay(essayId);
+
+        essay.validUserIsHost(currentUserId);
+
+        essay.updateEssay(updateEssayRequest.toUpdateEssayDto());
+
+        return getEssayResponse(essay,currentUserId);
     }
 
     @Transactional
