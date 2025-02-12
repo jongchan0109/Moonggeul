@@ -44,6 +44,9 @@ public class ShortEssay extends BaseEntity {
     @OneToMany(mappedBy = "shortEssay", cascade = CascadeType.ALL)
     private final List<ShortEssayComment> comments = new ArrayList<>();
 
+    @OneToMany(mappedBy = "shortEssay", cascade = CascadeType.ALL)
+    private final List<ShortEssayLike> likes = new ArrayList<>();
+
     @Builder
     public ShortEssay(String content, String imgUrl, User user, List<String> keywords, List<String> todayKeywords) {
         this.content = content;
@@ -62,6 +65,7 @@ public class ShortEssay extends BaseEntity {
             .userNickname(user.getNickname())
             .userProfileImgUrl(user.getProfileImgUrl())
             .commentCount(comments.size())
+            .likeCount(likes.size())
             .createdAt(getCreatedAt())
             .lastModifiedAt(getLastModifiedAt())
             .keywords(new ArrayList<>(keywords))
@@ -76,4 +80,13 @@ public class ShortEssay extends BaseEntity {
     public void deleteComment(ShortEssayComment shortEssayComment) {
         this.comments.remove(shortEssayComment);
     }
+
+    public void like(ShortEssayLike shortEssayLike) {
+        this.likes.add(shortEssayLike);
+    }
+
+    public void deleteLike(ShortEssayLike shortEssayLike) {
+        this.likes.remove(shortEssayLike);
+    }
+
 }
