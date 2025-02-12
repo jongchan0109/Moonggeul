@@ -29,64 +29,72 @@ import lombok.RequiredArgsConstructor;
 @RequestMapping("/api/v1/short-essays")
 public class ShortEssayController {
 
-	private final ShortEssayService shortEssayService;
-	private final UserUtils userUtils;
+    private final ShortEssayService shortEssayService;
+    private final UserUtils userUtils;
 
-	@ResponseStatus(HttpStatus.CREATED)
-	@PostMapping
-	public ShortEssayDetailResponse write(@RequestBody WriteShortEssayRequest writeShortEssayRequest) {
-		User user = userUtils.getUserFromSecurityContext();
-		return shortEssayService.write(writeShortEssayRequest, user);
-	}
+    @ResponseStatus(HttpStatus.CREATED)
+    @PostMapping
+    public ShortEssayDetailResponse write(
+        @RequestBody WriteShortEssayRequest writeShortEssayRequest) {
+        User user = userUtils.getUserFromSecurityContext();
+        return shortEssayService.write(writeShortEssayRequest, user);
+    }
 
-	@GetMapping("/{shortEssayId}")
-	public ShortEssayDetailResponse read(@PathVariable Long shortEssayId) {
-		User user = userUtils.getUserFromSecurityContext();
-		return shortEssayService.getShortEssay(shortEssayId, user);
-	}
+    @GetMapping("/{shortEssayId}")
+    public ShortEssayDetailResponse read(@PathVariable Long shortEssayId) {
+        User user = userUtils.getUserFromSecurityContext();
+        return shortEssayService.getShortEssay(shortEssayId, user);
+    }
 
-	@DeleteMapping("/{shortEssayId}")
-	public void delete(@PathVariable Long shortEssayId) {
-		User user = userUtils.getUserFromSecurityContext();
-		shortEssayService.delete(shortEssayId, user);
-	}
+    @DeleteMapping("/{shortEssayId}")
+    public void delete(@PathVariable Long shortEssayId) {
+        User user = userUtils.getUserFromSecurityContext();
+        shortEssayService.delete(shortEssayId, user);
+    }
 
-	@GetMapping
-	public Slice<ShortEssayDetailResponse> getShortEssays(
-		@RequestParam(required = false, defaultValue = "latest") String sortRule,
-		@RequestParam(required = false, defaultValue = "") String word,
-		@PageableDefault Pageable pageable) {
-		User user = userUtils.getUserFromSecurityContext();
-		return shortEssayService.getShortEssays(sortRule, word, pageable, user);
+    @GetMapping
+    public Slice<ShortEssayDetailResponse> getShortEssays(
+        @RequestParam(required = false, defaultValue = "latest") String sortRule,
+        @RequestParam(required = false, defaultValue = "") String word,
+        @PageableDefault Pageable pageable) {
+        User user = userUtils.getUserFromSecurityContext();
+        return shortEssayService.getShortEssays(sortRule, word, pageable, user);
 
-	}
+    }
 
-	@PostMapping("/{shortEssayId}/comments")
-	public ResponseEntity<Void> commentShortEssay(
-		@PathVariable Long shortEssayId,
-		@RequestBody WriteShortEssayCommentRequest commentRequest) {
+    @PostMapping("/{shortEssayId}/comments")
+    public ResponseEntity<Void> commentShortEssay(
+        @PathVariable Long shortEssayId,
+        @RequestBody WriteShortEssayCommentRequest commentRequest) {
 
-		User user = userUtils.getUserFromSecurityContext();
-		shortEssayService.comment(shortEssayId, commentRequest, user);
+        User user = userUtils.getUserFromSecurityContext();
+        shortEssayService.comment(shortEssayId, commentRequest, user);
 
-		return ResponseEntity.status(HttpStatus.CREATED).build();
-	}
+        return ResponseEntity.status(HttpStatus.CREATED).build();
+    }
 
-	@DeleteMapping("/{shortEssayId}/comments/{shortEssayCommentId}")
-	public void deleteShortEssayComment(@PathVariable(name = "shortEssayId") Long shortEssayId,
-		@PathVariable(name = "shortEssayCommentId") Long shortEssayCommentId) {
+    @DeleteMapping("/{shortEssayId}/comments/{shortEssayCommentId}")
+    public void deleteShortEssayComment(@PathVariable(name = "shortEssayId") Long shortEssayId,
+        @PathVariable(name = "shortEssayCommentId") Long shortEssayCommentId) {
 
-		User user = userUtils.getUserFromSecurityContext();
-		shortEssayService.deleteComment(shortEssayId, shortEssayCommentId, user);
-	}
+        User user = userUtils.getUserFromSecurityContext();
+        shortEssayService.deleteComment(shortEssayId, shortEssayCommentId, user);
+    }
 
-	@PostMapping("/{shortEssayId}/like")
-	public ResponseEntity<Void> likeShortEssay(@PathVariable Long shortEssayId) {
-		User user = userUtils.getUserFromSecurityContext();
+    @PostMapping("/{shortEssayId}/like")
+    public ResponseEntity<Void> likeShortEssay(@PathVariable Long shortEssayId) {
+        User user = userUtils.getUserFromSecurityContext();
 
-		shortEssayService.like(shortEssayId, user);
+        shortEssayService.like(shortEssayId, user);
 
-		return ResponseEntity.status(HttpStatus.CREATED).build();
-	}
+        return ResponseEntity.status(HttpStatus.CREATED).build();
+    }
+
+    @DeleteMapping("/{shortEssayId}/like")
+    public void unLikeShortEssay(@PathVariable(name = "shortEssayId") Long shortEssayId) {
+        User user = userUtils.getUserFromSecurityContext();
+        shortEssayService.unlike(shortEssayId, user);
+
+    }
 
 }
