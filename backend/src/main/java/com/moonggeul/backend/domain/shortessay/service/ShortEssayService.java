@@ -22,4 +22,6 @@ public interface ShortEssayService {
 	ShortEssayCommentInfoVo comment(Long shortEssayId, WriteShortEssayCommentRequest commentRequest, User user);
 
 	void deleteComment(Long shortEssayId, Long shortEssayCommentId, User user);
+
+	void like(Long shortEssayId, User user);
 }

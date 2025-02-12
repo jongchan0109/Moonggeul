@@ -12,9 +12,12 @@ import com.moonggeul.backend.domain.asset.keyword.presentation.dto.response.Keyw
 import com.moonggeul.backend.domain.asset.keyword.service.KeywordService;
 import com.moonggeul.backend.domain.shortessay.domain.ShortEssay;
 import com.moonggeul.backend.domain.shortessay.domain.ShortEssayComment;
+import com.moonggeul.backend.domain.shortessay.domain.ShortEssayLike;
 import com.moonggeul.backend.domain.shortessay.domain.repository.ShortEssayCommentRepository;
+import com.moonggeul.backend.domain.shortessay.domain.repository.ShortEssayLikeRepository;
 import com.moonggeul.backend.domain.shortessay.domain.repository.ShortEssayRepository;
 import com.moonggeul.backend.domain.shortessay.domain.vo.ShortEssayCommentInfoVo;
+import com.moonggeul.backend.domain.shortessay.exception.ShortEssayAlreadyLikedException;
 import com.moonggeul.backend.domain.shortessay.exception.ShortEssayCommentDeletionPermissionException;
 import com.moonggeul.backend.domain.shortessay.exception.ShortEssayCommentNotFoundException;
 import com.moonggeul.backend.domain.shortessay.exception.ShortEssayDeletionPermissionException;
@@ -34,6 +37,7 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 	private final ShortEssayRepository shortEssayRepository;
 	private final KeywordService keywordService;
 	private final ShortEssayCommentRepository shortEssayCommentRepository;
+	private final ShortEssayLikeRepository shortEssayLikeRepository;
 
 
 	@Override
@@ -61,15 +65,13 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 	@Transactional(readOnly = true)
 	@Override
 	public ShortEssayDetailResponse getShortEssay(Long shortEssayId, User user) {
-		ShortEssay shortEssay = shortEssayRepository.findById(shortEssayId)
-			.orElseThrow(() -> ShortEssayNotFoundException.EXCEPTION);
+		ShortEssay shortEssay = findById(shortEssayId);
 		return createShortEssayDetailResponse(shortEssay, user);
 	}
 
 	@Override
 	public void delete(Long shortEssayId, User user) {
-		ShortEssay shortEssay = shortEssayRepository.findById(shortEssayId)
-			.orElseThrow(() -> ShortEssayNotFoundException.EXCEPTION);
+		ShortEssay shortEssay = findById(shortEssayId);
 
 		if (!shortEssay.getUser().getId().equals(user.getId())) {
 			throw ShortEssayDeletionPermissionException.EXCEPTION;
@@ -94,8 +96,7 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 
 	@Override
 	public ShortEssayCommentInfoVo comment(Long shortEssayId, WriteShortEssayCommentRequest commentRequest, User user) {
-		ShortEssay shortEssay = shortEssayRepository.findById(shortEssayId)
-			.orElseThrow(() -> ShortEssayNotFoundException.EXCEPTION);
+		ShortEssay shortEssay = findById(shortEssayId);
 
 		ShortEssayComment shortEssayComment = ShortEssayComment.builder()
 			.shortEssay(shortEssay)
@@ -123,6 +124,27 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 
 		shortEssayCommentRepository.delete(shortEssayComment);
 		shortEssay.deleteComment(shortEssayComment);
+	}
+
+	@Override
+	public void like(Long shortEssayId, User user) {
+		shortEssayLikeRepository.findByUserIdAndShortEssayId(user.getId(), shortEssayId)
+			.ifPresent(like -> {
+				throw ShortEssayAlreadyLikedException.EXCEPTION;
+			});
+
+		ShortEssay shortEssay = findById(shortEssayId);
+		ShortEssayLike shortEssayLike = ShortEssayLike.builder()
+			.user(user)
+			.shortEssay(shortEssay)
+			.build();
+
+		shortEssayLikeRepository.save(shortEssayLike);
+		shortEssay.like(shortEssayLike);
+	}
+
+	private ShortEssay findById(Long shortEssayId) {
+		return shortEssayRepository.findById(shortEssayId).orElseThrow(() -> ShortEssayNotFoundException.EXCEPTION);
 	}
 
 	private ShortEssayDetailResponse createShortEssayDetailResponse(ShortEssay savedShortEssay, User user) {
