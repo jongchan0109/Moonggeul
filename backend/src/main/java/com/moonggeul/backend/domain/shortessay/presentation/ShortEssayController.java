@@ -1,5 +1,6 @@
 package com.moonggeul.backend.domain.shortessay.presentation;
 
+import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayCommentResponse;
 import java.util.List;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
@@ -116,6 +117,13 @@ public class ShortEssayController {
     public Slice<ShortEssayDetailResponse> getMyShortEssays(@PageableDefault Pageable pageable) {
         User user = userUtils.getUserFromSecurityContext();
         return shortEssayService.getUserShortEssays(user.getId(), pageable, user);
+    }
+
+    @GetMapping("/{shortEssayId}/comments")
+    public Slice<ShortEssayCommentResponse> getComments(@PathVariable Long shortEssayId,
+        @PageableDefault Pageable pageable) {
+        User user = userUtils.getUserFromSecurityContext();
+        return shortEssayService.getComments(shortEssayId, pageable, user);
     }
 
 }
