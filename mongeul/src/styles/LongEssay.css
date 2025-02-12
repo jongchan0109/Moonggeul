@@ -1,0 +1,53 @@
+/* 리스트 전체 스타일 (위 카드와 동일한 width 유지) */
+.essay-list-container {
+  width: 100%;
+  max-width: 1274px; /* 위의 카드와 동일한 width */
+  margin: 40px auto 0 auto; /* 상단 여백 조정 */
+  padding: 0 20px;
+  box-sizing: border-box; /* 패딩 포함하여 width 계산 */
+}
+
+/* 2개씩 정렬하는 스타일 */
+.essay-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* 부모 크기 초과 방지 */
+  gap: 20px; /* 컬럼 간격 조정 */
+}
+
+/* 개별 에세이 스타일 */
+.essay-item {
+  padding: 12px 16px;
+  border-bottom: 2px solid #ccc; /* 리스트 구분선 */
+  box-sizing: border-box; /* 패딩이 width에 포함되도록 설정 */
+}
+
+/* 제목 스타일 */
+.essay-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 5px; /* 키워드와 간격 */
+}
+
+/* 키워드 리스트 스타일 */
+.essay-keywords {
+  margin-bottom: 8px; /* 본문과 간격 */
+}
+
+/* 본문 요약 스타일 */
+.essay-content {
+  font-size: 14px;
+  color: #666;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 공감 & 댓글 */
+.essay-footer {
+  font-size: 13px;
+  color: #777;
+  display: flex;
+  justify-content: flex-start;
+  gap: 12px;
+}
