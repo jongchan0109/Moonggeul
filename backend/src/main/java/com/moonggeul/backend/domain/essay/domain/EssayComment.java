@@ -45,4 +45,14 @@ public class EssayComment extends BaseEntity {
                 .build();
     }
 
+    public void validUserIsHost(Long id) {
+        if (!checkUserIsHost(id)) {
+            throw NotEssayCommentHostException.EXCEPTION;
+        }
+    }
+
+    public boolean checkUserIsHost(Long id) {
+        return user.getId().equals(id);
+    }
+
 }
