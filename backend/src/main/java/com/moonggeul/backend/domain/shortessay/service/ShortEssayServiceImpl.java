@@ -3,6 +3,8 @@ package com.moonggeul.backend.domain.shortessay.service;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Slice;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -66,6 +68,20 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 			throw ShortEssayDeletionPermissionException.EXCEPTION;
 		}
 		shortEssayRepository.delete(shortEssay);
+	}
+
+
+	@Override
+	public Slice<ShortEssayDetailResponse> getShortEssays(String sortRule, String word, Pageable pageable, User user) {
+
+		Slice<ShortEssay> shortEssays;
+
+		if (sortRule.equals("latest")) {
+			shortEssays = shortEssayRepository.findByContentContainingOrKeywordsContaining(word, pageable);
+		} else {
+			shortEssays = shortEssayRepository.findAll(pageable);
+		}
+		return shortEssays.map((shortEssay) -> createShortEssayDetailResponse(shortEssay, user));
 	}
 
 	private ShortEssayDetailResponse createShortEssayDetailResponse(ShortEssay savedShortEssay, User user) {

@@ -1,5 +1,8 @@
 package com.moonggeul.backend.domain.shortessay.service;
 
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Slice;
+
 import com.moonggeul.backend.domain.shortessay.presentation.request.WriteShortEssayRequest;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayDetailResponse;
 import com.moonggeul.backend.domain.user.domain.User;
@@ -11,4 +14,6 @@ public interface ShortEssayService {
 	ShortEssayDetailResponse getShortEssay(Long shortEssayId, User user);
 
 	void delete(Long shortEssayId, User user);
+
+	Slice<ShortEssayDetailResponse> getShortEssays(String sortRule, String word, Pageable pageable, User user);
 }
