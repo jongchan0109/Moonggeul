@@ -16,6 +16,7 @@ import com.moonggeul.backend.domain.shortessay.domain.repository.ShortEssayComme
 import com.moonggeul.backend.domain.shortessay.domain.repository.ShortEssayRepository;
 import com.moonggeul.backend.domain.shortessay.domain.vo.ShortEssayCommentInfoVo;
 import com.moonggeul.backend.domain.shortessay.exception.ShortEssayCommentDeletionPermissionException;
+import com.moonggeul.backend.domain.shortessay.exception.ShortEssayCommentNotFoundException;
 import com.moonggeul.backend.domain.shortessay.exception.ShortEssayDeletionPermissionException;
 import com.moonggeul.backend.domain.shortessay.exception.ShortEssayNotFoundException;
 import com.moonggeul.backend.domain.shortessay.presentation.request.WriteShortEssayCommentRequest;
@@ -114,7 +115,7 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 			.orElseThrow(() -> ShortEssayNotFoundException.EXCEPTION);
 
 		ShortEssayComment shortEssayComment = shortEssayCommentRepository.findById(shortEssayCommentId)
-			.orElseThrow(() -> ShortEssayNotFoundException.EXCEPTION);
+			.orElseThrow(() -> ShortEssayCommentNotFoundException.EXCEPTION);
 
 		if (!shortEssayComment.getUser().getId().equals(user.getId())) {
 			throw ShortEssayCommentDeletionPermissionException.EXCEPTION;
