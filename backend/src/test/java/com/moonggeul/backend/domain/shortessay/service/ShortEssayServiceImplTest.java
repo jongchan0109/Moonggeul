@@ -18,8 +18,6 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Slice;
 import org.springframework.test.context.ActiveProfiles;
 
-import com.moonggeul.backend.domain.asset.keyword.domain.Keyword;
-import com.moonggeul.backend.domain.asset.keyword.domain.repository.KeywordRepository;
 import com.moonggeul.backend.domain.shortessay.domain.vo.ShortEssayCommentInfoVo;
 import com.moonggeul.backend.domain.shortessay.exception.ShortEssayCommentDeletionPermissionException;
 import com.moonggeul.backend.domain.shortessay.exception.ShortEssayDeletionPermissionException;
@@ -37,9 +35,6 @@ import org.springframework.transaction.annotation.Transactional;
 class ShortEssayServiceImplTest {
 
     @Autowired
-    private KeywordRepository keywordRepository;
-
-    @Autowired
     private ShortEssayService shortEssayService;
 
     @Autowired
@@ -48,6 +43,8 @@ class ShortEssayServiceImplTest {
 
     User testUser;
     User testUser2;
+    List<String> keywords;
+    List<String> currentKeywords;
 
     @BeforeEach
     void setUp() {
@@ -64,9 +61,16 @@ class ShortEssayServiceImplTest {
             .build();
         userRepository.save(testUser);
 
-        keywordRepository.save(new Keyword("단어1"));
-        keywordRepository.save(new Keyword("단어2"));
-        keywordRepository.save(new Keyword("단어3"));
+        keywords = new ArrayList<>();
+        keywords.add("단어1");
+        keywords.add("단어2");
+
+        currentKeywords = new ArrayList<>();
+        currentKeywords.add("단어1");
+        currentKeywords.add("단어2");
+        currentKeywords.add("단어3");
+
+
     }
 
     @Test
@@ -74,11 +78,8 @@ class ShortEssayServiceImplTest {
     void writeShortEssay() {
 
         // given 단필 작성 요청이 있을 때
-        List<String> keywords = new ArrayList<>();
-        keywords.add("단어1");
-        keywords.add("단어2");
         WriteShortEssayRequest writeShortEssayRequest = new WriteShortEssayRequest("단필 테스트",
-            "단필테스트2", keywords);
+            "단필테스트2", keywords, currentKeywords);
 
         // when 단필을 작성하면
         ShortEssayDetailResponse response = shortEssayService.write(writeShortEssayRequest,
@@ -96,11 +97,8 @@ class ShortEssayServiceImplTest {
     void getShortEssay_success() {
 
         // given 단필이 작성되어 있을 때
-        List<String> keywords = new ArrayList<>();
-        keywords.add("단어1");
-        keywords.add("단어2");
         WriteShortEssayRequest writeShortEssayRequest = new WriteShortEssayRequest("단필 테스트",
-            "단필테스트2", keywords);
+            "단필테스트2", keywords, currentKeywords);
         ShortEssayDetailResponse response = shortEssayService.write(writeShortEssayRequest,
             testUser);
 
@@ -129,11 +127,8 @@ class ShortEssayServiceImplTest {
     void deleteShortEssay_success() {
 
         // given 단필이 작성되어 있을 때
-        List<String> keywords = new ArrayList<>();
-        keywords.add("단어1");
-        keywords.add("단어2");
         WriteShortEssayRequest writeShortEssayRequest = new WriteShortEssayRequest("단필 테스트",
-            "단필테스트2", keywords);
+            "단필테스트2", keywords, currentKeywords);
         ShortEssayDetailResponse response = shortEssayService.write(writeShortEssayRequest,
             testUser);
 
@@ -152,11 +147,8 @@ class ShortEssayServiceImplTest {
     void deleteShortEssay_fail() {
 
         // given 단필이 작성되어 있을 때
-        List<String> keywords = new ArrayList<>();
-        keywords.add("단어1");
-        keywords.add("단어2");
         WriteShortEssayRequest writeShortEssayRequest = new WriteShortEssayRequest("단필 테스트",
-            "단필테스트2", keywords);
+            "단필테스트2", keywords, currentKeywords);
         ShortEssayDetailResponse response = shortEssayService.write(writeShortEssayRequest,
             testUser);
 
@@ -171,13 +163,10 @@ class ShortEssayServiceImplTest {
     void shortEssayList_latest() {
         // given 100개의 단필이 있을 때
 
-        List<String> keywords = new ArrayList<>();
-        keywords.add("단어1");
-        keywords.add("단어2");
 
         for (int i = 0; i < 100; i++) {
             WriteShortEssayRequest request = new WriteShortEssayRequest("단필 테스트" + i, "이미지" + i,
-                keywords);
+                keywords, currentKeywords);
             shortEssayService.write(request, testUser);
         }
 
@@ -205,11 +194,8 @@ class ShortEssayServiceImplTest {
     void writeShortEssayComment() {
 
         // given 단필이 있을 때
-        List<String> keywords = new ArrayList<>();
-        keywords.add("단어1");
-        keywords.add("단어2");
         WriteShortEssayRequest writeShortEssayRequest = new WriteShortEssayRequest("단필 테스트",
-            "단필테스트2", keywords);
+            "단필테스트2", keywords, currentKeywords);
         ShortEssayDetailResponse response = shortEssayService.write(writeShortEssayRequest,
             testUser);
 
@@ -228,11 +214,8 @@ class ShortEssayServiceImplTest {
     void deleteShortEssayComment_success() {
 
         // given 단필과 댓글이 있을 때
-        List<String> keywords = new ArrayList<>();
-        keywords.add("단어1");
-        keywords.add("단어2");
         WriteShortEssayRequest writeShortEssayRequest = new WriteShortEssayRequest("단필 테스트",
-            "단필테스트2", keywords);
+            "단필테스트2", keywords, currentKeywords);
         ShortEssayDetailResponse response = shortEssayService.write(writeShortEssayRequest,
             testUser);
 
@@ -254,11 +237,8 @@ class ShortEssayServiceImplTest {
     void deleteShortEssayComment_fail() {
 
         // given 단필과 댓글이 있을 때
-        List<String> keywords = new ArrayList<>();
-        keywords.add("단어1");
-        keywords.add("단어2");
         WriteShortEssayRequest writeShortEssayRequest = new WriteShortEssayRequest("단필 테스트",
-            "단필테스트2", keywords);
+            "단필테스트2", keywords, currentKeywords);
         ShortEssayDetailResponse response = shortEssayService.write(writeShortEssayRequest,
             testUser);
 
@@ -278,11 +258,8 @@ class ShortEssayServiceImplTest {
     void shortEssayLike_success() {
 
         // given 단필이 있을 때
-        List<String> keywords = new ArrayList<>();
-        keywords.add("단어1");
-        keywords.add("단어2");
         WriteShortEssayRequest writeShortEssayRequest = new WriteShortEssayRequest("단필 테스트",
-            "단필테스트2", keywords);
+            "단필테스트2", keywords, currentKeywords);
         ShortEssayDetailResponse response = shortEssayService.write(writeShortEssayRequest,
             testUser);
 
@@ -299,11 +276,8 @@ class ShortEssayServiceImplTest {
     @DisplayName("단필 좋아요 실패")
     void shortEssayLike_fail() {
         // given 단필에 좋아요를 눌렀을 때
-        List<String> keywords = new ArrayList<>();
-        keywords.add("단어1");
-        keywords.add("단어2");
         WriteShortEssayRequest writeShortEssayRequest = new WriteShortEssayRequest("단필 테스트",
-            "단필테스트2", keywords);
+            "단필테스트2", keywords, currentKeywords);
         ShortEssayDetailResponse response = shortEssayService.write(writeShortEssayRequest,
             testUser);
         shortEssayService.like(response.getShortEssayId(), testUser);
@@ -318,11 +292,8 @@ class ShortEssayServiceImplTest {
     void shortEssayUnlike_success() {
 
         // given 단필에 좋아요를 눌렀을 때
-        List<String> keywords = new ArrayList<>();
-        keywords.add("단어1");
-        keywords.add("단어2");
         WriteShortEssayRequest writeShortEssayRequest = new WriteShortEssayRequest("단필 테스트",
-            "단필테스트2", keywords);
+            "단필테스트2", keywords, currentKeywords);
         ShortEssayDetailResponse response = shortEssayService.write(writeShortEssayRequest,
             testUser);
         shortEssayService.like(response.getShortEssayId(), testUser);
@@ -340,11 +311,8 @@ class ShortEssayServiceImplTest {
     @DisplayName("단필 좋아요 취소 실패")
     void shortEssayUnlike_fail() {
         // given 단필이 있을 때
-        List<String> keywords = new ArrayList<>();
-        keywords.add("단어1");
-        keywords.add("단어2");
         WriteShortEssayRequest writeShortEssayRequest = new WriteShortEssayRequest("단필 테스트",
-            "단필테스트2", keywords);
+            "단필테스트2", keywords, currentKeywords);
         ShortEssayDetailResponse response = shortEssayService.write(writeShortEssayRequest,
             testUser);
 
@@ -358,13 +326,10 @@ class ShortEssayServiceImplTest {
     void readShortEssayList() {
 
         // given 단필들이 있을 때
-        List<String> keywords = new ArrayList<>();
-        keywords.add("단어1");
-        keywords.add("단어2");
         ShortEssayDetailResponse last = null;
         for (int i = 1; i <= 100; i++) {
             last = shortEssayService.write(
-                new WriteShortEssayRequest("내용" + i, "imageUrl" + i, keywords),
+                new WriteShortEssayRequest("내용" + i, "imageUrl" + i, keywords, currentKeywords),
                 testUser);
         }
 
@@ -385,13 +350,10 @@ class ShortEssayServiceImplTest {
     void readShortEssayList_circular() {
 
         // given 단필들이 있을 때
-        List<String> keywords = new ArrayList<>();
-        keywords.add("단어1");
-        keywords.add("단어2");
         ShortEssayDetailResponse last = null;
         for (int i = 1; i <= 100; i++) {
             last = shortEssayService.write(
-                new WriteShortEssayRequest("내용" + i, "imageUrl" + i, keywords),
+                new WriteShortEssayRequest("내용" + i, "imageUrl" + i, keywords, currentKeywords),
                 testUser);
         }
 
@@ -411,12 +373,9 @@ class ShortEssayServiceImplTest {
     void shortEssayList() {
 
         // given 단필들이 있을 때
-        List<String> keywords = new ArrayList<>();
-        keywords.add("단어1");
-        keywords.add("단어2");
         for (int i = 1; i <= 10; i++) {
             shortEssayService.write(
-                new WriteShortEssayRequest("내용" + i, "imageUrl" + i, keywords),
+                new WriteShortEssayRequest("내용" + i, "imageUrl" + i, keywords, currentKeywords),
                 testUser);
         }
 
@@ -439,11 +398,8 @@ class ShortEssayServiceImplTest {
 
         // given
         // given 단필이 있을 때
-        List<String> keywords = new ArrayList<>();
-        keywords.add("단어1");
-        keywords.add("단어2");
         WriteShortEssayRequest writeShortEssayRequest = new WriteShortEssayRequest("단필 테스트",
-            "단필테스트2", keywords);
+            "단필테스트2", keywords, currentKeywords);
         ShortEssayDetailResponse response = shortEssayService.write(writeShortEssayRequest,
             testUser);
 
@@ -465,9 +421,5 @@ class ShortEssayServiceImplTest {
         for (int i = 0; i < 10; i++) {
             assertThat(contents.get(i).getContent()).isEqualTo("테스트 댓글" + i);
         }
-
-
     }
-
-
 }
