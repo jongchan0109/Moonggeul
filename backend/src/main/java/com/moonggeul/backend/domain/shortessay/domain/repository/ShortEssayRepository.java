@@ -1,5 +1,6 @@
 package com.moonggeul.backend.domain.shortessay.domain.repository;
 
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -14,4 +15,7 @@ public interface ShortEssayRepository extends JpaRepository<ShortEssay, Long> {
 	@Query("SELECT DISTINCT s FROM ShortEssay s LEFT JOIN s.keywords k WHERE (LOWER(s.content) LIKE LOWER(CONCAT('%', :word, '%')) OR LOWER(k) LIKE LOWER(CONCAT('%', :word, '%'))) ORDER BY s.createdAt DESC")
 	Slice<ShortEssay> findByContentContainingOrKeywordsContaining(@Param("word") String word, Pageable pageable);
 
+	Page<ShortEssay> findByIdLessThan(Long currentShortEssayId, Pageable pageable);
+
+	Page<ShortEssay> findByIdGreaterThan(Long currentShortEssayId, Pageable pageable);
 }
