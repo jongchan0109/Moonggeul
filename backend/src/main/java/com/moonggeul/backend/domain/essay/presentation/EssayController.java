@@ -85,4 +85,9 @@ public class EssayController {
         return essayService.likeEssay(essayId);
     }
 
+    @DeleteMapping("/{id}/like")
+    public EssayResponse unlikeEssay(@PathVariable("id") Long essayId) {
+        return essayService.unlikeEssay(essayId);
+    }
+
 }
