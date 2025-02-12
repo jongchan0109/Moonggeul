@@ -1,8 +1,15 @@
 package com.moonggeul.backend.domain.essay.domain.repository;
 
+import com.moonggeul.backend.domain.essay.domain.Essay;
 import com.moonggeul.backend.domain.essay.domain.EssayLike;
+import com.moonggeul.backend.domain.user.domain.User;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 public interface EssayLikeRepository extends JpaRepository<EssayLike,Long> {
+
+    boolean existsByEssayAndUser(Essay essay, User user);
 
 }
