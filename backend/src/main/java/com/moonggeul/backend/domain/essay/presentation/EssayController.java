@@ -7,6 +7,7 @@ import com.moonggeul.backend.domain.essay.service.EssayService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Slice;
+import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.*;
 
 @RequestMapping("/api/v1/essays")
@@ -57,6 +58,15 @@ public class EssayController {
 
         PageRequest pageRequest = PageRequest.of(page, size);
         return essayService.findAllEssay(pageRequest, sortBy);
+    }
+    
+    @GetMapping("/my")
+    public Slice<EssayResponse> getMyEssays(
+            @RequestParam(value = "page", defaultValue = "0") Integer page,
+            @RequestParam(value = "size", defaultValue = "10") Integer size) {
+
+        PageRequest pageRequest = PageRequest.of(page,size, Sort.Direction.DESC,"createdAt");
+        return essayService.findAllMyEssay(pageRequest);
     }
 
 }
