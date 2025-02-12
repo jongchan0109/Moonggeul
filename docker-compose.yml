@@ -80,10 +80,71 @@ services:
       retries: 5
     networks:
       - moonggeul-network
+  prometheus:
+    image: prom/prometheus:v2.53.3
+    container_name: prometheus
+    restart: always
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"
+    depends_on:
+      - mysqld_exporter
+      - redis_exporter
+    networks:
+      - moonggeul-network
+
+  grafana:
+    image: grafana/grafana:11.5.1
+    container_name: grafana
+    restart: always
+    volumes:
+      - grafana_data:/var/lib/grafana
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+    env_file:
+      - .env
+    networks:
+      - moonggeul-network
+
+  mysqld_exporter:
+    image: prom/mysqld-exporter:v0.16.0
+    container_name: mysqld_exporter
+    restart: always
+    ports:
+      - "9104:9104"
+    env_file:
+      - .env
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - moonggeul-network
+
+  redis_exporter:
+    image: oliver006/redis_exporter:v1.67.0
+    container_name: redis_exporter
+    restart: always
+    ports:
+      - "9121:9121"
+    environment:
+      - REDIS_ADDR=redis:6379
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - moonggeul-network
 
 volumes:
   mysql-data:
     name: mysql-data
+  prometheus_data:
+    name: prometheus_data
+  grafana_data:
+    name: grafana_data
 
 networks:
   moonggeul-network:
