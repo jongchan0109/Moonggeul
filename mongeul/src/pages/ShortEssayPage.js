@@ -22,7 +22,7 @@ const ShortEssayPage = () => {
 
       {/* 스크롤 버튼 (버튼 클릭 시 스크롤 이동 실행) */}
       <div className="text-center">
-        <ScrollButton onClick={handleScrollToShortEssay} />
+        <ScrollButton onClick={handleScrollToShortEssay} text={"단필"} />
       </div>
 
       {/* 단필 리스트 (스크롤 이동 대상) */}
