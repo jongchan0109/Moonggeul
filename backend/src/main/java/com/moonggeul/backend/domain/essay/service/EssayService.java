@@ -6,10 +6,7 @@ import com.moonggeul.backend.domain.essay.domain.EssayLike;
 import com.moonggeul.backend.domain.essay.domain.repository.EssayCommentRepository;
 import com.moonggeul.backend.domain.essay.domain.repository.EssayLikeRepository;
 import com.moonggeul.backend.domain.essay.domain.repository.EssayRepository;
-import com.moonggeul.backend.domain.essay.exception.EssayDraftNotFoundException;
-import com.moonggeul.backend.domain.essay.exception.EssayLikeAlreadyExistsException;
-import com.moonggeul.backend.domain.essay.exception.EssayLikeNotFoundException;
-import com.moonggeul.backend.domain.essay.exception.EssayNotFoundException;
+import com.moonggeul.backend.domain.essay.exception.*;
 import com.moonggeul.backend.domain.essay.presentation.dto.request.CreateEssayCommentRequest;
 import com.moonggeul.backend.domain.essay.presentation.dto.request.CreateEssayRequest;
 import com.moonggeul.backend.domain.essay.presentation.dto.request.UpdateEssayRequest;
@@ -202,10 +199,29 @@ public class EssayService {
         essayCommentRepository.save(essayComment);
     }
 
+    @Transactional
+    public void deleteEssayComment(Long commentId) {
+
+        Long currentUserId = securityUtils.getCurrentUserId();
+
+        EssayComment essayComment = queryEssayComment(commentId);
+
+        essayComment.validUserIsHost(currentUserId);
+
+        essayCommentRepository.delete(essayComment);
+    }
+
+
     public Essay queryEssay(Long id) {
         return essayRepository
                 .findById(id)
                 .orElseThrow(()-> EssayNotFoundException.EXCEPTION);
+    }
+
+    private EssayComment queryEssayComment(Long id) {
+        return essayCommentRepository
+                .findById(id)
+                .orElseThrow(()-> EssayCommentNotFoundException.EXCEPTION);
     }
 
     private Essay makeEssay(CreateEssayRequest createEssayRequest,User user){
