@@ -21,4 +21,8 @@ public interface EssayRepository extends JpaRepository<Essay,Long> {
             "ORDER BY SIZE(e.essayLikes) DESC, e.lastModifiedAt DESC")
     Slice<Essay> findAllSortedByLikes(Pageable pageable);
 
+    @Query("select e from Essay e" +
+            " where e.user.id = :userId and e.isDraft = false order by e.lastModifiedAt desc")
+    Slice<Essay> findAllMyEssay(@Param("userId") Long userId, Pageable pageable);
+
 }
