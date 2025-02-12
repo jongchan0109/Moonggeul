@@ -1,6 +1,7 @@
 package com.moonggeul.backend.domain.essay.presentation;
 
 import com.moonggeul.backend.domain.essay.presentation.dto.request.CreateEssayRequest;
+import com.moonggeul.backend.domain.essay.presentation.dto.request.UpdateEssayRequest;
 import com.moonggeul.backend.domain.essay.presentation.dto.response.EssayResponse;
 import com.moonggeul.backend.domain.essay.service.EssayService;
 import lombok.RequiredArgsConstructor;
@@ -21,6 +22,14 @@ public class EssayController {
     @DeleteMapping("/{id}")
     public void deleteEssay(@PathVariable("id") Long essayId) {
         essayService.deleteEssay(essayId);
+    }
+
+    @PatchMapping("/{id}")
+    public EssayResponse updateEssay(
+            @PathVariable("id") Long essayId,
+            @RequestBody UpdateEssayRequest updateEssayRequest) {
+
+        return essayService.updateEssay(essayId, updateEssayRequest);
     }
 
     @GetMapping("/draft")
