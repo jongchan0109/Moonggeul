@@ -20,6 +20,7 @@ import com.moonggeul.backend.domain.asset.keyword.domain.Keyword;
 import com.moonggeul.backend.domain.asset.keyword.domain.repository.KeywordRepository;
 import com.moonggeul.backend.domain.shortessay.exception.ShortEssayDeletionPermissionException;
 import com.moonggeul.backend.domain.shortessay.exception.ShortEssayNotFoundException;
+import com.moonggeul.backend.domain.shortessay.presentation.request.WriteShortEssayCommentRequest;
 import com.moonggeul.backend.domain.shortessay.presentation.request.WriteShortEssayRequest;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayDetailResponse;
 import com.moonggeul.backend.domain.user.domain.User;
@@ -172,6 +173,27 @@ class ShortEssayServiceImplTest {
 		assertEquals(10, result.getContent().size());
 		assertTrue(result.getContent().get(0).getCreatedAt().isAfter(result.getContent().get(1).getCreatedAt()));
 		assertTrue(result.getContent().get(0).getCreatedAt().isAfter(result.getContent().get(9).getCreatedAt()));
+	}
+
+	@Test
+	@DisplayName("댓글 작성")
+	void writeShortEssayComment() {
+
+		// given 단필이 있을 때
+		List<String> keywords = new ArrayList<>();
+		keywords.add("단어1");
+		keywords.add("단어2");
+		WriteShortEssayRequest writeShortEssayRequest = new WriteShortEssayRequest("단필 테스트", "단필테스트2", keywords);
+		ShortEssayDetailResponse response = shortEssayService.write(writeShortEssayRequest, testUser);
+
+		// when 댓글을 작성하면
+		WriteShortEssayCommentRequest request = new WriteShortEssayCommentRequest("테스트 댓글");
+		shortEssayService.comment(response.getShortEssayId(), request, testUser);
+
+		// then 댓글 수가 증가한다.
+		ShortEssayDetailResponse shortEssay = shortEssayService.getShortEssay(response.getShortEssayId(), testUser);
+		assertThat(shortEssay.getCommentCount()).isEqualTo(1);
+
 	}
 
 }
