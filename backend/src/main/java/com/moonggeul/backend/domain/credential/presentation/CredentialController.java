@@ -11,6 +11,7 @@ import com.moonggeul.backend.domain.credential.service.OauthProvider;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.view.RedirectView;
 
 
 @Slf4j
@@ -37,9 +38,11 @@ public class CredentialController {
     }
 
     @GetMapping("/oauth/kakao")
-    public AfterOauthResponse kakaoAuth(OauthCodeRequest oauthCodeRequest) {
+    public RedirectView kakaoAuth(OauthCodeRequest oauthCodeRequest) {
         log.info("code = {}",oauthCodeRequest.getCode());
-        return credentialService.getTokenToCode(OauthProvider.KAKAO, oauthCodeRequest.getCode());
+        AfterOauthResponse tokenToCode = credentialService.getTokenToCode(OauthProvider.KAKAO, oauthCodeRequest.getCode());
+        return new RedirectView("http://localhost:3000/authCallback?idToken=" +
+                tokenToCode.getIdToken() + "&accessToken" + tokenToCode.getAccessToken());
     }
 
     @GetMapping("/oauth/link/google")
@@ -48,9 +51,11 @@ public class CredentialController {
     }
 
     @GetMapping("/oauth/google")
-    public AfterOauthResponse googleAuth(OauthCodeRequest oauthCodeRequest) {
+    public RedirectView googleAuth(OauthCodeRequest oauthCodeRequest) {
         log.info("code = {}",oauthCodeRequest.getCode());
-        return credentialService.getTokenToCode(OauthProvider.GOOGLE, oauthCodeRequest.getCode());
+        AfterOauthResponse tokenToCode = credentialService.getTokenToCode(OauthProvider.GOOGLE, oauthCodeRequest.getCode());
+        return new RedirectView("http://localhost:3000/authCallback?idToken=" +
+                tokenToCode.getIdToken() + "&accessToken" + tokenToCode.getAccessToken());
     }
 
     @GetMapping("/oauth/valid/register")
