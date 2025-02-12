@@ -52,9 +52,10 @@ public class ShortEssayController {
 	@GetMapping
 	public Slice<ShortEssayDetailResponse> getShortEssays(
 		@RequestParam(required = false, defaultValue = "latest") String sortRule,
+		@RequestParam(required = false, defaultValue = "") String word,
 		@PageableDefault Pageable pageable) {
 		User user = userUtils.getUserFromSecurityContext();
-		return shortEssayService.getShortEssays(sortRule, pageable, user);
+		return shortEssayService.getShortEssays(sortRule,word, pageable, user);
 
 	}
 
