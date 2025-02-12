@@ -10,6 +10,7 @@ import com.moonggeul.backend.domain.essay.exception.*;
 import com.moonggeul.backend.domain.essay.presentation.dto.request.CreateEssayCommentRequest;
 import com.moonggeul.backend.domain.essay.presentation.dto.request.CreateEssayRequest;
 import com.moonggeul.backend.domain.essay.presentation.dto.request.UpdateEssayRequest;
+import com.moonggeul.backend.domain.essay.presentation.dto.response.EssayCommentInfoDto;
 import com.moonggeul.backend.domain.essay.presentation.dto.response.EssayResponse;
 import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.global.utils.security.SecurityUtils;
@@ -209,6 +210,17 @@ public class EssayService {
         essayComment.validUserIsHost(currentUserId);
 
         essayCommentRepository.delete(essayComment);
+    }
+
+    @Transactional
+    public Slice<EssayCommentInfoDto> findAllEssayComment(PageRequest pageRequest) {
+
+        Long currentUserId = securityUtils.getCurrentUserId();
+
+        Slice<EssayComment> sliceEssayComments = essayCommentRepository.findSliceByOrderByCreatedAtDesc(pageRequest);
+
+        return sliceEssayComments.map(essayComment ->
+                new EssayCommentInfoDto(essayComment.getEssayCommentInfoVo(),essayComment.checkUserIsHost(currentUserId)));
     }
 
 
