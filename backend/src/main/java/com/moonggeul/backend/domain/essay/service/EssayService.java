@@ -1,8 +1,12 @@
 package com.moonggeul.backend.domain.essay.service;
 
 import com.moonggeul.backend.domain.essay.domain.Essay;
+import com.moonggeul.backend.domain.essay.domain.EssayLike;
+import com.moonggeul.backend.domain.essay.domain.repository.EssayLikeRepository;
 import com.moonggeul.backend.domain.essay.domain.repository.EssayRepository;
 import com.moonggeul.backend.domain.essay.exception.EssayDraftNotFoundException;
+import com.moonggeul.backend.domain.essay.exception.EssayLikeAlreadyExistsException;
+import com.moonggeul.backend.domain.essay.exception.EssayLikeNotFoundException;
 import com.moonggeul.backend.domain.essay.exception.EssayNotFoundException;
 import com.moonggeul.backend.domain.essay.presentation.dto.request.CreateEssayRequest;
 import com.moonggeul.backend.domain.essay.presentation.dto.request.UpdateEssayRequest;
@@ -27,6 +31,7 @@ public class EssayService {
     private final EssayRepository essayRepository;
     private final UserUtils userUtils;
     private final SecurityUtils securityUtils;
+    private final EssayLikeRepository essayLikeRepository;
 
     @Transactional
     public EssayResponse createEssay(CreateEssayRequest createEssayRequest){
@@ -144,6 +149,25 @@ public class EssayService {
         return essays.map(essay -> getEssayResponse(essay,currentUserId));
     }
 
+    @Transactional
+    public EssayResponse likeEssay(Long essayId) {
+        User user = userUtils.getUserFromSecurityContext();
+
+        Essay essay = queryEssay(essayId);
+
+        essay.validDraft();
+
+        if (essayLikeRepository.existsByEssayAndUser(essay, user)) {
+            throw EssayLikeAlreadyExistsException.EXCEPTION;
+        }
+
+        EssayLike essayLike = makeEssayLike(essay, user);
+
+        essayLikeRepository.save(essayLike);
+
+        return getEssayResponse(essay, user.getId());
+    }
+
     public Essay queryEssay(Long id) {
         return essayRepository
                 .findById(id)
@@ -169,6 +193,14 @@ public class EssayService {
                 .title(createEssayRequest.getTitle())
                 .content(createEssayRequest.getContent())
                 .isDraft(true)
+                .build();
+    }
+
+    private EssayLike makeEssayLike(Essay essay, User user){
+
+        return EssayLike.builder()
+                .essay(essay)
+                .user(user)
                 .build();
     }
 
