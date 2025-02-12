@@ -6,7 +6,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -17,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.moonggeul.backend.domain.asset.keyword.domain.Keyword;
 import com.moonggeul.backend.domain.asset.keyword.domain.repository.KeywordRepository;
+import com.moonggeul.backend.domain.shortessay.exception.ShortEssayDeletionPermissionException;
 import com.moonggeul.backend.domain.shortessay.exception.ShortEssayNotFoundException;
 import com.moonggeul.backend.domain.shortessay.presentation.request.WriteShortEssayRequest;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayDetailResponse;
@@ -38,6 +38,7 @@ class ShortEssayServiceImplTest {
 	private UserRepository userRepository;
 
 	User testUser;
+	User testUser2;
 
 	@BeforeEach
 	void setUp() {
@@ -45,6 +46,12 @@ class ShortEssayServiceImplTest {
 		testUser = User.builder()
 			.nickname("닉네임1")
 			.profileImgUrl("프로필 url")
+			.build();
+		userRepository.save(testUser);
+
+		testUser2 = User.builder()
+			.nickname("닉네임2")
+			.profileImgUrl("프로필 url2")
 			.build();
 		userRepository.save(testUser);
 
@@ -100,6 +107,40 @@ class ShortEssayServiceImplTest {
 	void getShortEssay_fail() {
 		// when & then 없는 단필을 조회하면 예외가 발생한다.
 		assertThrows(ShortEssayNotFoundException.class, () -> shortEssayService.getShortEssay(999L, testUser));
+	}
+
+	@Test
+	@DisplayName("단필 삭제 성공")
+	void deleteShortEssay_success() {
+
+		// given 단필이 작성되어 있을 때
+		List<String> keywords = new ArrayList<>();
+		keywords.add("단어1");
+		keywords.add("단어2");
+		WriteShortEssayRequest writeShortEssayRequest = new WriteShortEssayRequest("단필 테스트", "단필테스트2", keywords);
+		ShortEssayDetailResponse response = shortEssayService.write(writeShortEssayRequest, testUser);
+
+		// when 단필을 조회하면
+		shortEssayService.delete(response.getShortEssayId(), testUser);
+
+		// then 단필이 삭제된다.
+		assertThrows(ShortEssayNotFoundException.class, () -> shortEssayService.getShortEssay(response.getShortEssayId(), testUser));
+	}
+
+	@Test
+	@DisplayName("단필 삭제 실패")
+	void deleteShortEssay_fail() {
+
+		// given 단필이 작성되어 있을 때
+		List<String> keywords = new ArrayList<>();
+		keywords.add("단어1");
+		keywords.add("단어2");
+		WriteShortEssayRequest writeShortEssayRequest = new WriteShortEssayRequest("단필 테스트", "단필테스트2", keywords);
+		ShortEssayDetailResponse response = shortEssayService.write(writeShortEssayRequest, testUser);
+
+		// when & then 단필의 주인이 아닌 사람이 삭제하면, 예외가 발생한다.
+		assertThrows(ShortEssayDeletionPermissionException.class, () -> shortEssayService.delete(response.getShortEssayId(), testUser2));
+
 	}
 
 }
