@@ -16,6 +16,7 @@ public enum ErrorCode {
     CANNOT_FOLLOW_SELF(400, "자기 자신을 팔로우할 수 없습니다."),
     NOT_FOLLOWING(400, "팔로우를 하지 않았습니다."),
     ESSAY_NOT_HOST(400, "장필의 주인이 아닙니다"),
+    SHORT_ESSAY_DELETION_PERMISSION(400, "단필을 삭제할 권한이 없습니다."),
 
     /* 401 UNAUTHORIZED : 인증되지 않은 사용자 */
     INVALID_TOKEN(401, "토큰이 유효하지 않습니다."),
