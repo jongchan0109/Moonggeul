@@ -168,6 +168,22 @@ public class EssayService {
         return getEssayResponse(essay, user.getId());
     }
 
+    @Transactional
+    public EssayResponse unlikeEssay(Long essayId) {
+        User user = userUtils.getUserFromSecurityContext();
+        Essay essay = queryEssay(essayId);
+
+        essay.validDraft();
+
+        if (!essayLikeRepository.existsByEssayAndUser(essay, user)) {
+            throw EssayLikeNotFoundException.EXCEPTION;
+        }
+
+        essayLikeRepository.deleteByEssayAndUser(essay, user);
+
+        return getEssayResponse(essay, user.getId());
+    }
+
     public Essay queryEssay(Long id) {
         return essayRepository
                 .findById(id)
