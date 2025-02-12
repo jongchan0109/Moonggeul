@@ -4,8 +4,12 @@ import com.moonggeul.backend.domain.shortessay.exception.ShortEssayNotLikedExcep
 import java.util.ArrayList;
 import java.util.List;
 
+import java.util.stream.Collectors;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -149,6 +153,50 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 		ShortEssayLike shortEssayLike = shortEssayLikeRepository.findByUserIdAndShortEssayId(
 			user.getId(), shortEssayId).orElseThrow(() -> ShortEssayNotLikedException.EXCEPTION);
 		shortEssayLikeRepository.delete(shortEssayLike);
+		ShortEssay shortEssay = findById(shortEssayId);
+		shortEssay.deleteLike(shortEssayLike);
+	}
+
+	@Override
+	public List<ShortEssayDetailResponse> getShortEssayShorts(Long currentShortEssayId, int size,
+		String direction, User user) {
+
+		boolean isNext = "next".equalsIgnoreCase(direction);
+
+		Pageable pageable = isNext ?
+			PageRequest.of(0, size, Sort.by(Sort.Order.desc("id"))) :
+			PageRequest.of(0, size, Sort.by(Sort.Order.asc("id")));
+
+		Page<ShortEssay> pages;
+
+		if (currentShortEssayId == null) {
+			pages = shortEssayRepository.findAll(pageable);
+		} else {
+			if (isNext) {
+				pages = shortEssayRepository.findByIdLessThan(currentShortEssayId, pageable);
+			} else {
+				pages = shortEssayRepository.findByIdGreaterThan(currentShortEssayId, pageable);
+			}
+		}
+		List<ShortEssay> shortEssays = new ArrayList<>(pages.getContent());
+
+		if (shortEssays.size() < size) {
+			Page<ShortEssay> additionalShortEssays;
+			if (isNext) {
+				additionalShortEssays = shortEssayRepository.findAll(
+					PageRequest.of(0, size - shortEssays.size(), Sort.by(Sort.Order.desc("id"))));
+			} else {
+				additionalShortEssays = shortEssayRepository.findAll(
+					PageRequest.of(0, size - shortEssays.size(), Sort.by(Sort.Order.asc("id"))));
+			}
+			shortEssays.addAll(additionalShortEssays.getContent());
+		}
+
+		// 데이터 반환
+		return shortEssays.stream()
+			.map(shortEssay -> createShortEssayDetailResponse(
+                shortEssay, user))
+			.collect(Collectors.toList());
 	}
 
 	private ShortEssay findById(Long shortEssayId) {
