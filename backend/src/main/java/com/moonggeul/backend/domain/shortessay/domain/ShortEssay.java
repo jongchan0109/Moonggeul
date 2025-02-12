@@ -72,4 +72,8 @@ public class ShortEssay extends BaseEntity {
     public void writeComment(ShortEssayComment shortEssayComment) {
         this.comments.add(shortEssayComment);
     }
+
+    public void deleteComment(ShortEssayComment shortEssayComment) {
+        this.comments.remove(shortEssayComment);
+    }
 }

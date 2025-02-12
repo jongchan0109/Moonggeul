@@ -14,6 +14,8 @@ import com.moonggeul.backend.domain.shortessay.domain.ShortEssay;
 import com.moonggeul.backend.domain.shortessay.domain.ShortEssayComment;
 import com.moonggeul.backend.domain.shortessay.domain.repository.ShortEssayCommentRepository;
 import com.moonggeul.backend.domain.shortessay.domain.repository.ShortEssayRepository;
+import com.moonggeul.backend.domain.shortessay.domain.vo.ShortEssayCommentInfoVo;
+import com.moonggeul.backend.domain.shortessay.exception.ShortEssayCommentDeletionPermissionException;
 import com.moonggeul.backend.domain.shortessay.exception.ShortEssayDeletionPermissionException;
 import com.moonggeul.backend.domain.shortessay.exception.ShortEssayNotFoundException;
 import com.moonggeul.backend.domain.shortessay.presentation.request.WriteShortEssayCommentRequest;
@@ -90,7 +92,7 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 	}
 
 	@Override
-	public void comment(Long shortEssayId, WriteShortEssayCommentRequest commentRequest, User user) {
+	public ShortEssayCommentInfoVo comment(Long shortEssayId, WriteShortEssayCommentRequest commentRequest, User user) {
 		ShortEssay shortEssay = shortEssayRepository.findById(shortEssayId)
 			.orElseThrow(() -> ShortEssayNotFoundException.EXCEPTION);
 
@@ -102,7 +104,24 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 
 		shortEssay.writeComment(shortEssayComment);
 
-		shortEssayCommentRepository.save(shortEssayComment);
+		ShortEssayComment comment = shortEssayCommentRepository.save(shortEssayComment);
+		return comment.getShortEssayCommentInfo();
+	}
+
+	@Override
+	public void deleteComment(Long shortEssayId, Long shortEssayCommentId, User user) {
+		ShortEssay shortEssay = shortEssayRepository.findById(shortEssayId)
+			.orElseThrow(() -> ShortEssayNotFoundException.EXCEPTION);
+
+		ShortEssayComment shortEssayComment = shortEssayCommentRepository.findById(shortEssayCommentId)
+			.orElseThrow(() -> ShortEssayNotFoundException.EXCEPTION);
+
+		if (!shortEssayComment.getUser().getId().equals(user.getId())) {
+			throw ShortEssayCommentDeletionPermissionException.EXCEPTION;
+		}
+
+		shortEssayCommentRepository.delete(shortEssayComment);
+		shortEssay.deleteComment(shortEssayComment);
 	}
 
 	private ShortEssayDetailResponse createShortEssayDetailResponse(ShortEssay savedShortEssay, User user) {

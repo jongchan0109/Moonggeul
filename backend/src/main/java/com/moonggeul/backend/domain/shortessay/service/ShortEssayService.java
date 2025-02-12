@@ -3,6 +3,7 @@ package com.moonggeul.backend.domain.shortessay.service;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
 
+import com.moonggeul.backend.domain.shortessay.domain.vo.ShortEssayCommentInfoVo;
 import com.moonggeul.backend.domain.shortessay.presentation.request.WriteShortEssayCommentRequest;
 import com.moonggeul.backend.domain.shortessay.presentation.request.WriteShortEssayRequest;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayDetailResponse;
@@ -18,5 +19,7 @@ public interface ShortEssayService {
 
 	Slice<ShortEssayDetailResponse> getShortEssays(String sortRule, String word, Pageable pageable, User user);
 
-	void comment(Long shortEssayId, WriteShortEssayCommentRequest commentRequest, User user);
+	ShortEssayCommentInfoVo comment(Long shortEssayId, WriteShortEssayCommentRequest commentRequest, User user);
+
+	void deleteComment(Long shortEssayId, Long shortEssayCommentId, User user);
 }
