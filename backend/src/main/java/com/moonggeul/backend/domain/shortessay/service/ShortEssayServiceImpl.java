@@ -10,6 +10,7 @@ import com.moonggeul.backend.domain.asset.keyword.presentation.dto.response.Keyw
 import com.moonggeul.backend.domain.asset.keyword.service.KeywordService;
 import com.moonggeul.backend.domain.shortessay.domain.ShortEssay;
 import com.moonggeul.backend.domain.shortessay.domain.repository.ShortEssayRepository;
+import com.moonggeul.backend.domain.shortessay.exception.ShortEssayNotFoundException;
 import com.moonggeul.backend.domain.shortessay.presentation.request.WriteShortEssayRequest;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayDetailResponse;
 import com.moonggeul.backend.domain.user.domain.User;
@@ -44,13 +45,22 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 			.build();
 
 		ShortEssay savedShortEssay = shortEssayRepository.save(shortEssay);
-		ShortEssayDetailResponse shortEssayDetailResponse = new ShortEssayDetailResponse(
-			savedShortEssay.getShortEssayInfo());
-		shortEssayDetailResponse.checkIsOwner(user.getId().equals(shortEssay.getUser().getId()));
-		return shortEssayDetailResponse;
-
+		return createShortEssayDetailResponse(savedShortEssay, user);
 	}
 
+	@Override
+	public ShortEssayDetailResponse getShortEssay(Long shortEssayId, User user) {
+		ShortEssay shortEssay = shortEssayRepository.findById(shortEssayId)
+			.orElseThrow(() -> ShortEssayNotFoundException.EXCEPTION);
+		return createShortEssayDetailResponse(shortEssay, user);
+	}
+
+	private ShortEssayDetailResponse createShortEssayDetailResponse(ShortEssay savedShortEssay, User user) {
+		ShortEssayDetailResponse shortEssayDetailResponse = new ShortEssayDetailResponse(
+			savedShortEssay.getShortEssayInfo());
+		shortEssayDetailResponse.checkIsOwner(user.getId().equals(shortEssayDetailResponse.getHostInfo().getUserId()));
+		return shortEssayDetailResponse;
+	}
 
 	private List<String> getKeywordsOrDefault(List<String> keywords) {
 		return keywords == null ? new ArrayList<>() : keywords;
