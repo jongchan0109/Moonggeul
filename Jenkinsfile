@@ -76,7 +76,7 @@ pipeline {
     }
     post {
         always {
-            echo '배포 파이프라인 종료'
+            echo '배포 파이프라인 종료.'
         }
     }
 }
