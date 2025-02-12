@@ -59,7 +59,7 @@ public class EssayController {
         PageRequest pageRequest = PageRequest.of(page, size);
         return essayService.findAllEssay(pageRequest, sortBy);
     }
-    
+
     @GetMapping("/my")
     public Slice<EssayResponse> getMyEssays(
             @RequestParam(value = "page", defaultValue = "0") Integer page,
@@ -67,6 +67,17 @@ public class EssayController {
 
         PageRequest pageRequest = PageRequest.of(page,size, Sort.Direction.DESC,"createdAt");
         return essayService.findAllMyEssay(pageRequest);
+    }
+
+    @GetMapping("/search")
+    public Slice<EssayResponse> searchEssay(
+            @RequestParam(value = "page", defaultValue = "0") Integer page,
+            @RequestParam(value = "size", defaultValue = "10") Integer size,
+            @RequestParam(value = "word") String word) {
+
+        PageRequest pageRequest = PageRequest.of(page, size);
+
+        return essayService.search(word,pageRequest);
     }
 
 }

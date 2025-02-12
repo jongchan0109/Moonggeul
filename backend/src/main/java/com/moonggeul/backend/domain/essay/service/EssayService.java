@@ -13,6 +13,7 @@ import com.moonggeul.backend.global.utils.user.UserUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -132,6 +133,15 @@ public class EssayService {
 
         return sliceReservation.map(
                 essay -> getEssayResponse(essay,currentUserId));
+    }
+
+    public Slice<EssayResponse> search(String word, Pageable pageable){
+
+        Long currentUserId = securityUtils.getCurrentUserId();
+
+        Slice<Essay> essays = essayRepository.searchEssays(word, pageable);
+
+        return essays.map(essay -> getEssayResponse(essay,currentUserId));
     }
 
     public Essay queryEssay(Long id) {
