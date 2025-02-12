@@ -1,5 +1,6 @@
 package com.moonggeul.backend.domain.essay.presentation;
 
+import com.moonggeul.backend.domain.essay.presentation.dto.request.CreateEssayCommentRequest;
 import com.moonggeul.backend.domain.essay.presentation.dto.request.CreateEssayRequest;
 import com.moonggeul.backend.domain.essay.presentation.dto.request.UpdateEssayRequest;
 import com.moonggeul.backend.domain.essay.presentation.dto.response.EssayResponse;
@@ -88,6 +89,14 @@ public class EssayController {
     @DeleteMapping("/{id}/like")
     public EssayResponse unlikeEssay(@PathVariable("id") Long essayId) {
         return essayService.unlikeEssay(essayId);
+    }
+
+    @PostMapping("comment/{essayId}")
+    public void createEssayComment(
+            @PathVariable("essayId") Long essayId,
+            @RequestBody CreateEssayCommentRequest createEssayCommentRequest) {
+
+        essayService.createEssayComment(essayId, createEssayCommentRequest);
     }
 
 }
