@@ -3,9 +3,15 @@ package com.moonggeul.backend.domain.shortessay.domain.repository;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 
 import com.moonggeul.backend.domain.shortessay.domain.ShortEssay;
 
+import feign.Param;
+
 public interface ShortEssayRepository extends JpaRepository<ShortEssay, Long> {
-	Slice<ShortEssay> findAllByOrderByCreatedAtDesc(Pageable pageable);
+
+	@Query("SELECT DISTINCT s FROM ShortEssay s LEFT JOIN s.keywords k WHERE (LOWER(s.content) LIKE LOWER(CONCAT('%', :word, '%')) OR LOWER(k) LIKE LOWER(CONCAT('%', :word, '%'))) ORDER BY s.createdAt DESC")
+	Slice<ShortEssay> findByContentContainingOrKeywordsContaining(@Param("word") String word, Pageable pageable);
+
 }
