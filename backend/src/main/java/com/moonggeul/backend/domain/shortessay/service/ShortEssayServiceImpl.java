@@ -1,0 +1,58 @@
+package com.moonggeul.backend.domain.shortessay.service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.moonggeul.backend.domain.asset.keyword.presentation.dto.response.KeywordResponse;
+import com.moonggeul.backend.domain.asset.keyword.service.KeywordService;
+import com.moonggeul.backend.domain.shortessay.domain.ShortEssay;
+import com.moonggeul.backend.domain.shortessay.domain.repository.ShortEssayRepository;
+import com.moonggeul.backend.domain.shortessay.presentation.request.WriteShortEssayRequest;
+import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayDetailResponse;
+import com.moonggeul.backend.domain.user.domain.User;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+@Transactional
+public class ShortEssayServiceImpl implements ShortEssayService {
+
+	private final ShortEssayRepository shortEssayRepository;
+	private final KeywordService keywordService;
+
+
+	@Override
+	public ShortEssayDetailResponse write(WriteShortEssayRequest writeShortEssayRequest,
+		User user) {
+
+		List<KeywordResponse> currentWords = keywordService.getCurrentWords();
+		List<String> currentKeywords = new ArrayList<>();
+		for (KeywordResponse keywordResponse : currentWords) {
+			currentKeywords.add(keywordResponse.getWord());
+		}
+
+		ShortEssay shortEssay = ShortEssay.builder()
+			.content(writeShortEssayRequest.getContent())
+			.imgUrl(writeShortEssayRequest.getImgUrl())
+			.user(user)
+			.keywords(getKeywordsOrDefault(writeShortEssayRequest.getKeywords()))
+			.todayKeywords(currentKeywords)
+			.build();
+
+		ShortEssay savedShortEssay = shortEssayRepository.save(shortEssay);
+		ShortEssayDetailResponse shortEssayDetailResponse = new ShortEssayDetailResponse(
+			savedShortEssay.getShortEssayInfo());
+		shortEssayDetailResponse.checkIsOwner(user.getId().equals(shortEssay.getUser().getId()));
+		return shortEssayDetailResponse;
+
+	}
+
+
+	private List<String> getKeywordsOrDefault(List<String> keywords) {
+		return keywords == null ? new ArrayList<>() : keywords;
+	}
+}
