@@ -11,9 +11,12 @@ import org.springframework.transaction.annotation.Transactional;
 import com.moonggeul.backend.domain.asset.keyword.presentation.dto.response.KeywordResponse;
 import com.moonggeul.backend.domain.asset.keyword.service.KeywordService;
 import com.moonggeul.backend.domain.shortessay.domain.ShortEssay;
+import com.moonggeul.backend.domain.shortessay.domain.ShortEssayComment;
+import com.moonggeul.backend.domain.shortessay.domain.repository.ShortEssayCommentRepository;
 import com.moonggeul.backend.domain.shortessay.domain.repository.ShortEssayRepository;
 import com.moonggeul.backend.domain.shortessay.exception.ShortEssayDeletionPermissionException;
 import com.moonggeul.backend.domain.shortessay.exception.ShortEssayNotFoundException;
+import com.moonggeul.backend.domain.shortessay.presentation.request.WriteShortEssayCommentRequest;
 import com.moonggeul.backend.domain.shortessay.presentation.request.WriteShortEssayRequest;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayDetailResponse;
 import com.moonggeul.backend.domain.user.domain.User;
@@ -27,6 +30,7 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 
 	private final ShortEssayRepository shortEssayRepository;
 	private final KeywordService keywordService;
+	private final ShortEssayCommentRepository shortEssayCommentRepository;
 
 
 	@Override
@@ -71,6 +75,7 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 	}
 
 
+	@Transactional(readOnly = true)
 	@Override
 	public Slice<ShortEssayDetailResponse> getShortEssays(String sortRule, String word, Pageable pageable, User user) {
 
@@ -82,6 +87,22 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 			shortEssays = shortEssayRepository.findAll(pageable);
 		}
 		return shortEssays.map((shortEssay) -> createShortEssayDetailResponse(shortEssay, user));
+	}
+
+	@Override
+	public void comment(Long shortEssayId, WriteShortEssayCommentRequest commentRequest, User user) {
+		ShortEssay shortEssay = shortEssayRepository.findById(shortEssayId)
+			.orElseThrow(() -> ShortEssayNotFoundException.EXCEPTION);
+
+		ShortEssayComment shortEssayComment = ShortEssayComment.builder()
+			.shortEssay(shortEssay)
+			.user(user)
+			.content(commentRequest.getContent())
+			.build();
+
+		shortEssay.writeComment(shortEssayComment);
+
+		shortEssayCommentRepository.save(shortEssayComment);
 	}
 
 	private ShortEssayDetailResponse createShortEssayDetailResponse(ShortEssay savedShortEssay, User user) {
