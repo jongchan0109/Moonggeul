@@ -16,4 +16,9 @@ public interface EssayRepository extends JpaRepository<Essay,Long> {
             " where e.user.id = :userId and e.isDraft = true")
     Optional<Essay> findDraftByUser(@Param("userId") Long userId);
 
+    @Query("SELECT e FROM Essay e " +
+            "WHERE e.isDraft = false " +
+            "ORDER BY SIZE(e.essayLikes) DESC, e.lastModifiedAt DESC")
+    Slice<Essay> findAllSortedByLikes(Pageable pageable);
+
 }
