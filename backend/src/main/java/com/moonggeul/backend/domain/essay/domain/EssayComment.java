@@ -13,6 +13,7 @@ import lombok.NoArgsConstructor;
 @Getter
 @Entity
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
+@Table(name = "essay_comments")
 public class EssayComment extends BaseEntity {
 
     @Id
