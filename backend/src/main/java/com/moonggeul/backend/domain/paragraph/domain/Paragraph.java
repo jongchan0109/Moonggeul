@@ -1,12 +1,18 @@
 package com.moonggeul.backend.domain.paragraph.domain;
 
 
+import com.moonggeul.backend.domain.novel.domain.Novel;
+import com.moonggeul.backend.domain.paragraph.domain.vo.ParagraphInfoVo;
+import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.global.database.BaseEntity;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Builder;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+@Getter
+@Table(name = "paragraphs")
 @Entity
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Paragraph extends BaseEntity {
@@ -18,11 +24,39 @@ public class Paragraph extends BaseEntity {
 
     private String content;
 
-    private Boolean isAdapted;
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
+
+    @ManyToOne
+    @JoinColumn(name = "novel_id")
+    private Novel novel;
+
+    private Boolean isFinalized;
+
+    private Boolean isClosed;
+
+    private Boolean isAdopted;
 
     @Builder
-    public Paragraph(String content, Boolean isAdapted) {
-        this.content = content;
-        this.isAdapted = isAdapted;
+    public Paragraph(User user, Novel novel) {
+        this.content = null;
+        this.user = user;
+        this.novel = novel;
+        this.isClosed  = false;
+        this.isFinalized = false;
+        this.isAdopted = false;
+    }
+
+    public ParagraphInfoVo getInfo() {
+        return ParagraphInfoVo.builder()
+            .paragraphId(id)
+            .content(content)
+            .userId(user.getId())
+            .userNickname(user.getNickname())
+            .userProfileImgUrl(user.getProfileImgUrl())
+            .createdAt(getCreatedAt())
+            .lastModifiedAt(getLastModifiedAt())
+            .build();
     }
 }
