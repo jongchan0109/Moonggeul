@@ -70,13 +70,15 @@ public class UserController {
 	}
 
 	@GetMapping("/{userId}/following")
-	public Slice<UserSimpleResponse> getFollowing(@PathVariable Long userId, @PageableDefault Pageable pageable) {
-		return userService.getFollowings(pageable, userId);
+	public Slice<UserSimpleResponse> getFollowing(@PathVariable Long userId, @PageableDefault Pageable pageable,
+		@RequestParam(defaultValue = "") String nickname) {
+		return userService.getFollowings(nickname, pageable, userId);
 	}
 
 	@GetMapping("/{userId}/follower")
-	public Slice<UserSimpleResponse> getFollowers(@PathVariable Long userId, @PageableDefault Pageable pageable) {
-		return userService.getFollowers(pageable, userId);
+	public Slice<UserSimpleResponse> getFollowers(@PathVariable Long userId, @PageableDefault Pageable pageable,
+		@RequestParam(defaultValue = "") String nickname) {
+		return userService.getFollowers(nickname, pageable, userId);
 	}
 
 }
