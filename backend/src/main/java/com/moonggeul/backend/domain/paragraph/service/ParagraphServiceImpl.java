@@ -4,10 +4,14 @@ import com.moonggeul.backend.domain.novel.domain.Novel;
 import com.moonggeul.backend.domain.novel.domain.repository.NovelRepository;
 import com.moonggeul.backend.domain.novel.exception.NovelNotFoundException;
 import com.moonggeul.backend.domain.paragraph.domain.Paragraph;
+import com.moonggeul.backend.domain.paragraph.domain.ParagraphLike;
+import com.moonggeul.backend.domain.paragraph.domain.repository.ParagraphLikeRepository;
 import com.moonggeul.backend.domain.paragraph.domain.repository.ParagraphRepository;
+import com.moonggeul.backend.domain.paragraph.exception.ParagraphAlreadyLikedException;
 import com.moonggeul.backend.domain.paragraph.exception.ParagraphIsClosedException;
 import com.moonggeul.backend.domain.paragraph.exception.ParagraphIsFinalizedException;
 import com.moonggeul.backend.domain.paragraph.exception.ParagraphNotFoundException;
+import com.moonggeul.backend.domain.paragraph.exception.ParagraphNotLikedException;
 import com.moonggeul.backend.domain.paragraph.exception.ParagraphNotOwnerException;
 import com.moonggeul.backend.domain.paragraph.presentation.dto.request.ParagraphWriteRequest;
 import com.moonggeul.backend.domain.paragraph.presentation.dto.response.ParagraphDetailResponse;
@@ -23,6 +27,7 @@ public class ParagraphServiceImpl implements ParagraphService {
 
     private final ParagraphRepository paragraphRepository;
     private final NovelRepository novelRepository;
+    private final ParagraphLikeRepository paragraphLikeRepository;
 
     @Override
     public ParagraphDetailResponse startParagraph(Long novelId, User user) {
@@ -33,7 +38,7 @@ public class ParagraphServiceImpl implements ParagraphService {
             .novel(novel)
             .build();
         paragraph = paragraphRepository.save(paragraph);
-        return new ParagraphDetailResponse(paragraph.getInfo());
+        return createResponse(paragraph, user);
     }
 
     @Override
@@ -54,10 +59,44 @@ public class ParagraphServiceImpl implements ParagraphService {
         }
 
         paragraph.write(paragraphWriteRequest.getContent());
-        return new ParagraphDetailResponse(paragraph.getInfo());
+        return createResponse(paragraph, user);
+    }
+
+    @Override
+    public void like(Long paragraphId, User user) {
+        Paragraph paragraph = findById(paragraphId);
+
+        if (paragraphLikeRepository.existsByParagraphAndUser(paragraph, user)) {
+            throw ParagraphAlreadyLikedException.EXCEPTION;
+        }
+
+        ParagraphLike paragraphLike = new ParagraphLike(paragraph, user);
+        paragraphLikeRepository.save(paragraphLike);
+        paragraph.addLike(paragraphLike);
+    }
+
+    @Override
+    public void unlike(Long paragraphId, User user) {
+        Paragraph paragraph = findById(paragraphId);
+
+        ParagraphLike paragraphLike = paragraphLikeRepository.findByParagraphAndUser(paragraph, user)
+            .orElseThrow(() -> ParagraphNotLikedException.EXCEPTION);
+
+        paragraphLikeRepository.delete(paragraphLike);
+        paragraph.deleteLike(paragraphLike);
+    }
+
+    private ParagraphDetailResponse createResponse(Paragraph paragraph, User user) {
+        ParagraphDetailResponse paragraphDetailResponse = new ParagraphDetailResponse(
+            paragraph.getInfo());
+        paragraphDetailResponse.checkIsOwner(paragraph.getUser().getId().equals(user.getId()));
+        paragraphDetailResponse.checkIsLiked(
+            paragraphLikeRepository.existsByParagraphAndUser(paragraph, user));
+        return paragraphDetailResponse;
     }
 
     private Paragraph findById(Long paragraphId) {
-        return paragraphRepository.findById(paragraphId).orElseThrow(() -> ParagraphNotFoundException.EXCEPTION);
+        return paragraphRepository.findById(paragraphId)
+            .orElseThrow(() -> ParagraphNotFoundException.EXCEPTION);
     }
 }
