@@ -24,6 +24,8 @@ public enum ErrorCode {
     PARAGRAPH_NOT_OWNER(400, "문단의 작성자가 아닙니다."),
     PARAGRAPH_IS_FINALIZED(400, "문단이 이미 작성 되었습니다."),
     PARAGRAPH_IS_CLOSED(400, "문단 작성 시간이 종료되었습니다."),
+    PARAGRAPH_ALREADY_LIKED(400, "문단에 이미 좋아요를 눌렀습니다."),
+    PARAGRAPH_NOT_LIKED(400, "문단에 좋아요를 누르지 않았습니다."),
 
     /* 401 UNAUTHORIZED : 인증되지 않은 사용자 */
     INVALID_TOKEN(401, "토큰이 유효하지 않습니다."),

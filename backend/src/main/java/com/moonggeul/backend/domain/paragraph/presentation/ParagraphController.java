@@ -6,6 +6,7 @@ import com.moonggeul.backend.domain.paragraph.service.ParagraphService;
 import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.global.utils.user.UserUtils;
 import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -32,6 +33,18 @@ public class ParagraphController {
         @RequestBody ParagraphWriteRequest paragraphWriteRequest) {
         User user = userUtils.getUserFromSecurityContext();
         return paragraphService.writeParagraph(paragraphId, paragraphWriteRequest, user);
+    }
+
+    @PostMapping("/{paragraphId}/like")
+    public void likeParagraph(@PathVariable Long paragraphId) {
+        User user = userUtils.getUserFromSecurityContext();
+        paragraphService.like(paragraphId, user);
+    }
+
+    @DeleteMapping("/{paragraphId}/like")
+    public void unlikeParagraph(@PathVariable Long paragraphId) {
+        User user = userUtils.getUserFromSecurityContext();
+        paragraphService.unlike(paragraphId, user);
     }
 
 }

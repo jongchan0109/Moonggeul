@@ -6,6 +6,8 @@ import com.moonggeul.backend.domain.paragraph.domain.vo.ParagraphInfoVo;
 import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.global.database.BaseEntity;
 import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.Getter;
@@ -38,6 +40,9 @@ public class Paragraph extends BaseEntity {
 
     private Boolean isAdopted;
 
+    @OneToMany(mappedBy = "paragraph", cascade = CascadeType.ALL)
+    private final List<ParagraphLike> paragraphLikes = new ArrayList<>();
+
     @Builder
     public Paragraph(User user, Novel novel) {
         this.content = null;
@@ -66,5 +71,13 @@ public class Paragraph extends BaseEntity {
     public void write(String content) {
         this.content = content;
         this.isFinalized = true; // 연필 작성 완료
+    }
+
+    public void addLike(ParagraphLike paragraphLike) {
+        this.paragraphLikes.add(paragraphLike);
+    }
+
+    public void deleteLike(ParagraphLike paragraphLike) {
+        this.paragraphLikes.remove(paragraphLike);
     }
 }
