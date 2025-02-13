@@ -213,6 +213,19 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 		});
 	}
 
+	@Override
+	public Slice<ShortEssayDetailResponse> getShortEssaysKeyword(String sortRule, String keyword,
+		Pageable pageable, User user) {
+		Slice<ShortEssay> shortEssays;
+
+		if (sortRule.equals("latest")) {
+			shortEssays = shortEssayRepository.findByKeywordsContaining(keyword, pageable);
+		} else {
+			shortEssays = shortEssayRepository.findAll(pageable);
+		}
+		return shortEssays.map((shortEssay) -> createShortEssayDetailResponse(shortEssay, user));
+	}
+
 	private ShortEssay findById(Long shortEssayId) {
 		return shortEssayRepository.findById(shortEssayId).orElseThrow(() -> ShortEssayNotFoundException.EXCEPTION);
 	}
