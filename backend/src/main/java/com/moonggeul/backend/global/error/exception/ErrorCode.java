@@ -21,7 +21,6 @@ public enum ErrorCode {
     SHORT_ESSAY_ALREADY_LIKED(400,"단필에 이미 좋아요를 누르셨습니다." ),
     SHORT_ESSAY_NOT_LIKED(400, "단필에 좋아요를 누르지 않으셨습니다."),
     ESSAY_COMMENT_NOT_HOST(400, "장필 댓글의 주인이 아닙니다"),
-    NOVEL_NOT_FOUND(400, "연필을 찾을 수 없습니다."),
 
     /* 401 UNAUTHORIZED : 인증되지 않은 사용자 */
     INVALID_TOKEN(401, "토큰이 유효하지 않습니다."),
@@ -46,6 +45,7 @@ public enum ErrorCode {
     FILE_OVER_SIZE(404,  "FILE 크기가 10mb를 초과 하였습니다"),
     PROFILE_IMAGE_NOT_FOUND(404,  "프로필 이미지를 찾을 수 없습니다"),
     BAD_PROFILE_PATH(404,  "profile path error"),
+    NOVEL_NOT_FOUND(404, "연필을 찾을 수 없습니다."),
 
     /* 500 */
     INTERNAL_SERVER_ERROR(500,"서버 에러"),
