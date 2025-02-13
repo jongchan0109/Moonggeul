@@ -30,6 +30,7 @@ const ShortEssay = ({ post, width = "400px", height = "550px" }) => {
           imgUrl={post.imgUrl}
           keywords={post.keywords}
           content={post.content}
+          currentKeywords={post.currentKeywords}
         />
       </div>
 
@@ -37,7 +38,9 @@ const ShortEssay = ({ post, width = "400px", height = "550px" }) => {
       {/* 하단 고정 : marginTop: "auto"*/}
       <div style={{ width: "100%", marginTop: "auto" }}>
         <ShortEssayAction
-          likeCount={post.likeCount}
+          shortEssayId={post.shortEssayId}
+          initialLikeCount={post.likeCount}
+          liked={post.isLiked} // 기존에 좋아요 눌렀는지 여부
           commentCount={post.commentCount}
           createdAt={post.createdAt}
         />
