@@ -18,7 +18,7 @@ public interface UserService {
 
 	void unfollow(Long userId, User user);
 
-	Slice<UserSimpleResponse> getFollowings(Pageable pageable, Long userId);
+	Slice<UserSimpleResponse> getFollowings(String nickname, Pageable pageable, Long userId);
 
-	Slice<UserSimpleResponse> getFollowers(Pageable pageable, Long userId);
+	Slice<UserSimpleResponse> getFollowers(String nickname, Pageable pageable, Long userId);
 }
