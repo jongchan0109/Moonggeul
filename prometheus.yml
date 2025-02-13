@@ -7,12 +7,7 @@ scrape_configs:
     static_configs:
       - targets: ['localhost:9090']
 
-  - job_name: 'backend1'
+  - job_name: 'backend'
     metrics_path: '/actuator/prometheus'
     static_configs:
-      - targets: ['backend1:8080']
-
-  - job_name: 'backend2'
-    metrics_path: '/actuator/prometheus'
-    static_configs:
-      - targets: ['backend2:8080']
+      - targets: ['backend:8080']
