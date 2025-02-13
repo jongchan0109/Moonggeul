@@ -42,4 +42,12 @@ public class ParagraphDetailResponse {
             paragraphInfoVo.getUserProfileImgUrl());
     }
 
+    public void checkIsLiked(boolean isLiked) {
+        this.isLiked = isLiked;
+    }
+
+    public void checkIsOwner(boolean isOwner) {
+        this.isOwner = isOwner;
+    }
+
 }
