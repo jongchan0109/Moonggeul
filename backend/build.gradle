@@ -62,6 +62,11 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-actuator'
 	implementation 'io.micrometer:micrometer-registry-prometheus'
 
+	//s3
+	implementation 'com.amazonaws:aws-java-sdk-s3:1.12.364'
+	implementation 'javax.xml.bind:jaxb-api:2.3.1'
+
+
 }
 
 dependencyManagement {
