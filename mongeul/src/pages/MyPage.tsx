@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import "../styles/MyPage.css";
-import defaultProfile from "../assets/default-profile.png"; // 경로 수정
+import defaultProfile from "../assets/default-profile.png"; // 기본 프로필 이미지
+import EditModal from "./EditModal"; // 수정 모달 컴포넌트 추가
 
 interface UserProfile {
   userId: number;
@@ -15,12 +16,13 @@ interface UserProfile {
 const MyPage = () => {
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false); // 모달 상태
 
   useEffect(() => {
     const fetchUserProfile = async () => {
       try {
         const response = await axios.get(
-          "http://i12b206.p.ssafy.io/api/v1/users/my",
+          "https://i12b206.p.ssafy.io/api/v1/users/my",
           {
             headers: {
               Accept: "application/json",
@@ -30,23 +32,7 @@ const MyPage = () => {
           }
         );
 
-        // API 응답 구조에 따라 데이터 추출
-        const {
-          nickname,
-          profileImgUrl,
-          biography,
-          followingCount,
-          followerCount,
-        } = response.data.data;
-
-        setUserProfile({
-          userId: response.data.data.userId,
-          nickname,
-          profileImgUrl,
-          biography,
-          followingCount,
-          followerCount,
-        });
+        setUserProfile(response.data.data);
       } catch (err) {
         setError("사용자 정보를 불러오는 데 실패했습니다.");
       }
@@ -83,8 +69,20 @@ const MyPage = () => {
       </div>
 
       <div className="button-container">
-        <button className="edit-button">정보 수정</button>
+        {/* 정보 수정 버튼 */}
+        <button className="edit-button" onClick={() => setIsModalOpen(true)}>
+          정보 수정
+        </button>
       </div>
+
+      {/* 수정 모달 */}
+      {isModalOpen && (
+        <EditModal
+          userProfile={userProfile}
+          onClose={() => setIsModalOpen(false)}
+          onUpdate={(updatedData) => setUserProfile(updatedData)}
+        />
+      )}
     </div>
   );
 };
