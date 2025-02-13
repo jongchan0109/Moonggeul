@@ -49,7 +49,7 @@ public class SecurityConfig {
                                         "/api/v1/credentials/oauth/link/google", "/api/v1/credentials/oauth/google",
                                         "/api/v1/credentials/oauth/valid/register", "/api/v1/credentials/login",
                                         "/api/v1/credentials/refresh", "/actuator/health", "/actuator/info", "/actuator/prometheus").permitAll()
-                                .anyRequest().authenticated()
+                                .anyRequest().permitAll()
                 );
 
         return http.build();
