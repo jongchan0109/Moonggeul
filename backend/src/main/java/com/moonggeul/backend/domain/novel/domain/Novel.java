@@ -1,14 +1,26 @@
 package com.moonggeul.backend.domain.novel.domain;
 
-import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
+
+import com.moonggeul.backend.domain.paragraph.domain.Paragraph;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.Builder;
-import lombok.Getter;
 import lombok.NoArgsConstructor;
 
-@Getter
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
+@Table(name = "novels")
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Novel {
 
     @Id
@@ -18,16 +30,21 @@ public class Novel {
 
     private String title;
 
-    @Enumerated(EnumType.STRING)
-    private Category category;
+    @Lob
+    private String content;
 
-    private String imageUrl;
+    @OneToMany(fetch = FetchType.LAZY)
+    private final List<Paragraph> paragraphs = new ArrayList<>();
+
+    private String category;
+
+    private Boolean isEnd;
 
     @Builder
-    public Novel(final String title, final Category category, final String imageUrl) {
+    public Novel(String title, String content, String category) {
         this.title = title;
+        this.content = content;
         this.category = category;
-        this.imageUrl = imageUrl;
+        this.isEnd = false;
     }
-
 }
