@@ -1,6 +1,6 @@
 import React from "react";
 import CloudDownloadIcon from "@mui/icons-material/CloudDownload";
-import moongeul from "../assets/moongeul.png";
+import moonggeul from "../assets/moonggeul.png";
 
 const EmptyState = ({ message1, message2 }) => {
   return (
@@ -19,7 +19,7 @@ const EmptyState = ({ message1, message2 }) => {
       }}
     >
       <img
-        src={moongeul}
+        src={moonggeul}
         alt="단필 뭉글"
         style={{
           width: "70px",

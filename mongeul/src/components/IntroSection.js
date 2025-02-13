@@ -1,6 +1,6 @@
 import React from "react";
 import { Button } from "@mui/material";
-import moongeul from "../assets/moongeul.png";
+import moonggeul from "../assets/moonggeul.png";
 
 const IntroSection = ({ buttonColor = "#1976d2" }) => {
   return (
@@ -97,7 +97,7 @@ const IntroSection = ({ buttonColor = "#1976d2" }) => {
         }}
       >
         <img
-          src={moongeul}
+          src={moonggeul}
           alt="단필 뭉글"
           style={{
             width: "450px",
