@@ -5,6 +5,7 @@ import java.time.LocalDate;
 
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.moonggeul.backend.domain.novel.domain.Novel;
 import com.moonggeul.backend.domain.novel.domain.NovelCategory;
@@ -12,6 +13,7 @@ import com.moonggeul.backend.domain.novel.domain.repository.NovelRepository;
 
 import lombok.RequiredArgsConstructor;
 
+@Transactional
 @Service
 @RequiredArgsConstructor
 public class NovelServiceImpl implements NovelService {
