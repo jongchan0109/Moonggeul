@@ -10,6 +10,8 @@ import org.springframework.transaction.annotation.Transactional;
 import com.moonggeul.backend.domain.novel.domain.Novel;
 import com.moonggeul.backend.domain.novel.domain.NovelCategory;
 import com.moonggeul.backend.domain.novel.domain.repository.NovelRepository;
+import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelDetailResponse;
+import com.moonggeul.backend.domain.user.domain.User;
 
 import lombok.RequiredArgsConstructor;
 
@@ -21,7 +23,7 @@ public class NovelServiceImpl implements NovelService {
 	private final NovelRepository novelRepository;
 
 	@Override
-	@Scheduled(cron = "0 9 0,4,8,12,16,20 * * *")
+	@Scheduled(cron = "0 0 0,4,8,12,17,20 * * *")
 	public void createNovel() {
 
 		DayOfWeek today = LocalDate.now().getDayOfWeek();
@@ -35,7 +37,6 @@ public class NovelServiceImpl implements NovelService {
 			case SUNDAY -> NovelCategory.SUN;
 		};
 
-
 		// String content = (String) response.get("content");
 		String content = "Temp Content";
 
@@ -45,5 +46,12 @@ public class NovelServiceImpl implements NovelService {
 			.build();
 
 		novelRepository.save(novel);
+	}
+
+
+	@Override
+	public NovelDetailResponse getCurrentNovel(User user) {
+		Novel novel = novelRepository.findLatestNovel().orElseThrow();
+		return new NovelDetailResponse(novel.getNovelInfo());
 	}
 }
