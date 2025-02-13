@@ -17,6 +17,7 @@ import com.moonggeul.backend.domain.paragraph.presentation.dto.request.Paragraph
 import com.moonggeul.backend.domain.paragraph.presentation.dto.response.ParagraphDetailResponse;
 import com.moonggeul.backend.domain.user.domain.User;
 import lombok.RequiredArgsConstructor;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -84,6 +85,12 @@ public class ParagraphServiceImpl implements ParagraphService {
 
         paragraphLikeRepository.delete(paragraphLike);
         paragraph.deleteLike(paragraphLike);
+    }
+
+    @Scheduled(cron = "0 5,15,25,35,45,55 * * * *")
+    public void timeout() {
+        paragraphRepository.deleteAllByIsFinalizedFalse();
+        paragraphRepository.updateAllParagraphsToClosed();
     }
 
     private ParagraphDetailResponse createResponse(Paragraph paragraph, User user) {
