@@ -17,6 +17,7 @@ import java.util.List;
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
+@Table(name = "essays")
 public class Essay extends BaseEntity {
 
     @Id

@@ -28,12 +28,12 @@ public class ShortEssay extends BaseEntity {
     private String imgUrl;
 
     @ElementCollection
-    @CollectionTable(name = "short_essay_keyword", joinColumns = @JoinColumn(name = "short_essay_id"))
+    @CollectionTable(name = "short_essay_keywords", joinColumns = @JoinColumn(name = "short_essay_id"))
     @Column(name = "keyword")
     private final List<String> keywords = new ArrayList<>();
 
     @ElementCollection
-    @CollectionTable(name = "current_shory_essay_keyword", joinColumns = @JoinColumn(name = "short_essay_id"))
+    @CollectionTable(name = "current_shory_essay_keywords", joinColumns = @JoinColumn(name = "short_essay_id"))
     @Column(name = "current_keyword")
     private final List<String> currentKeywords = new ArrayList<>();
 
