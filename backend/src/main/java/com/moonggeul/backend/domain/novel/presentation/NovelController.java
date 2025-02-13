@@ -1,6 +1,7 @@
 package com.moonggeul.backend.domain.novel.presentation;
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -23,6 +24,12 @@ public class NovelController {
 	public NovelDetailResponse getCurrentNovel() {
 		User user = userUtils.getUserFromSecurityContext();
 		return novelService.getCurrentNovel(user);
+	}
+
+	@GetMapping("/{novelId}")
+	public NovelDetailResponse getNovel(@PathVariable Long novelId) {
+		User user = userUtils.getUserFromSecurityContext();
+		return novelService.getNovel(novelId, user);
 	}
 
 }

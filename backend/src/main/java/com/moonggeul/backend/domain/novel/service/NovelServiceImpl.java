@@ -1,5 +1,6 @@
 package com.moonggeul.backend.domain.novel.service;
 
+import com.moonggeul.backend.domain.novel.exception.NovelNotFoundException;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 
@@ -22,7 +23,6 @@ public class NovelServiceImpl implements NovelService {
 
 	private final NovelRepository novelRepository;
 
-	@Override
 	@Scheduled(cron = "0 0 0,4,8,12,17,20 * * *")
 	public void createNovel() {
 
@@ -51,7 +51,17 @@ public class NovelServiceImpl implements NovelService {
 
 	@Override
 	public NovelDetailResponse getCurrentNovel(User user) {
-		Novel novel = novelRepository.findLatestNovel().orElseThrow();
+		Novel novel = novelRepository.findLatestNovel().orElseThrow(() -> NovelNotFoundException.EXCEPTION);
 		return new NovelDetailResponse(novel.getNovelInfo());
+	}
+
+	@Override
+	public NovelDetailResponse getNovel(Long novelId, User user) {
+		Novel novel = findById(novelId);
+		return new NovelDetailResponse(novel.getNovelInfo());
+	}
+
+	private Novel findById(Long novelId) {
+		return novelRepository.findById(novelId).orElseThrow(() -> NovelNotFoundException.EXCEPTION);
 	}
 }
