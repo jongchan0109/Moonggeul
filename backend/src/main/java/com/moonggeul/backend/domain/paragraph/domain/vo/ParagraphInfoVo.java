@@ -18,6 +18,10 @@ public class ParagraphInfoVo {
     private final Integer likeCount;
     private final Integer commentCount;
 
+    private Boolean isFinalized;
+    private Boolean isClosed;
+    private Boolean isAdopted;
+
     private final LocalDateTime createdAt;
     private final LocalDateTime lastModifiedAt;
 
