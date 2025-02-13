@@ -1,5 +1,6 @@
 package com.moonggeul.backend.domain.asset.phrase.domain;
 
+import com.moonggeul.backend.domain.asset.phrase.domain.vo.PhraseInfoVo;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
@@ -18,6 +19,10 @@ public class Phrase {
 
 	public Phrase(String phrase) {
 		this.phrase = phrase;
+	}
+
+	public PhraseInfoVo getPhraseInfo() {
+		return new PhraseInfoVo(id, phrase);
 	}
 
 }
