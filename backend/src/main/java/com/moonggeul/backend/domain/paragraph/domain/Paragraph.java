@@ -55,8 +55,16 @@ public class Paragraph extends BaseEntity {
             .userId(user.getId())
             .userNickname(user.getNickname())
             .userProfileImgUrl(user.getProfileImgUrl())
+            .isFinalized(isFinalized)
+            .isClosed(isClosed)
+            .isAdopted(isAdopted)
             .createdAt(getCreatedAt())
             .lastModifiedAt(getLastModifiedAt())
             .build();
+    }
+
+    public void write(String content) {
+        this.content = content;
+        this.isFinalized = true; // 연필 작성 완료
     }
 }

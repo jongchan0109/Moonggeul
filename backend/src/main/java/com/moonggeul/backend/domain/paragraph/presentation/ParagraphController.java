@@ -1,12 +1,15 @@
 package com.moonggeul.backend.domain.paragraph.presentation;
 
+import com.moonggeul.backend.domain.paragraph.presentation.dto.request.ParagraphWriteRequest;
 import com.moonggeul.backend.domain.paragraph.presentation.dto.response.ParagraphDetailResponse;
 import com.moonggeul.backend.domain.paragraph.service.ParagraphService;
 import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.global.utils.user.UserUtils;
 import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -22,6 +25,13 @@ public class ParagraphController {
     public ParagraphDetailResponse startParagraph(@PathVariable Long novelId) {
         User user = userUtils.getUserFromSecurityContext();
         return paragraphService.startParagraph(novelId, user);
+    }
+
+    @PatchMapping("/{paragraphId}")
+    public ParagraphDetailResponse writeParagraph(@PathVariable Long paragraphId,
+        @RequestBody ParagraphWriteRequest paragraphWriteRequest) {
+        User user = userUtils.getUserFromSecurityContext();
+        return paragraphService.writeParagraph(paragraphId, paragraphWriteRequest, user);
     }
 
 }

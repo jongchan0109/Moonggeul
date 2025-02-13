@@ -21,11 +21,20 @@ public class ParagraphDetailResponse {
     private final LocalDateTime createdAt;
     private final LocalDateTime lastModifiedAt;
 
+    private final Boolean isFinalized;
+
+    private final Boolean isClosed;
+
+    private final Boolean isAdopted;
+
     public ParagraphDetailResponse(ParagraphInfoVo paragraphInfoVo) {
         this.paragraphId = paragraphInfoVo.getParagraphId();
         this.content = paragraphInfoVo.getContent();
         this.likeCount = paragraphInfoVo.getLikeCount();
         this.commentCount = paragraphInfoVo.getCommentCount();
+        this.isFinalized = paragraphInfoVo.getIsFinalized();
+        this.isClosed = paragraphInfoVo.getIsClosed();
+        this.isAdopted = paragraphInfoVo.getIsAdopted();
         this.createdAt = paragraphInfoVo.getCreatedAt();
         this.lastModifiedAt = paragraphInfoVo.getLastModifiedAt();
 
