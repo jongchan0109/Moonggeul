@@ -20,4 +20,9 @@ public interface ShortEssayRepository extends JpaRepository<ShortEssay, Long> {
 	Page<ShortEssay> findByIdGreaterThan(Long currentShortEssayId, Pageable pageable);
 
 	@Query("SELECT s FROM ShortEssay s WHERE s.user.id = :userId ORDER BY s.createdAt DESC")
-	Slice<ShortEssay> findAllByUserId(Long userId, Pageable pageable);}
+	Slice<ShortEssay> findAllByUserId(Long userId, Pageable pageable);
+
+	@Query("SELECT DISTINCT s FROM ShortEssay s LEFT JOIN s.keywords k WHERE LOWER(k) LIKE LOWER(CONCAT('%', :keyword, '%')) ORDER BY s.createdAt DESC")
+	Slice<ShortEssay> findByKeywordsContaining(@Param("keyword") String keyword, Pageable pageable);
+
+}

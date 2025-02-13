@@ -34,4 +34,6 @@ public interface ShortEssayService {
 	Slice<ShortEssayDetailResponse> getUserShortEssays(Long userId, Pageable pageable, User currentUser);
 
 	Slice<ShortEssayCommentResponse> getComments(Long shortEssayId, Pageable pageable, User user);
+
+	Slice<ShortEssayDetailResponse> getShortEssaysKeyword(String sortRule, String keyword, Pageable pageable, User user);
 }

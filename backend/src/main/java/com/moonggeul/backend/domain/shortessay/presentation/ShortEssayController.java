@@ -61,8 +61,17 @@ public class ShortEssayController {
         @PageableDefault Pageable pageable) {
         User user = userUtils.getUserFromSecurityContext();
         return shortEssayService.getShortEssays(sortRule, word, pageable, user);
-
     }
+
+    @GetMapping("/keyword")
+    public Slice<ShortEssayDetailResponse> getShortEssaysKeyword(
+        @RequestParam(required = false, defaultValue = "latest") String sortRule,
+        @RequestParam(required = false, defaultValue = "") String keyword,
+        @PageableDefault Pageable pageable) {
+        User user = userUtils.getUserFromSecurityContext();
+        return shortEssayService.getShortEssaysKeyword(sortRule, keyword, pageable, user);
+    }
+
 
     @PostMapping("/{shortEssayId}/comments")
     public ResponseEntity<Void> commentShortEssay(
@@ -109,10 +118,12 @@ public class ShortEssayController {
     }
 
     @GetMapping("users/{userId}")
-    public Slice<ShortEssayDetailResponse> getUserShortEssays(@PathVariable Long userId, @PageableDefault Pageable pageable) {
+    public Slice<ShortEssayDetailResponse> getUserShortEssays(@PathVariable Long userId,
+        @PageableDefault Pageable pageable) {
         User user = userUtils.getUserFromSecurityContext();
         return shortEssayService.getUserShortEssays(userId, pageable, user);
     }
+
     @GetMapping("users/my")
     public Slice<ShortEssayDetailResponse> getMyShortEssays(@PageableDefault Pageable pageable) {
         User user = userUtils.getUserFromSecurityContext();
