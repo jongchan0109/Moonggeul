@@ -1,0 +1,29 @@
+.short-essay-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh; /* 높이 증가하여 화면을 가득 채움 */
+}
+
+.empty-message {
+  text-align: center;
+  margin-top: 100px; /* 메시지를 아래로 배치 */
+  font-size: 20px;
+  color: #666;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.empty-message-icon {
+  font-size: 60px;
+  color: #5092c1;
+  margin-bottom: 20px;
+}
+
+.empty-message p {
+  margin: 5px 0;
+  font-size: 18px;
+}
