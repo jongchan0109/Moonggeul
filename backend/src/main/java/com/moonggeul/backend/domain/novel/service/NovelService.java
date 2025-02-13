@@ -4,7 +4,7 @@ import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelDetailR
 import com.moonggeul.backend.domain.user.domain.User;
 
 public interface NovelService {
-	void createNovel();
-
 	NovelDetailResponse getCurrentNovel(User user);
+
+    NovelDetailResponse getNovel(Long novelId, User user);
 }
