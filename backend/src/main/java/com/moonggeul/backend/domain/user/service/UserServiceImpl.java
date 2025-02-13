@@ -107,7 +107,7 @@ public class UserServiceImpl implements UserService {
 	@Override
 	public Slice<UserSimpleResponse> getFollowings(String nickname, Pageable pageable, Long userId) {
 		User user = getUser(userId);
-		Slice<Follow> followings = followRepository.findByToUserIdWithUser(user.getId(),nickname, pageable);
+		Slice<Follow> followings = followRepository.findByFromUserIdWithUser(user.getId(),nickname, pageable);
 		return followings.map(follow -> new UserSimpleResponse(follow.getToUser().getUserInfo()));
 
 	}
@@ -116,8 +116,8 @@ public class UserServiceImpl implements UserService {
 	@Override
 	public Slice<UserSimpleResponse> getFollowers(String nickname, Pageable pageable, Long userId) {
 		User user = getUser(userId);
-		Slice<Follow> followers = followRepository.findByFromUserIdWithUser(user.getId(), nickname, pageable);
-		return followers.map(follow -> new UserSimpleResponse(follow.getToUser().getUserInfo()));
+		Slice<Follow> followers = followRepository.findByToUserIdWithUser(user.getId(), nickname, pageable);
+		return followers.map(follow -> new UserSimpleResponse(follow.getFromUser().getUserInfo()));
 	}
 
 	private UserDetailResponse checkIsOwnerAndFollowing(UserDetailResponse userDetailResponse, Long findUser, User currentUser) {
