@@ -1,7 +1,7 @@
 import React from "react";
 import Slider from "react-slick";
 import ShortEssay from "./ShortEssay";
-import EmptyState from "../EmpthState"; //  추가
+import EmptyState from "../EmptyState"; //  추가
 
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";

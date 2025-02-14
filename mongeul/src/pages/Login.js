@@ -11,7 +11,7 @@ const Login = () => {
 
       // 백엔드에서 구글 인증 URL 가져오기
       const response = await axios.get(
-        "http://i12b206.p.ssafy.io/api/v1/credentials/oauth/link/google"
+        "https://i12b206.p.ssafy.io/api/v1/credentials/oauth/link/google"
       );
       const googleAuthUrl = response.data.data.link; // 백엔드가 반환하는 인증 URL
       window.location.href = googleAuthUrl; // 해당 URL로 리다이렉션
@@ -28,7 +28,7 @@ const Login = () => {
 
       // 백엔드에서 카카오 인증 URL 가져오기
       const response = await axios.get(
-        "http://i12b206.p.ssafy.io/api/v1/credentials/oauth/link/kakao"
+        "https://i12b206.p.ssafy.io/api/v1/credentials/oauth/link/kakao"
       );
       const kakaoAuthUrl = response.data.data.link; // 백엔드가 반환하는 인증 URL
       window.location.href = kakaoAuthUrl; // 해당 URL로 리다이렉션

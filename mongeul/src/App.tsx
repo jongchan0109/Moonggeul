@@ -1,11 +1,35 @@
+import React from "react";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import "./App.css";
-import ShortEssyPage from "./pages/ShortEssayPage.js";
-function App() {
+import Navbar from "./components/Navbar";
+import MyPage from "./pages/MyPage";
+import LongEssayWritingPage from "./pages/LongEssayWritingPage";
+import MainPage from "./pages/MainPage";
+import LongEssayPage from "./pages/LongEssayPage";
+import ShortEssayPage from "./pages/ShortEssayPage";
+import Login from "./pages/Login";
+
+const App = () => {
+  const location = useLocation();
+  const hideNavbarPaths = ["/long-essay/writing"];
+
   return (
     <div className="App">
-      <ShortEssyPage />
+      {!hideNavbarPaths.includes(location.pathname) && <Navbar />}
+      <Routes>
+        <Route path="/" element={<MainPage />} />
+        <Route path="/mypage" element={<MyPage />} />
+        <Route path="/short-essay/" element={<ShortEssayPage />} />
+        <Route path="/long-essay/" element={<LongEssayPage />} />
+        <Route path="/long-essay/writing" element={<LongEssayWritingPage />} />
+        <Route path="/login" element={<Login />} />
+      </Routes>
     </div>
   );
-}
+};
 
-export default App;
+export default () => (
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
+);
