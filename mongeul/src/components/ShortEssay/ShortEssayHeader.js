@@ -1,4 +1,5 @@
 import React from "react";
+import moonggeul from "../../assets/moonggeul.png";
 
 const ShortEssayHeader = ({ hostInfo }) => {
   return (
@@ -11,8 +12,8 @@ const ShortEssayHeader = ({ hostInfo }) => {
       }}
     >
       <img
-        src={hostInfo.profileImgUrl || "https://via.placeholder.com/40"} // 기본 이미지 제공
-        alt={hostInfo.userNickname}
+        src={hostInfo.profileImgUrl || moonggeul} // 기본 이미지 제공
+        alt={hostInfo.nickname}
         style={{
           width: "40px",
           height: "40px",
@@ -30,9 +31,6 @@ const ShortEssayHeader = ({ hostInfo }) => {
         >
           {hostInfo.userNickname}
         </h4>
-        <p style={{ fontSize: "12px", color: "gray", margin: 0 }}>
-          '에세이 작성자 소개 부분' 추가해야 함. api에 없음
-        </p>
       </div>
     </div>
   );
