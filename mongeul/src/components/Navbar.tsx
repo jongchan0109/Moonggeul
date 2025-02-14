@@ -3,6 +3,17 @@ import "../styles/Navbar.css";
 import ExpandableSearch from "./ExpandableSearch"; // 검색 창 컴포넌트 가져오기
 
 const Navbar: React.FC = () => {
+  const handleProfileClick = () => {
+    // 현재 경로가 로그인 페이지가 아닌 경우에만 저장
+    if (window.location.pathname !== "/login") {
+      localStorage.setItem("lastVisitedPage", window.location.pathname);
+    }
+    if (!localStorage.getItem("access_token")) window.location.href = "/login";
+    else {
+      localStorage.setItem("access_token", "");
+    }
+  };
+
   return (
     <header className="navbar-container">
       {/* 베이지색 상단 줄 */}
@@ -32,7 +43,11 @@ const Navbar: React.FC = () => {
           <button className="icon-button" aria-label="알림 확인">
             🔔
           </button>
-          <button className="icon-button" aria-label="프로필">
+          <button
+            className="icon-button"
+            aria-label="프로필"
+            onClick={handleProfileClick}
+          >
             <a href="/login">🧑</a>
           </button>
         </div>
