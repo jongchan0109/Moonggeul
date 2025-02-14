@@ -4,10 +4,15 @@ import java.util.List;
 
 import com.moonggeul.backend.domain.paragraph.presentation.dto.request.ParagraphWriteRequest;
 import com.moonggeul.backend.domain.paragraph.presentation.dto.response.ParagraphDetailResponse;
+import com.moonggeul.backend.domain.paragraph.presentation.dto.response.ParagraphIdResponse;
 import com.moonggeul.backend.domain.paragraph.service.ParagraphService;
 import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.global.utils.user.UserUtils;
 import lombok.RequiredArgsConstructor;
+
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Slice;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -54,6 +59,12 @@ public class ParagraphController {
     public List<ParagraphDetailResponse> getNovelParagraphs(@PathVariable Long novelId) {
         User user = userUtils.getUserFromSecurityContext();
         return paragraphService.getNovelParagraphs(novelId, user);
+    }
+
+    @GetMapping("/writing")
+    public Slice<ParagraphIdResponse> getCurrentWritingParagraphs(@PageableDefault Pageable pageable) {
+        User user = userUtils.getUserFromSecurityContext();
+        return paragraphService.getCurrentWritingParagraphs(user, pageable);
     }
 
 }
