@@ -1,5 +1,6 @@
 package com.moonggeul.backend.domain.paragraph.service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import com.moonggeul.backend.domain.novel.domain.Novel;
@@ -93,6 +94,18 @@ public class ParagraphServiceImpl implements ParagraphService {
 
         paragraphLikeRepository.delete(paragraphLike);
         paragraph.deleteLike(paragraphLike);
+    }
+
+    @Override
+    public List<ParagraphDetailResponse> getNovelParagraphs(Long novelId, User user) {
+        Novel novel = novelRepository.findById(novelId).orElseThrow(() -> NovelNotFoundException.EXCEPTION);
+        List<Paragraph> paragraphs = paragraphRepository.findAdoptedParagraphsByNovelOrderByOldest(
+            novel.getId());
+        List<ParagraphDetailResponse> responses = new ArrayList<>();
+        for (Paragraph paragraph : paragraphs) {
+            responses.add(createResponse(paragraph, user));
+        }
+        return responses;
     }
 
     @Scheduled(cron = "0 5,15,25,35,45,55 * * * *")
