@@ -1,0 +1,51 @@
+/* 액션 버튼 컨테이너 */
+.short-essay-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 0;
+  font-size: 14px;
+  color: #444;
+}
+
+/* 좋아요 및 댓글 아이콘 공통 스타일 */
+.short-essay-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  min-width: 60px; /* 최소 너비 설정 */
+}
+
+/* 아이콘 옆 텍스트 스타일 */
+.icon-text {
+  font-size: 14px;
+  color: inherit;
+}
+
+/* 좋아요 아이콘 크기 고정 */
+.like-icon {
+  font-size: 14px !important;
+}
+
+/* 좋아요가 눌렸을 때 색상 변경 */
+.liked {
+  color: #e53935;
+}
+
+/* 작성 시간 스타일 */
+.short-essay-time {
+  display: flex;
+  align-items: center;
+  margin: 0px 30px;
+  justify-content: flex-end; /* 우측 정렬 */
+  gap: 2px;
+  white-space: nowrap;
+  min-width: 40px; /* 최소 너비 확보 */
+  font-size: 14px;
+}

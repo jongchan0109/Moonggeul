@@ -12,7 +12,7 @@ const ShortEssayHeader = ({ hostInfo }) => {
     >
       <img
         src={hostInfo.profileImgUrl || "https://via.placeholder.com/40"} // 기본 이미지 제공
-        alt={hostInfo.nickname}
+        alt={hostInfo.userNickname}
         style={{
           width: "40px",
           height: "40px",
@@ -20,8 +20,15 @@ const ShortEssayHeader = ({ hostInfo }) => {
         }}
       />
       <div>
-        <h4 style={{ fontSize: "16px", fontWeight: "bold", margin: 0 }}>
-          {hostInfo.nickname}
+        <h4
+          style={{
+            fontSize: "16px",
+            fontWeight: "bold",
+            margin: 0,
+            textAlign: "left",
+          }}
+        >
+          {hostInfo.userNickname}
         </h4>
         <p style={{ fontSize: "12px", color: "gray", margin: 0 }}>
           '에세이 작성자 소개 부분' 추가해야 함. api에 없음
