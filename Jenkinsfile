@@ -81,4 +81,4 @@ pipeline {
             echo '배포 파이프라인 종료'
         }
     }
-}nginx.conf 
+}
