@@ -24,10 +24,20 @@ pipeline {
         }
         stage('Prepare Environment') {
             steps {
-                withCredentials([file(credentialsId: 'env-file-content', variable: 'ENV_FILE_PATH')]) {
-                    script {
-                        def envContent = readFile(ENV_FILE_PATH)
-                        writeFile file: '.env', text: envContent
+                script {
+                    def envFiles = [
+                        'front-env-content': '.env.frontend',
+                        'back-env-content': '.env.backend',
+                        'mysql-env-content': '.env.mysql',
+                        'redis-env-content': '.env.redis',
+                        'grafana-env-content': '.env.grafana'
+                    ]
+
+                    envFiles.each { credId, fileName ->
+                        withCredentials([file(credentialsId: credId, variable: 'ENV_PATH')]) {
+                            def envContent = readFile(ENV_PATH)
+                            writeFile file: fileName, text: envContent
+                        }
                     }
                 }
             }
@@ -57,20 +67,32 @@ pipeline {
         stage('Deploy to EC2') {
             steps {
                 sshagent(credentials: ['ec2-ssh-key']) {
-                    sh "scp -o StrictHostKeyChecking=no .env ${DEPLOY_HOST}:${DEPLOY_PATH}/.env"
-                    sh "scp -o StrictHostKeyChecking=no docker-compose.yml ${DEPLOY_HOST}:${DEPLOY_PATH}/docker-compose.yml"
-                    sh "scp -o StrictHostKeyChecking=no nginx.conf ${DEPLOY_HOST}:${DEPLOY_PATH}/nginx.conf"
-                    sh "scp -o StrictHostKeyChecking=no prometheus.yml ${DEPLOY_HOST}:${DEPLOY_PATH}/prometheus.yml"
-                    sh """
-                    ssh -o StrictHostKeyChecking=no ${DEPLOY_HOST} '
-                        cd ${DEPLOY_PATH} &&
-                        docker compose down --remove-orphans &&
-                        docker compose pull &&
-                        docker compose up -d &&
-                        docker image prune -f &&
-                        rm -f ${DEPLOY_PATH}/.env
-                    '
-                    """
+                    script {
+                        def envFiles = ['.env.frontend', '.env.backend', '.env.mysql', '.env.redis', '.env.grafana']
+
+                        // 환경 변수 파일 전송
+                        envFiles.each { fileName ->
+                            sh "scp -o StrictHostKeyChecking=no ${fileName} ${DEPLOY_HOST}:${DEPLOY_PATH}/${fileName}"
+                        }
+
+                        // 기타 배포 관련 파일 전송
+                        def deployFiles = ['docker-compose.yml', 'nginx.conf', 'prometheus.yml']
+                        deployFiles.each { fileName ->
+                            sh "scp -o StrictHostKeyChecking=no ${fileName} ${DEPLOY_HOST}:${DEPLOY_PATH}/${fileName}"
+                        }
+
+                        // 원격 서버에서 배포 스크립트 실행
+                        sh """
+                        ssh -o StrictHostKeyChecking=no ${DEPLOY_HOST} '
+                            cd ${DEPLOY_PATH} &&
+                            docker compose down --remove-orphans &&
+                            docker compose pull &&
+                            docker compose up -d &&
+                            docker image prune -f &&
+                            ${envFiles.collect { "rm -f ${DEPLOY_PATH}/${it}" }.join(' && ')}
+                        '
+                        """
+                    }
                 }
             }
         }

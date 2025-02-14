@@ -19,6 +19,8 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
     image: rublin322/moonggeul-frontend:latest
+    env_file:
+      - .env.frontend
     networks:
       - moonggeul-network
 
@@ -29,7 +31,7 @@ services:
       dockerfile: Dockerfile
     image: rublin322/moonggeul-backend:latest
     env_file:
-      - .env
+      - .env.backend
     depends_on:
       mysql:
         condition: service_healthy
@@ -50,7 +52,7 @@ services:
     ports:
       - "3306:3306"
     env_file:
-      - .env
+      - .env.mysql
     volumes:
       - mysql-data:/var/lib/mysql
     networks:
@@ -67,7 +69,7 @@ services:
     ports:
       - "6379:6379"
     env_file:
-      - .env
+      - .env.redis
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
@@ -99,6 +101,8 @@ services:
       - grafana-data:/var/lib/grafana
     ports:
       - "3000:3000"
+    env_file:
+      - .env.grafana
     depends_on:
       - prometheus
     networks:
