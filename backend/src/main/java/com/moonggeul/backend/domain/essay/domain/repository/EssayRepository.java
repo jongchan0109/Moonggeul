@@ -23,13 +23,11 @@ public interface EssayRepository extends JpaRepository<Essay,Long> {
 
     @Query("select e from Essay e" +
             " where e.user.id = :userId and e.isDraft = false order by e.lastModifiedAt desc")
-    Slice<Essay> findAllMyEssay(@Param("userId") Long userId, Pageable pageable);
+    Slice<Essay> findAllUserEssay(@Param("userId") Long userId, Pageable pageable);
 
     @Query("SELECT e FROM Essay e " +
-            "JOIN FETCH e.user u " +  // FETCH JOIN 사용
-            "WHERE (LOWER(e.title) LIKE LOWER(CONCAT('%', :word, '%')) " +
-            "OR LOWER(u.nickname) LIKE LOWER(CONCAT('%', :word, '%'))) " +
-            "AND e.isDraft = false")
+           "WHERE LOWER(e.title) LIKE LOWER(CONCAT('%', :word, '%')) " +
+           "AND e.isDraft = false")
     Slice<Essay> searchEssays(@Param("word") String word, Pageable pageable);
 
 }
