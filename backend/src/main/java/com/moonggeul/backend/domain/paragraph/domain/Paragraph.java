@@ -63,6 +63,7 @@ public class Paragraph extends BaseEntity {
             .isFinalized(isFinalized)
             .isClosed(isClosed)
             .isAdopted(isAdopted)
+            .likeCount(paragraphLikes.size())
             .createdAt(getCreatedAt())
             .lastModifiedAt(getLastModifiedAt())
             .build();
@@ -79,5 +80,9 @@ public class Paragraph extends BaseEntity {
 
     public void deleteLike(ParagraphLike paragraphLike) {
         this.paragraphLikes.remove(paragraphLike);
+    }
+
+    public void adapt() {
+        this.isAdopted = true;
     }
 }
