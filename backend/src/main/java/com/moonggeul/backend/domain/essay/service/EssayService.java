@@ -117,12 +117,12 @@ public class EssayService {
         return getEssayResponse(essay,currentUserId);
     }
 
-    public Slice<EssayResponse> findAllEssay(PageRequest pageRequest, String sortBy) {
+    public Slice<EssayResponse> findAllEssay(PageRequest pageRequest, String sort) {
 
         Long currentUserId = securityUtils.getCurrentUserId();
         Slice<Essay> sliceReservation;
 
-        if ("likes".equals(sortBy)) {
+        if ("likes".equals(sort)) {
             sliceReservation = essayRepository.findAllSortedByLikes(pageRequest);
         } else {
             sliceReservation = essayRepository.findByIsDraftFalseOrderByLastModifiedAtDesc(pageRequest);
@@ -132,11 +132,23 @@ public class EssayService {
                 essay -> getEssayResponse(essay,currentUserId));
     }
 
+    public Slice<EssayResponse> findAllUsersEssay(Long userId, PageRequest pageRequest) {
+
+        Long currentUserId = securityUtils.getCurrentUserId();
+
+        User user = userUtils.getUserById(userId);
+
+        Slice<Essay> sliceReservation = essayRepository.findAllUserEssay(user.getId(),pageRequest);
+
+        return sliceReservation.map(
+                essay -> getEssayResponse(essay,currentUserId));
+    }
+
     public Slice<EssayResponse> findAllMyEssay(PageRequest pageRequest) {
 
         Long currentUserId = securityUtils.getCurrentUserId();
 
-        Slice<Essay> sliceReservation = essayRepository.findAllMyEssay(currentUserId,pageRequest);
+        Slice<Essay> sliceReservation = essayRepository.findAllUserEssay(currentUserId,pageRequest);
 
         return sliceReservation.map(
                 essay -> getEssayResponse(essay,currentUserId));
@@ -236,6 +248,11 @@ public class EssayService {
                 .orElseThrow(()-> EssayCommentNotFoundException.EXCEPTION);
     }
 
+    private boolean checkLike(Essay essay, Long currentUserId) {
+        User user = userUtils.getUserById(currentUserId);
+        return essayLikeRepository.existsByEssayAndUser(essay,user);
+    }
+
     private Essay makeEssay(CreateEssayRequest createEssayRequest,User user){
 
         return Essay.builder()
@@ -281,7 +298,7 @@ public class EssayService {
                 essay.checkUserIsHost(currentUserId),
                 essay.getLikeNum(),
                 essay.getCommentNum(),
-                false);
+                checkLike(essay,currentUserId));
     }
 
 }
