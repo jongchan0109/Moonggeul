@@ -26,6 +26,9 @@ public class NovelServiceImpl implements NovelService {
 	@Scheduled(cron = "0 0 0,4,8,12,16,20 * * *")
 	public void createNovel() {
 
+		Novel beforeNovel = novelRepository.findLatestNovel().orElseThrow(() -> NovelNotFoundException.EXCEPTION);
+		beforeNovel.endTime();
+
 		DayOfWeek today = LocalDate.now().getDayOfWeek();
 		NovelCategory category = switch (today) {
 			case MONDAY -> NovelCategory.MON;

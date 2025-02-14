@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.moonggeul.backend.domain.novel.domain.Novel;
 import com.moonggeul.backend.domain.novel.domain.repository.NovelRepository;
+import com.moonggeul.backend.domain.novel.exception.NovelIsEndException;
 import com.moonggeul.backend.domain.novel.exception.NovelNotFoundException;
 import com.moonggeul.backend.domain.paragraph.domain.Paragraph;
 import com.moonggeul.backend.domain.paragraph.domain.ParagraphLike;
@@ -36,6 +37,11 @@ public class ParagraphServiceImpl implements ParagraphService {
     public ParagraphDetailResponse startParagraph(Long novelId, User user) {
         Novel novel = novelRepository.findById(novelId)
             .orElseThrow(() -> NovelNotFoundException.EXCEPTION);
+
+        if (novel.getIsEnd()) {
+            throw NovelIsEndException.EXCEPTION;
+        }
+
         Paragraph paragraph = Paragraph.builder()
             .user(user)
             .novel(novel)
