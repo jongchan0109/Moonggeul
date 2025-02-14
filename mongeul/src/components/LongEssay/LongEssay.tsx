@@ -1,17 +1,27 @@
 // src/components/LongEssay/LongEssay.js
-
 import React from "react";
 import "../../styles/LongEssay.css"; // LongEssay 전용 스타일
 import KeywordList from "../KeywordList"; // 키워드 리스트 컴포넌트
 
-const LongEssay = ({
+interface LongEssayProps {
+  title: string;
+  content: string;
+  likeCount: number;
+  commentCount: number;
+  keywords?: string[];
+  isShow?: boolean; // true이면 하단 정보(공감, 댓글)를 표시
+  linesToShow?: number; // 본문 최대 표시 줄 수
+  width?: string;
+}
+
+const LongEssay: React.FC<LongEssayProps> = ({
   title = "제목",
   content = "글의 내용 초반을 보여줄 부분입니다",
-  likes,
-  comments,
+  likeCount,
+  commentCount,
   keywords = ["keyword1", "keyword2", "keyword3"],
-  isShow = true, // true이면 하단 정보(공감, 댓글)를 표시
-  linesToShow = 2, // 본문 최대 표시 줄 수
+  isShow = true,
+  linesToShow = 2,
   width = "400px",
 }) => {
   const fontSize = 13; // px
@@ -25,7 +35,7 @@ const LongEssay = ({
 
       {/* 키워드 영역 */}
       <div className="article-keywords">
-        <KeywordList keywords={keywords} />
+        {keywords && <KeywordList keywords={keywords} />}
       </div>
 
       {/* 본문 영역 */}
@@ -40,8 +50,8 @@ const LongEssay = ({
       {isShow && (
         <div className="article-footer">
           <div>
-            <span className="article-likes">공감 {likes}</span>
-            <span className="article-comments">댓글 {comments}</span>
+            <span className="article-likes">공감 {likeCount}</span>
+            <span className="article-comments">댓글 {commentCount}</span>
           </div>
         </div>
       )}
