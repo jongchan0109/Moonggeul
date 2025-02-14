@@ -20,6 +20,7 @@ public class NovelInfoVo {
 	private final String title;
 	private final Boolean isEnd;
 	private final String category;
+	private final Double rating;
 
 	private final LocalDateTime createdAt;
 	private final LocalDateTime lastModifiedAt;
