@@ -8,6 +8,7 @@ import MainPage from "./pages/MainPage";
 import LongEssayPage from "./pages/LongEssayPage";
 import ShortEssayPage from "./pages/ShortEssayPage";
 import Login from "./pages/Login";
+import AuthCallback from "./hooks/AuthCallback";
 
 const App = () => {
   const location = useLocation();
@@ -23,6 +24,7 @@ const App = () => {
         <Route path="/long-essay/" element={<LongEssayPage />} />
         <Route path="/long-essay/writing" element={<LongEssayWritingPage />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/authCallback" element={<AuthCallback />} />
       </Routes>
     </div>
   );
