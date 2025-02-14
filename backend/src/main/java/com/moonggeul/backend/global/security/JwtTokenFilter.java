@@ -1,5 +1,7 @@
 package com.moonggeul.backend.global.security;
 
+import com.moonggeul.backend.global.exception.ExpiredTokenException;
+import com.moonggeul.backend.global.exception.InvalidTokenException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -23,9 +25,17 @@ public class JwtTokenFilter extends OncePerRequestFilter {
 
         String token = jwtTokenProvider.resolveToken(request);
 
-        if (token != null) {
+        if (token == null) {
+            throw InvalidTokenException.EXCEPTION;  // 401 예외 발생
+        }
+
+        try {
             Authentication authentication = jwtTokenProvider.getAuthentication(token);
             SecurityContextHolder.getContext().setAuthentication(authentication);
+        } catch (ExpiredTokenException e) {
+            throw ExpiredTokenException.EXCEPTION; // 401 응답
+        } catch (InvalidTokenException e) {
+            throw InvalidTokenException.EXCEPTION; // 401 응답
         }
 
         filterChain.doFilter(request, response);
