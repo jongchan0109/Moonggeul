@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
+import NotFound from "../pages/Login";
+import Loading from "../components/Loading";
 
 const AuthCallback = () => {
   const navigate = useNavigate();
@@ -7,27 +10,69 @@ const AuthCallback = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const token = urlParams.get("idToken"); // 백엔드가 `?token=...` 형태로 전달한다고 가정
+    const fetchAuthData = async () => {
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const idToken = urlParams.get("idToken");
+        const provider = localStorage.getItem("provider");
 
-    if (token) {
-      localStorage.setItem("access_token", token);
-      navigate("/dashboard"); // 로그인 성공 후 대시보드로 이동
-    } else {
-      setError("토큰을 받지 못했습니다.");
-//      navigate("/login"); // 실패 시 로그인 페이지로 이동
-    }
+        if (!idToken || !provider) {
+          throw new Error("토큰을 받지 못했습니다.");
+        }
 
-    setLoading(false);
+        const response = await axios.get(
+          "https://i12b206.p.ssafy.io/api/v1/credentials/oauth/valid/register",
+          {
+            params: { idToken, provider },
+          }
+        );
+
+        const isRegistered = response.data.data.isRegistered;
+        let tokenResponse;
+
+        if (isRegistered) {
+          tokenResponse = await axios.post(
+            "https://i12b206.p.ssafy.io/api/v1/credentials/login",
+            null,
+            {
+              params: {
+                idToken,
+                provider,
+              },
+            }
+          );
+        } else {
+          tokenResponse = await axios.post(
+            "https://i12b206.p.ssafy.io/api/v1/credentials",
+            null,
+            {
+              params: {
+                idToken,
+                provider,
+              },
+            }
+          );
+        }
+
+        const { accessToken, refreshToken } = tokenResponse.data.data;
+        localStorage.setItem("access_token", accessToken);
+        localStorage.setItem("refresh_token", refreshToken);
+
+        const lastVisitedPage =
+          localStorage.getItem("lastVisitedPage") || "/dashboard";
+        navigate(lastVisitedPage);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchAuthData();
   }, [navigate]);
 
-  if (loading) {
-    return <div>로그인 처리 중...</div>;
-  }
-
-  if (error) {
-    return <div>{error}</div>;
-  }
+  if (loading) return <Loading />;
+  if (error) return <NotFound />;
 
   return null;
 };
