@@ -18,8 +18,10 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.Builder;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+@Getter
 @Entity
 @Table(name = "novels")
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
@@ -58,5 +60,9 @@ public class Novel extends BaseEntity {
             .category(category)
             .title(title)
             .build();
+    }
+
+    public void endTime() {
+        this.isEnd = true;
     }
 }
