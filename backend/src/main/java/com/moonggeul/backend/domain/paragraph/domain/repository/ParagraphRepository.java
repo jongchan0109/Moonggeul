@@ -22,9 +22,14 @@ public interface ParagraphRepository extends JpaRepository<Paragraph, Long> {
 
     @Query("SELECT p FROM Paragraph p " +
         "LEFT JOIN p.paragraphLikes pl " +
+        "WHERE p.isVoteEnd = false " +  // 투표가 끝나지 않은 데이터만 필터링
         "GROUP BY p " +
         "ORDER BY COUNT(pl) DESC")
-    List<Paragraph> findTopParagraphByLikes();
+    List<Paragraph> findTopParagraphByLikesNotEnded();
 
+    @Modifying
+    @Transactional  // 트랜잭션 적용
+    @Query("UPDATE Paragraph p SET p.isVoteEnd = true WHERE p.isVoteEnd = false")
+    void endVotingForAll();
 }
 

@@ -98,13 +98,15 @@ public class ParagraphServiceImpl implements ParagraphService {
     @Scheduled(cron = "0 0,10,20,30,40,50 * * * *")
     public void adapt() {
 
-        List<Paragraph> paragraphs = paragraphRepository.findTopParagraphByLikes();
+        List<Paragraph> paragraphs = paragraphRepository.findTopParagraphByLikesNotEnded();
 
         if (paragraphs.isEmpty()) {
             throw new RuntimeException();
         }
         Paragraph paragraph = paragraphs.getFirst();
         paragraph.adapt();
+
+        paragraphRepository.endVotingForAll();
     }
 
     private ParagraphDetailResponse createResponse(Paragraph paragraph, User user) {
