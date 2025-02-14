@@ -8,6 +8,8 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.transaction.annotation.Transactional;
 
+import feign.Param;
+
 public interface ParagraphRepository extends JpaRepository<Paragraph, Long> {
 
     @Modifying(clearAutomatically = true)
@@ -31,5 +33,10 @@ public interface ParagraphRepository extends JpaRepository<Paragraph, Long> {
     @Transactional  // 트랜잭션 적용
     @Query("UPDATE Paragraph p SET p.isVoteEnd = true WHERE p.isVoteEnd = false")
     void endVotingForAll();
+
+    @Query("SELECT p FROM Paragraph p " +
+        "WHERE p.novel.id = :novelId AND p.isAdopted = true " +
+        "ORDER BY p.createdAt ASC")
+    List<Paragraph> findAdoptedParagraphsByNovelOrderByOldest(@Param("novelId") Long novelId);
 }
 

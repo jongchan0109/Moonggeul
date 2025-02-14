@@ -1,5 +1,7 @@
 package com.moonggeul.backend.domain.paragraph.presentation;
 
+import java.util.List;
+
 import com.moonggeul.backend.domain.paragraph.presentation.dto.request.ParagraphWriteRequest;
 import com.moonggeul.backend.domain.paragraph.presentation.dto.response.ParagraphDetailResponse;
 import com.moonggeul.backend.domain.paragraph.service.ParagraphService;
@@ -7,6 +9,7 @@ import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.global.utils.user.UserUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -45,6 +48,12 @@ public class ParagraphController {
     public void unlikeParagraph(@PathVariable Long paragraphId) {
         User user = userUtils.getUserFromSecurityContext();
         paragraphService.unlike(paragraphId, user);
+    }
+
+    @GetMapping("novels/{novelId}")
+    public List<ParagraphDetailResponse> getNovelParagraphs(@PathVariable Long novelId) {
+        User user = userUtils.getUserFromSecurityContext();
+        return paragraphService.getNovelParagraphs(novelId, user);
     }
 
 }
