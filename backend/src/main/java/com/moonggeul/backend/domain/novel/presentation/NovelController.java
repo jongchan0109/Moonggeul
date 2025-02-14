@@ -1,9 +1,8 @@
 package com.moonggeul.backend.domain.novel.presentation;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Slice;
+import org.springframework.web.bind.annotation.*;
 
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelDetailResponse;
 import com.moonggeul.backend.domain.novel.service.NovelService;
@@ -32,4 +31,13 @@ public class NovelController {
 		return novelService.getNovel(novelId, user);
 	}
 
+	@GetMapping
+	public Slice<NovelDetailResponse> getNovels(
+			@RequestParam(value = "page", defaultValue = "0") Integer page,
+			@RequestParam(value = "size", defaultValue = "10") Integer size,
+			@RequestParam(value = "sort", defaultValue = "latest") String sort) {
+
+		PageRequest pageRequest = PageRequest.of(page, size);
+		return novelService.findAllNovel(pageRequest, sort);
+	}
 }
