@@ -1,53 +1,55 @@
-import React, { useState } from "react";
+import React from "react";
 import Slider from "react-slick";
 import ShortEssay from "./ShortEssay";
+import EmptyState from "../EmpthState"; //  추가
 
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
-const ShortEssayList = ({ posts }) => {
-  const [currentSlide, setCurrentSlide] = useState(2); // 중앙 카드 인덱스
-
+const ShortEssayList = ({ posts, fetchMore }) => {
+  // 캐러셀 설정
   const settings = {
     dots: false,
     infinite: true,
     speed: 500,
-    slidesToShow: 3, //  3개 카드만 보이도록 조정 (겹치는 문제 해결)
+    slidesToShow: 3,
     slidesToScroll: 1,
-    centerMode: true, //  중앙 정렬 모드 유지
-    centerPadding: "100px", //  양옆 카드 크기 조절
+    centerMode: true,
+    centerPadding: "100px",
     nextArrow: <CustomNextArrow />,
     prevArrow: <CustomPrevArrow />,
-    beforeChange: (oldIndex, newIndex) => setCurrentSlide(newIndex), //  상태 업데이트
+    afterChange: (current) => {
+      if (current >= posts.length - 3) {
+        console.log("추가 데이터 요청 (슬라이드 끝에 도달)");
+        fetchMore();
+      }
+    },
   };
 
   return (
-    <div style={{ width: "90%", margin: "auto", paddingTop: "30px" }}>
-      <Slider {...settings}>
-        {posts.map((post, index) => (
-          <div
-            key={post.shortEssayId}
-            style={{
-              transition:
-                "transform 0.3s ease-in-out, opacity 0.3s ease-in-out", //  부드러운 전환 효과
-              padding: "10px",
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              overflow: "hidden", //  슬라이드 겹침 방지
-              width: "100%",
-            }}
-          >
-            <ShortEssay post={post} width="350px" height="500px" />
-            {/*  카드 크기 조정 */}
-          </div>
-        ))}
-      </Slider>
+    <div
+      className="short-essay-container"
+      style={{ width: "90%", margin: "auto", paddingTop: "30px" }}
+    >
+      {posts.length === 0 ? (
+        <EmptyState
+          message1="아직 등록된 에세이가 없습니다."
+          message2="첫 번째 에세이를 작성해보세요!"
+        />
+      ) : (
+        <Slider {...settings}>
+          {posts.map((post) => (
+            <div key={post.shortEssayId} style={{ padding: "10px" }}>
+              <ShortEssay post={post} width="350px" height="500px" />
+            </div>
+          ))}
+        </Slider>
+      )}
     </div>
   );
 };
 
-//  커스텀 슬라이더 버튼 (Next)
+// 커스텀 슬라이더 버튼 (Next)
 const CustomNextArrow = (props) => {
   const { className, style, onClick } = props;
   return (
@@ -55,7 +57,7 @@ const CustomNextArrow = (props) => {
       className={className}
       style={{
         ...style,
-        display: "block",
+        display: onClick ? "block" : "none",
         background: "rgba(255, 255, 255, 0.8)",
         borderRadius: "50%",
         width: "40px",
@@ -71,7 +73,7 @@ const CustomNextArrow = (props) => {
   );
 };
 
-//  커스텀 슬라이더 버튼 (Prev)
+// 커스텀 슬라이더 버튼 (Prev)
 const CustomPrevArrow = (props) => {
   const { className, style, onClick } = props;
   return (
@@ -79,7 +81,7 @@ const CustomPrevArrow = (props) => {
       className={className}
       style={{
         ...style,
-        display: "block",
+        display: onClick ? "block" : "none",
         background: "rgba(255, 255, 255, 0.8)",
         borderRadius: "50%",
         width: "40px",

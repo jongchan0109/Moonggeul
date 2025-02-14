@@ -21,8 +21,15 @@ const ShortEssayHeader = ({ hostInfo }) => {
         }}
       />
       <div>
-        <h4 style={{ fontSize: "16px", fontWeight: "bold", margin: 0 }}>
-          {hostInfo.nickname}
+        <h4
+          style={{
+            fontSize: "16px",
+            fontWeight: "bold",
+            margin: 0,
+            textAlign: "left",
+          }}
+        >
+          {hostInfo.userNickname}
         </h4>
       </div>
     </div>
