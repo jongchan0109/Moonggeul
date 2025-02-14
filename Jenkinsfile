@@ -15,10 +15,10 @@ pipeline {
                 script {
                     echo "현재 브랜치: ${env.BRANCH_NAME}"
                     echo "현재 워크스페이스: ${env.WORKSPACE}"
-                    // def deployBranches = ['main', 'dev']
-                    // if (!deployBranches.contains(env.BRANCH_NAME)) {
-                    //     error "현재 브랜치(${env.BRANCH_NAME})에서는 배포를 수행하지 않습니다."
-                    // }
+                    def deployBranches = ['master', 'dev', 'back']
+                    if (!deployBranches.contains(env.BRANCH_NAME)) {
+                        error "현재 브랜치(${env.BRANCH_NAME})에서는 배포를 수행하지 않습니다."
+                    }
                 }
             }
         }

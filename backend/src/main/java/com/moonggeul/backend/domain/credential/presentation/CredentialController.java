@@ -55,7 +55,7 @@ public class CredentialController {
         log.info("code = {}",oauthCodeRequest.getCode());
         AfterOauthResponse tokenToCode = credentialService.getTokenToCode(OauthProvider.GOOGLE, oauthCodeRequest.getCode());
         return new RedirectView("http://localhost:3000/authCallback?idToken=" +
-                tokenToCode.getIdToken() + "&accessToken" + tokenToCode.getAccessToken());
+                tokenToCode.getIdToken() + "&accessToken=" + tokenToCode.getAccessToken());
     }
 
     @GetMapping("/oauth/valid/register")
