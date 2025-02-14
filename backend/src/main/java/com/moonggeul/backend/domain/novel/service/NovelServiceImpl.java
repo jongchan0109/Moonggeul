@@ -23,7 +23,7 @@ public class NovelServiceImpl implements NovelService {
 
 	private final NovelRepository novelRepository;
 
-	@Scheduled(cron = "0 0 0,4,8,12,17,20 * * *")
+	@Scheduled(cron = "0 0 0,4,8,12,16,20 * * *")
 	public void createNovel() {
 
 		DayOfWeek today = LocalDate.now().getDayOfWeek();

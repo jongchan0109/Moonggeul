@@ -1,5 +1,7 @@
 package com.moonggeul.backend.domain.paragraph.domain.repository;
 
+import java.util.List;
+
 import com.moonggeul.backend.domain.paragraph.domain.Paragraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
@@ -17,5 +19,17 @@ public interface ParagraphRepository extends JpaRepository<Paragraph, Long> {
     @Transactional
     @Query("UPDATE Paragraph p SET p.isClosed = true")
     void updateAllParagraphsToClosed();
+
+    @Query("SELECT p FROM Paragraph p " +
+        "LEFT JOIN p.paragraphLikes pl " +
+        "WHERE p.isVoteEnd = false " +  // 투표가 끝나지 않은 데이터만 필터링
+        "GROUP BY p " +
+        "ORDER BY COUNT(pl) DESC")
+    List<Paragraph> findTopParagraphByLikesNotEnded();
+
+    @Modifying
+    @Transactional  // 트랜잭션 적용
+    @Query("UPDATE Paragraph p SET p.isVoteEnd = true WHERE p.isVoteEnd = false")
+    void endVotingForAll();
 }
 

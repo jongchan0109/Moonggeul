@@ -1,5 +1,7 @@
 package com.moonggeul.backend.domain.paragraph.service;
 
+import java.util.List;
+
 import com.moonggeul.backend.domain.novel.domain.Novel;
 import com.moonggeul.backend.domain.novel.domain.repository.NovelRepository;
 import com.moonggeul.backend.domain.novel.exception.NovelNotFoundException;
@@ -91,6 +93,20 @@ public class ParagraphServiceImpl implements ParagraphService {
     public void timeout() {
         paragraphRepository.deleteAllByIsFinalizedFalse();
         paragraphRepository.updateAllParagraphsToClosed();
+    }
+
+    @Scheduled(cron = "0 0,10,20,30,40,50 * * * *")
+    public void adapt() {
+
+        List<Paragraph> paragraphs = paragraphRepository.findTopParagraphByLikesNotEnded();
+
+        if (paragraphs.isEmpty()) {
+            throw new RuntimeException();
+        }
+        Paragraph paragraph = paragraphs.getFirst();
+        paragraph.adapt();
+
+        paragraphRepository.endVotingForAll();
     }
 
     private ParagraphDetailResponse createResponse(Paragraph paragraph, User user) {

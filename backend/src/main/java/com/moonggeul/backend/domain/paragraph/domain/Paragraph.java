@@ -38,6 +38,8 @@ public class Paragraph extends BaseEntity {
 
     private Boolean isClosed;
 
+    private Boolean isVoteEnd;
+
     private Boolean isAdopted;
 
     @OneToMany(mappedBy = "paragraph", cascade = CascadeType.ALL)
@@ -51,6 +53,7 @@ public class Paragraph extends BaseEntity {
         this.isClosed  = false;
         this.isFinalized = false;
         this.isAdopted = false;
+        this.isVoteEnd = false;
     }
 
     public ParagraphInfoVo getInfo() {
@@ -63,6 +66,7 @@ public class Paragraph extends BaseEntity {
             .isFinalized(isFinalized)
             .isClosed(isClosed)
             .isAdopted(isAdopted)
+            .likeCount(paragraphLikes.size())
             .createdAt(getCreatedAt())
             .lastModifiedAt(getLastModifiedAt())
             .build();
@@ -79,5 +83,9 @@ public class Paragraph extends BaseEntity {
 
     public void deleteLike(ParagraphLike paragraphLike) {
         this.paragraphLikes.remove(paragraphLike);
+    }
+
+    public void adapt() {
+        this.isAdopted = true;
     }
 }
