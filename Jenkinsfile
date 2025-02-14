@@ -60,6 +60,7 @@ pipeline {
                     sh "scp -o StrictHostKeyChecking=no .env ${DEPLOY_HOST}:${DEPLOY_PATH}/.env"
                     sh "scp -o StrictHostKeyChecking=no docker-compose.yml ${DEPLOY_HOST}:${DEPLOY_PATH}/docker-compose.yml"
                     sh "scp -o StrictHostKeyChecking=no prometheus.yml ${DEPLOY_HOST}:${DEPLOY_PATH}/prometheus.yml"
+                    sh "scp -o StrictHostKeyChecking=no nginx.conf ${DEPLOY_HOST}:${DEPLOY_PATH}/nginx.conf"
                     sh """
                     ssh -o StrictHostKeyChecking=no ${DEPLOY_HOST} '
                         cd ${DEPLOY_PATH} &&
