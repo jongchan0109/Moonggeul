@@ -4,6 +4,9 @@ import com.moonggeul.backend.domain.novel.exception.NovelNotFoundException;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 
+import com.moonggeul.backend.global.utils.security.SecurityUtils;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Slice;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,8 +25,10 @@ import lombok.RequiredArgsConstructor;
 public class NovelServiceImpl implements NovelService {
 
 	private final NovelRepository novelRepository;
+	private final SecurityUtils securityUtils;
 
-	@Scheduled(cron = "0 0 0,4,8,12,16,20 * * *")
+	//@Scheduled(cron = "0 0 0,4,8,12,16,20 * * *")
+	@Scheduled(cron = "0 0,30 * * * *")
 	public void createNovel() {
 
 		Novel beforeNovel = novelRepository.findLatestNovel().orElseThrow(() -> NovelNotFoundException.EXCEPTION);
@@ -46,6 +51,9 @@ public class NovelServiceImpl implements NovelService {
 		Novel novel = Novel.builder()
 			.content(content)
 			.category(category.getValue())
+			.rating(0.0)
+			.isEnd(false)
+			.title("소설이 만들어지면 자동으로 제목이 생성됩니다")
 			.build();
 
 		novelRepository.save(novel);
@@ -62,6 +70,21 @@ public class NovelServiceImpl implements NovelService {
 	public NovelDetailResponse getNovel(Long novelId, User user) {
 		Novel novel = findById(novelId);
 		return new NovelDetailResponse(novel.getNovelInfo());
+	}
+
+	@Override
+	public Slice<NovelDetailResponse> findAllNovel(PageRequest pageRequest, String sort) {
+
+		Slice<Novel> sliceNovel;
+
+		if ("likes".equals(sort)) {
+			sliceNovel = novelRepository.findAllSortedByLikes(pageRequest);
+		} else {
+			sliceNovel = novelRepository.findByIsEndTrueOrderByLastModifiedAtDesc(pageRequest);
+		}
+
+		return sliceNovel.map(
+				novel -> new NovelDetailResponse(novel.getNovelInfo()));
 	}
 
 	private Novel findById(Long novelId) {
