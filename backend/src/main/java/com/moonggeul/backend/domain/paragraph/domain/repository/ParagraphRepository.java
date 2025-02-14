@@ -3,6 +3,9 @@ package com.moonggeul.backend.domain.paragraph.domain.repository;
 import java.util.List;
 
 import com.moonggeul.backend.domain.paragraph.domain.Paragraph;
+
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Slice;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -38,5 +41,7 @@ public interface ParagraphRepository extends JpaRepository<Paragraph, Long> {
         "WHERE p.novel.id = :novelId AND p.isAdopted = true " +
         "ORDER BY p.createdAt ASC")
     List<Paragraph> findAdoptedParagraphsByNovelOrderByOldest(@Param("novelId") Long novelId);
+
+    Slice<Paragraph> findByIsClosedFalse(Pageable pageable);
 }
 
