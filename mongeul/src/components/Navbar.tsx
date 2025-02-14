@@ -16,9 +16,9 @@ const Navbar: React.FC = () => {
             <div className="navbar-logo"></div>
           </a>
           <div className="navbar-links">
-            <a href="/short">단필</a>
-            <a href="/long">장필</a>
-            <a href="/pencil">연필</a>
+            <a href="/short-essay">단필</a>
+            <a href="/long-essay">장필</a>
+            <a href="/novel">연필</a>
             <a href="/mypage">마이페이지</a>
           </div>
         </div>
@@ -33,7 +33,7 @@ const Navbar: React.FC = () => {
             🔔
           </button>
           <button className="icon-button" aria-label="프로필">
-            🧑
+            <a href="/login">🧑</a>
           </button>
         </div>
       </nav>
