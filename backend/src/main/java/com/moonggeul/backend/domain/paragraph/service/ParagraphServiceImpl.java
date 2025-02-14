@@ -19,8 +19,12 @@ import com.moonggeul.backend.domain.paragraph.exception.ParagraphNotLikedExcepti
 import com.moonggeul.backend.domain.paragraph.exception.ParagraphNotOwnerException;
 import com.moonggeul.backend.domain.paragraph.presentation.dto.request.ParagraphWriteRequest;
 import com.moonggeul.backend.domain.paragraph.presentation.dto.response.ParagraphDetailResponse;
+import com.moonggeul.backend.domain.paragraph.presentation.dto.response.ParagraphIdResponse;
 import com.moonggeul.backend.domain.user.domain.User;
 import lombok.RequiredArgsConstructor;
+
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Slice;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -108,6 +112,14 @@ public class ParagraphServiceImpl implements ParagraphService {
         return responses;
     }
 
+    @Override
+    public Slice<ParagraphIdResponse> getCurrentWritingParagraphs(User user, Pageable pageable) {
+
+        Slice<Paragraph> paragraphs = paragraphRepository.findByIsClosedFalse(pageable);
+
+        return paragraphs.map((paragraph -> new ParagraphIdResponse(paragraph.getId())));
+    }
+
     @Scheduled(cron = "0 5,15,25,35,45,55 * * * *")
     public void timeout() {
         paragraphRepository.deleteAllByIsFinalizedFalse();
@@ -120,7 +132,7 @@ public class ParagraphServiceImpl implements ParagraphService {
         List<Paragraph> paragraphs = paragraphRepository.findTopParagraphByLikesNotEnded();
 
         if (paragraphs.isEmpty()) {
-            throw new RuntimeException();
+            throw new RuntimeException(); //TODO 작성된 문단이 없을 시 어떻게 할지??
         }
         Paragraph paragraph = paragraphs.getFirst();
         paragraph.adapt();

@@ -2,8 +2,12 @@ package com.moonggeul.backend.domain.paragraph.service;
 
 import java.util.List;
 
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Slice;
+
 import com.moonggeul.backend.domain.paragraph.presentation.dto.request.ParagraphWriteRequest;
 import com.moonggeul.backend.domain.paragraph.presentation.dto.response.ParagraphDetailResponse;
+import com.moonggeul.backend.domain.paragraph.presentation.dto.response.ParagraphIdResponse;
 import com.moonggeul.backend.domain.user.domain.User;
 
 public interface ParagraphService {
@@ -17,4 +21,6 @@ public interface ParagraphService {
     void unlike(Long paragraphId, User user);
 
     List<ParagraphDetailResponse> getNovelParagraphs(Long novelId, User user);
+
+    Slice<ParagraphIdResponse> getCurrentWritingParagraphs(User user, Pageable pageable);
 }
