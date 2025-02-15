@@ -1,6 +1,6 @@
 package com.moonggeul.backend.global.utils.security;
 
-import com.moonggeul.backend.global.exception.UserNotFoundException;
+import com.moonggeul.backend.global.exception.UnauthorizedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
@@ -10,10 +10,23 @@ public class SecurityUtils {
 
     public Long getCurrentUserId() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if (authentication == null) {
-            throw UserNotFoundException.EXCEPTION;
+
+        if (authentication == null || !authentication.isAuthenticated()) {
+            throw UnauthorizedException.EXCEPTION;
         }
-        return Long.valueOf(authentication.getName());
+
+        String principal = authentication.getName();
+
+        if ("anonymousUser".equals(principal)) {
+            throw UnauthorizedException.EXCEPTION;
+        }
+
+        try {
+            return Long.valueOf(principal);
+        } catch (NumberFormatException e) {
+            throw UnauthorizedException.EXCEPTION;
+        }
+
     }
 
 }
