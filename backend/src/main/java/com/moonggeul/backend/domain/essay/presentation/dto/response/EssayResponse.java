@@ -43,4 +43,15 @@ public class EssayResponse {
         isOwner = iHost;
         isLiked = checkLike;
     }
+
+    public EssayResponse(EssayInfoVo essayInfoVO,int likeCnt, int commentCnt) {
+        essayId = essayInfoVO.getEssayId();
+        sentence = essayInfoVO.getSentence();
+        title = essayInfoVO.getTitle();
+        content = essayInfoVO.getContent();
+        likeCount = likeCnt;
+        commentCount = commentCnt;
+        createDate = essayInfoVO.getCreateAt();
+        lastModifyDate = essayInfoVO.getLastModifyAt();
+    }
 }
