@@ -84,10 +84,6 @@ public class JwtTokenProvider {
     }
 
     private Jws<Claims> getJws(String token) {
-        if (token == null || token.trim().isEmpty()) {
-            throw InvalidTokenException.EXCEPTION; // 빈 값 예외 처리
-        }
-
         try {
             return Jwts.parserBuilder().setSigningKey(getSecretKey()).build().parseClaimsJws(token);
         } catch (ExpiredJwtException e) {
