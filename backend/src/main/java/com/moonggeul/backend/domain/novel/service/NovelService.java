@@ -4,6 +4,7 @@ import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelBriefRe
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelDetailResponse;
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelResponse;
 import com.moonggeul.backend.domain.user.domain.User;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Slice;
 
@@ -14,7 +15,7 @@ public interface NovelService {
 
     NovelDetailResponse getNovel(Long novelId, User user);
 
-    Slice<NovelDetailResponse> findAllNovel(PageRequest pageRequest, String sort);
+    Page<NovelDetailResponse> findAllNovel(PageRequest pageRequest, String sort);
 
     NovelResponse getNovelDetail(Long novelId);
 

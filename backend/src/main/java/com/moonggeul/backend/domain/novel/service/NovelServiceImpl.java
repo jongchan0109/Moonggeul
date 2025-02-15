@@ -15,6 +15,7 @@ import com.moonggeul.backend.domain.paragraph.domain.Paragraph;
 import com.moonggeul.backend.domain.paragraph.domain.repository.ParagraphRepository;
 import com.moonggeul.backend.global.utils.security.SecurityUtils;
 import com.moonggeul.backend.global.utils.user.UserUtils;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Slice;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -86,18 +87,17 @@ public class NovelServiceImpl implements NovelService {
 	}
 
 	@Override
-	public Slice<NovelDetailResponse> findAllNovel(PageRequest pageRequest, String sort) {
+	public Page<NovelDetailResponse> findAllNovel(PageRequest pageRequest, String sort) {
 
-		Slice<Novel> sliceNovel;
+		Page<Novel> pageNovel;
 
 		if ("likes".equals(sort)) {
-			sliceNovel = novelRepository.findAllSortedByLikes(pageRequest);
+			pageNovel = novelRepository.findAllSortedByLikes(pageRequest);
 		} else {
-			sliceNovel = novelRepository.findByIsEndTrueOrderByLastModifiedAtDesc(pageRequest);
+			pageNovel = novelRepository.findByIsEndTrueOrderByLastModifiedAtDesc(pageRequest);
 		}
 
-		return sliceNovel.map(
-				novel -> new NovelDetailResponse(novel.getNovelInfo()));
+		return pageNovel.map(novel -> new NovelDetailResponse(novel.getNovelInfo()));
 	}
 
 	@Override
