@@ -1,5 +1,6 @@
 package com.moonggeul.backend.domain.novel.service;
 
+import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelBriefResponse;
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelDetailResponse;
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelResponse;
 import com.moonggeul.backend.domain.user.domain.User;
@@ -16,4 +17,8 @@ public interface NovelService {
     Slice<NovelDetailResponse> findAllNovel(PageRequest pageRequest, String sort);
 
     NovelResponse getNovelDetail(Long novelId);
+
+    NovelBriefResponse likeNovel(Long novelId);
+
+    NovelBriefResponse unlikeNovel(Long novelId);
 }
