@@ -53,5 +53,6 @@ public class EssayResponse {
         commentCount = commentCnt;
         createDate = essayInfoVO.getCreateAt();
         lastModifyDate = essayInfoVO.getLastModifyAt();
+        hostInfo = new HostInfoDto(essayInfoVO.getHostInfoVO());
     }
 }
