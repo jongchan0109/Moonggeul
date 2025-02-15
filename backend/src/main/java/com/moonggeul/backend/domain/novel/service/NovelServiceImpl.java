@@ -1,14 +1,21 @@
 package com.moonggeul.backend.domain.novel.service;
 
+import com.moonggeul.backend.domain.novel.domain.NovelLike;
+import com.moonggeul.backend.domain.novel.domain.repository.NovelLikeRepository;
+import com.moonggeul.backend.domain.novel.exception.NovelLikeAlreadyExistsException;
+import com.moonggeul.backend.domain.novel.exception.NovelLikeNotFoundException;
 import com.moonggeul.backend.domain.novel.exception.NovelNotFoundException;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.util.List;
 
+import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelBriefResponse;
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelResponse;
 import com.moonggeul.backend.domain.paragraph.domain.Paragraph;
 import com.moonggeul.backend.domain.paragraph.domain.repository.ParagraphRepository;
 import com.moonggeul.backend.global.utils.security.SecurityUtils;
+import com.moonggeul.backend.global.utils.user.UserUtils;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Slice;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -31,6 +38,8 @@ public class NovelServiceImpl implements NovelService {
 	private final NovelRepository novelRepository;
 	private final SecurityUtils securityUtils;
 	private final ParagraphRepository paragraphRepository;
+	private final UserUtils userUtils;
+	private final NovelLikeRepository novelLikeRepository;
 
 	//@Scheduled(cron = "0 0 0,4,8,12,16,20 * * *")
 	@Scheduled(cron = "0 0,30 * * * *")
@@ -78,18 +87,17 @@ public class NovelServiceImpl implements NovelService {
 	}
 
 	@Override
-	public Slice<NovelDetailResponse> findAllNovel(PageRequest pageRequest, String sort) {
+	public Page<NovelDetailResponse> findAllNovel(PageRequest pageRequest, String sort) {
 
-		Slice<Novel> sliceNovel;
+		Page<Novel> pageNovel;
 
 		if ("likes".equals(sort)) {
-			sliceNovel = novelRepository.findAllSortedByLikes(pageRequest);
+			pageNovel = novelRepository.findAllSortedByLikes(pageRequest);
 		} else {
-			sliceNovel = novelRepository.findByIsEndTrueOrderByLastModifiedAtDesc(pageRequest);
+			pageNovel = novelRepository.findByIsEndTrueOrderByLastModifiedAtDesc(pageRequest);
 		}
 
-		return sliceNovel.map(
-				novel -> new NovelDetailResponse(novel.getNovelInfo()));
+		return pageNovel.map(novel -> new NovelDetailResponse(novel.getNovelInfo()));
 	}
 
 	@Override
@@ -110,12 +118,70 @@ public class NovelServiceImpl implements NovelService {
 		return getNovelResponse(novel,paragraphs);
 	}
 
+	@Override
+	@Transactional
+	public NovelBriefResponse likeNovel(Long novelId) {
+		User user = userUtils.getUserFromSecurityContext();
+
+		Novel novel = findById(novelId);
+
+		if (novelLikeRepository.existsByNovelAndUser(novel, user)) {
+			throw NovelLikeAlreadyExistsException.EXCEPTION;
+		}
+
+		NovelLike novelLike = makeNovelLike(novel, user);
+
+		novelLikeRepository.save(novelLike);
+
+		return getNovelBriefResponse(novel, user.getId());
+	}
+
+	@Override
+	@Transactional
+	public NovelBriefResponse unlikeNovel(Long essayId) {
+		User user = userUtils.getUserFromSecurityContext();
+		Novel novel = findById(essayId);
+
+		if (!novelLikeRepository.existsByNovelAndUser(novel, user)) {
+			throw NovelLikeNotFoundException.EXCEPTION;
+		}
+
+		novelLikeRepository.deleteByNovelAndUser(novel, user);
+
+		return getNovelBriefResponse(novel, user.getId());
+	}
+
+	private boolean checkLike(Novel novel, Long currentUserId) {
+		User user = userUtils.getUserById(currentUserId);
+		return novelLikeRepository.existsByNovelAndUser(novel,user);
+	}
+
 	private Novel findById(Long novelId) {
 		return novelRepository.findById(novelId).orElseThrow(() -> NovelNotFoundException.EXCEPTION);
 	}
+
 	private NovelResponse getNovelResponse(Novel novel, List<Paragraph> paragraphs) {
 		return new NovelResponse(
 				novel.getNovelInfo(),
 				paragraphs);
 	}
+
+	private NovelLike makeNovelLike(Novel novel, User user){
+
+		return NovelLike.builder()
+				.novel(novel)
+				.user(user)
+				.build();
+	}
+
+	// TODO: 2/15/25 연필에 대한 댓글 기능 추가시 수정 예정 (댓글 필요 여부 미정)
+	private NovelBriefResponse getNovelBriefResponse(Novel novel, Long currentUserId) {
+		return new NovelBriefResponse(
+				novel.getNovelInfo(),
+				novel.getLikeNum(),
+				12,
+				checkLike(novel,currentUserId));
+	}
+
+
 }

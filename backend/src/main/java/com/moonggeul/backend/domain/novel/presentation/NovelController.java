@@ -1,6 +1,8 @@
 package com.moonggeul.backend.domain.novel.presentation;
 
+import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelBriefResponse;
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelResponse;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Slice;
 import org.springframework.web.bind.annotation.*;
@@ -32,7 +34,7 @@ public class NovelController {
 //	}
 
 	@GetMapping
-	public Slice<NovelDetailResponse> getNovels(
+	public Page<NovelDetailResponse> getNovels(
 			@RequestParam(value = "page", defaultValue = "0") Integer page,
 			@RequestParam(value = "size", defaultValue = "10") Integer size,
 			@RequestParam(value = "sort", defaultValue = "latest") String sort) {
@@ -51,5 +53,16 @@ public class NovelController {
 	public NovelResponse getCurrentNovel() {
 		return novelService.getCurrentNovel();
 	}
+
+	@PostMapping("/{novelId}/like")
+	public NovelBriefResponse likeNovel(@PathVariable("novelId") Long novelId) {
+		return novelService.likeNovel(novelId);
+	}
+
+	@DeleteMapping("/{novelId}/like")
+	public NovelBriefResponse unlikeNovel(@PathVariable("novelId") Long novelId) {
+		return novelService.unlikeNovel(novelId);
+	}
+
 
 }

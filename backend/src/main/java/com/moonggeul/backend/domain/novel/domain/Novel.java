@@ -7,15 +7,7 @@ import com.moonggeul.backend.domain.novel.domain.vo.NovelInfoVo;
 import com.moonggeul.backend.domain.paragraph.domain.Paragraph;
 import com.moonggeul.backend.global.database.BaseEntity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Lob;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.Getter;
@@ -42,6 +34,9 @@ public class Novel extends BaseEntity {
     @OneToMany(fetch = FetchType.LAZY)
     private final List<Paragraph> paragraphs = new ArrayList<>();
 
+    @OneToMany(mappedBy = "novel",cascade = CascadeType.ALL)
+    private List<NovelLike> novelLikes = new ArrayList<>();
+
     private String category;
 
     private Double rating;
@@ -65,6 +60,7 @@ public class Novel extends BaseEntity {
             .isEnd(isEnd)
             .category(category)
             .title(title)
+            .likeCount(getLikeNum())
             .rating(rating)
             .createdAt(getCreatedAt())
             .lastModifiedAt(getLastModifiedAt())
@@ -74,5 +70,9 @@ public class Novel extends BaseEntity {
 
     public void endTime() {
         this.isEnd = true;
+    }
+
+    public int getLikeNum() {
+        return novelLikes.size();
     }
 }
