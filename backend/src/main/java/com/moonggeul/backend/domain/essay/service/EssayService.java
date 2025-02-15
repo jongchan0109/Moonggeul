@@ -119,7 +119,8 @@ public class EssayService {
 
     public Slice<EssayResponse> findAllEssay(PageRequest pageRequest, String sort) {
 
-        Long currentUserId = securityUtils.getCurrentUserId();
+        // Long currentUserId = securityUtils.getCurrentUserId();
+
         Slice<Essay> sliceReservation;
 
         if ("likes".equals(sort)) {
@@ -128,8 +129,7 @@ public class EssayService {
             sliceReservation = essayRepository.findByIsDraftFalseOrderByLastModifiedAtDesc(pageRequest);
         }
 
-        return sliceReservation.map(
-                essay -> getEssayResponse(essay,currentUserId));
+        return sliceReservation.map(this::notUSerEssayResponse);
     }
 
     public Slice<EssayResponse> findAllUsersEssay(Long userId, PageRequest pageRequest) {
@@ -299,6 +299,13 @@ public class EssayService {
                 essay.getLikeNum(),
                 essay.getCommentNum(),
                 checkLike(essay,currentUserId));
+    }
+
+    private EssayResponse notUSerEssayResponse(Essay essay) {
+        return new EssayResponse(
+                essay.getEssayInfoVo(),
+                essay.getLikeNum(),
+                essay.getCommentNum());
     }
 
 }
