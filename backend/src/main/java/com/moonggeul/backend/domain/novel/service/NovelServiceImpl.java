@@ -3,7 +3,11 @@ package com.moonggeul.backend.domain.novel.service;
 import com.moonggeul.backend.domain.novel.exception.NovelNotFoundException;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.util.List;
 
+import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelResponse;
+import com.moonggeul.backend.domain.paragraph.domain.Paragraph;
+import com.moonggeul.backend.domain.paragraph.domain.repository.ParagraphRepository;
 import com.moonggeul.backend.global.utils.security.SecurityUtils;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Slice;
@@ -26,6 +30,7 @@ public class NovelServiceImpl implements NovelService {
 
 	private final NovelRepository novelRepository;
 	private final SecurityUtils securityUtils;
+	private final ParagraphRepository paragraphRepository;
 
 	//@Scheduled(cron = "0 0 0,4,8,12,16,20 * * *")
 	@Scheduled(cron = "0 0,30 * * * *")
@@ -87,7 +92,30 @@ public class NovelServiceImpl implements NovelService {
 				novel -> new NovelDetailResponse(novel.getNovelInfo()));
 	}
 
+	@Override
+	public NovelResponse getNovelDetail(Long novelId) {
+
+		Novel novel = findById(novelId);
+
+		List<Paragraph> paragraphs = paragraphRepository.findAdoptedParagraphs(novelId);
+
+		return getNovelResponse(novel,paragraphs);
+	}
+
+	@Override
+	public NovelResponse getCurrentNovel() {
+
+		Novel novel = novelRepository.findLatestNovel().orElseThrow(() -> NovelNotFoundException.EXCEPTION);
+		List<Paragraph> paragraphs = paragraphRepository.findAdoptedParagraphs(novel.getId());
+		return getNovelResponse(novel,paragraphs);
+	}
+
 	private Novel findById(Long novelId) {
 		return novelRepository.findById(novelId).orElseThrow(() -> NovelNotFoundException.EXCEPTION);
+	}
+	private NovelResponse getNovelResponse(Novel novel, List<Paragraph> paragraphs) {
+		return new NovelResponse(
+				novel.getNovelInfo(),
+				paragraphs);
 	}
 }

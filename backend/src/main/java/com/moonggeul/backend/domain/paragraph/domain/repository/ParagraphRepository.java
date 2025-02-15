@@ -43,5 +43,8 @@ public interface ParagraphRepository extends JpaRepository<Paragraph, Long> {
     List<Paragraph> findAdoptedParagraphsByNovelOrderByOldest(@Param("novelId") Long novelId);
 
     Slice<Paragraph> findByIsClosedFalse(Pageable pageable);
+
+    @Query("SELECT p FROM Paragraph p JOIN FETCH p.novel n WHERE p.isAdopted = true AND n.id = :novelId order by p.createdAt asc")
+    List<Paragraph> findAdoptedParagraphs(@Param("novelId") Long novelId);
 }
 

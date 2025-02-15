@@ -1,12 +1,12 @@
 package com.moonggeul.backend.domain.novel.presentation;
 
+import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelResponse;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Slice;
 import org.springframework.web.bind.annotation.*;
 
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelDetailResponse;
 import com.moonggeul.backend.domain.novel.service.NovelService;
-import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.global.utils.user.UserUtils;
 
 import lombok.RequiredArgsConstructor;
@@ -19,17 +19,17 @@ public class NovelController {
 	private final NovelService novelService;
 	private final UserUtils userUtils;
 
-	@GetMapping("/current")
-	public NovelDetailResponse getCurrentNovel() {
-		User user = userUtils.getUserFromSecurityContext();
-		return novelService.getCurrentNovel(user);
-	}
+//	@GetMapping("/current")
+//	public NovelDetailResponse getCurrentNovel() {
+//		User user = userUtils.getUserFromSecurityContext();
+//		return novelService.getCurrentNovel(user);
+//	}
 
-	@GetMapping("/{novelId}")
-	public NovelDetailResponse getNovel(@PathVariable Long novelId) {
-		User user = userUtils.getUserFromSecurityContext();
-		return novelService.getNovel(novelId, user);
-	}
+//	@GetMapping("/{novelId}")
+//	public NovelDetailResponse getNovel(@PathVariable Long novelId) {
+//		User user = userUtils.getUserFromSecurityContext();
+//		return novelService.getNovel(novelId, user);
+//	}
 
 	@GetMapping
 	public Slice<NovelDetailResponse> getNovels(
@@ -40,4 +40,16 @@ public class NovelController {
 		PageRequest pageRequest = PageRequest.of(page, size);
 		return novelService.findAllNovel(pageRequest, sort);
 	}
+
+	// 여기서부터
+	@GetMapping("/{novelId}")
+	public NovelResponse getNovelDetail(@PathVariable("novelId") Long novelId) {
+		return novelService.getNovelDetail(novelId);
+	}
+
+	@GetMapping("/current")
+	public NovelResponse getCurrentNovel() {
+		return novelService.getCurrentNovel();
+	}
+
 }
