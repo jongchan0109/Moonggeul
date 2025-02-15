@@ -65,6 +65,7 @@ public class Paragraph extends BaseEntity {
             .userProfileImgUrl(user.getProfileImgUrl())
             .isFinalized(isFinalized)
             .isClosed(isClosed)
+            .hostInfoVO(user.getUserInfo())
             .isAdopted(isAdopted)
             .likeCount(paragraphLikes.size())
             .createdAt(getCreatedAt())
