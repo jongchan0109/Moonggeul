@@ -7,12 +7,12 @@ import lombok.Getter;
 public class HostInfoDto {
 
     private final Long userId;
-    private final String nickname;
-    private final String profilePath;
+    private final String userNickname;
+    private final String profileImgUrl;
 
     public HostInfoDto(UserInfoVo userInfoVO) {
         userId = userInfoVO.getUserId();
-        nickname = userInfoVO.getNickname();
-        profilePath = userInfoVO.getProfileImgUrl();
+        userNickname = userInfoVO.getNickname();
+        profileImgUrl = userInfoVO.getProfileImgUrl();
     }
 }
