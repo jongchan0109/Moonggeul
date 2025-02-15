@@ -17,6 +17,8 @@ public class NovelDetailResponse {
 	private final Integer commentCount;
 
 	private final String category;
+	private final Double rating;
+	private final String title;
 
 	private final LocalDateTime createdAt;
 	private final LocalDateTime lastModifiedAt;
@@ -30,6 +32,9 @@ public class NovelDetailResponse {
 		this.commentCount = novelInfoVo.getCommentCount();
 
 		this.category = novelInfoVo.getCategory();
+		this.rating = novelInfoVo.getRating();
+		this.title = novelInfoVo.getTitle();
+
 		this.createdAt = novelInfoVo.getCreatedAt();
 		this.lastModifiedAt = novelInfoVo.getLastModifiedAt();
 	}

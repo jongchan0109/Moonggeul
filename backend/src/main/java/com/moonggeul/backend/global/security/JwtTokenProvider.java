@@ -89,7 +89,7 @@ public class JwtTokenProvider {
         } catch (ExpiredJwtException e) {
             throw ExpiredTokenException.EXCEPTION;
         } catch (Exception e) {
-            log.info("현재 토큰 : {}",token);
+            log.info("현재 토큰 : {}", token);
             throw InvalidTokenException.EXCEPTION;
         }
     }

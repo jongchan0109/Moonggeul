@@ -34,6 +34,8 @@ public class Novel extends BaseEntity {
 
     private String title;
 
+    private String imgUrl;
+
     @Lob
     private String content;
 
@@ -42,14 +44,18 @@ public class Novel extends BaseEntity {
 
     private String category;
 
+    private Double rating;
+
     private Boolean isEnd;
 
     @Builder
-    public Novel(String title, String content, String category) {
+    public Novel(String title, String content, String category, Double rating, Boolean isEnd,String imgUrl) {
         this.title = title;
         this.content = content;
         this.category = category;
-        this.isEnd = false;
+        this.isEnd = isEnd;
+        this.rating = rating;
+        this.imgUrl = imgUrl;
     }
 
     public NovelInfoVo getNovelInfo() {
@@ -59,6 +65,10 @@ public class Novel extends BaseEntity {
             .isEnd(isEnd)
             .category(category)
             .title(title)
+            .rating(rating)
+            .createdAt(getCreatedAt())
+            .lastModifiedAt(getLastModifiedAt())
+            .imgUrl(imgUrl)
             .build();
     }
 
