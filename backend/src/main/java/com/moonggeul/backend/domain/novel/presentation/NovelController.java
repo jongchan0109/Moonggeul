@@ -1,5 +1,6 @@
 package com.moonggeul.backend.domain.novel.presentation;
 
+import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelBriefResponse;
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelResponse;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Slice;
@@ -51,5 +52,16 @@ public class NovelController {
 	public NovelResponse getCurrentNovel() {
 		return novelService.getCurrentNovel();
 	}
+
+	@PostMapping("/{novelId}/like")
+	public NovelBriefResponse likeNovel(@PathVariable("novelId") Long novelId) {
+		return novelService.likeNovel(novelId);
+	}
+
+	@DeleteMapping("/{novelId}/like")
+	public NovelBriefResponse unlikeNovel(@PathVariable("novelId") Long novelId) {
+		return novelService.unlikeNovel(novelId);
+	}
+
 
 }
