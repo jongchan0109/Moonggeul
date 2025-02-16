@@ -4,9 +4,11 @@ import com.moonggeul.backend.domain.notification.domain.NotificationType;
 import com.moonggeul.backend.domain.notification.domain.TargetType;
 import com.moonggeul.backend.domain.shortessay.exception.ShortEssayNotLikedException;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayCommentResponse;
+import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayLikeDeleteNotification;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayLikeNotification;
 import com.moonggeul.backend.domain.user.domain.HostInfo;
 import com.moonggeul.backend.domain.user.domain.repository.UserRepository;
+import com.moonggeul.backend.global.aop.DeleteNotification;
 import com.moonggeul.backend.global.aop.Notify;
 import com.moonggeul.backend.global.exception.UserNotFoundException;
 import java.util.ArrayList;
@@ -154,13 +156,21 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 				user.getProfileImgUrl()), NotificationType.LIKE, TargetType.SHORT_ESSAY, shortEssay.getId());
 	}
 
+	@DeleteNotification
 	@Override
-	public void unlike(Long shortEssayId, User user) {
+	public ShortEssayLikeDeleteNotification unlike(Long shortEssayId, User user) {
 		ShortEssayLike shortEssayLike = shortEssayLikeRepository.findByUserIdAndShortEssayId(
 			user.getId(), shortEssayId).orElseThrow(() -> ShortEssayNotLikedException.EXCEPTION);
 		shortEssayLikeRepository.delete(shortEssayLike);
 		ShortEssay shortEssay = findById(shortEssayId);
 		shortEssay.deleteLike(shortEssayLike);
+
+		return ShortEssayLikeDeleteNotification
+			.builder()
+			.sender(new HostInfo(user.getUserInfo()))
+			.receiver(new HostInfo(shortEssay.getUser().getUserInfo()))
+			.targetId(shortEssay.getId())
+			.build();
 	}
 
 	@Override
