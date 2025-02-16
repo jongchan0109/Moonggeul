@@ -1,10 +1,13 @@
 package com.moonggeul.backend.domain.novel.presentation;
 
+import com.moonggeul.backend.domain.novel.presentation.dto.request.CreateNovelCommentRequest;
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelBriefResponse;
+import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelCommentInfoDto;
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelResponse;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Slice;
+import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.*;
 
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelDetailResponse;
@@ -64,5 +67,11 @@ public class NovelController {
 		return novelService.unlikeNovel(novelId);
 	}
 
+	@PostMapping("comment/{novelId}")
+	public void createNovelComment(
+			@PathVariable("novelId") Long novelId,
+			@RequestBody CreateNovelCommentRequest createEssayCommentRequest) {
 
+		novelService.createNovelComment(novelId, createEssayCommentRequest);
+	}
 }
