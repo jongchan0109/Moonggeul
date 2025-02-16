@@ -170,6 +170,18 @@ public class NovelServiceImpl implements NovelService {
 		novelCommentRepository.save(novelComment);
 	}
 
+	@Transactional
+	@Override
+	public void deleteNovelComment(Long commentId) {
+
+		Long currentUserId = securityUtils.getCurrentUserId();
+
+		NovelComment novelComment = queryNovelComment(commentId);
+
+		novelComment.validUserIsHost(currentUserId);
+
+		novelCommentRepository.delete(novelComment);
+	}
 
 	private boolean checkLike(Novel novel, Long currentUserId) {
 		User user = userUtils.getUserById(currentUserId);
