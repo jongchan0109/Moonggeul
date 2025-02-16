@@ -1,6 +1,8 @@
 package com.moonggeul.backend.domain.user.service;
 
+import com.moonggeul.backend.domain.notification.domain.NotificationType;
 import com.moonggeul.backend.domain.user.domain.Follow;
+import com.moonggeul.backend.domain.user.domain.HostInfo;
 import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.domain.user.domain.repository.FollowRepository;
 import com.moonggeul.backend.domain.user.domain.repository.UserRepository;
@@ -10,7 +12,9 @@ import com.moonggeul.backend.domain.user.exception.DuplicatedNicknameException;
 import com.moonggeul.backend.domain.user.exception.NotFollowingException;
 import com.moonggeul.backend.domain.user.presentation.dto.request.UpdateUserRequest;
 import com.moonggeul.backend.domain.user.presentation.dto.response.UserDetailResponse;
+import com.moonggeul.backend.domain.user.presentation.dto.response.UserFollowNotification;
 import com.moonggeul.backend.domain.user.presentation.dto.response.UserSimpleResponse;
+import com.moonggeul.backend.global.aop.Notify;
 import com.moonggeul.backend.global.exception.UserNotFoundException;
 
 import lombok.RequiredArgsConstructor;
@@ -66,9 +70,10 @@ public class UserServiceImpl implements UserService {
 		return all.map(u -> new UserSimpleResponse(u.getUserInfo()));
 	}
 
+	@Notify
 	@Transactional
 	@Override
-	public void follow(Long toId, User user) {
+	public UserFollowNotification follow(Long toId, User user) {
 		if (user.getId().equals(toId)) {
 			throw CannotFollowSelfException.EXCEPTION;
 		}
@@ -84,6 +89,10 @@ public class UserServiceImpl implements UserService {
 		followRepository.save(follow);
 		user.addFollowingList(follow);
 		toUser.addFollowerList(follow);
+
+		return new UserFollowNotification(new HostInfo(toUser.getId(), toUser.getNickname(), toUser.getProfileImgUrl()),
+			new HostInfo(user.getId(), user.getNickname(), user.getProfileImgUrl()), NotificationType.FOLLOW, null, user.getId());
+
 	}
 
 	@Transactional

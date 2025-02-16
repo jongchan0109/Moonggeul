@@ -3,6 +3,7 @@ package com.moonggeul.backend.domain.user.service;
 import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.domain.user.presentation.dto.request.UpdateUserRequest;
 import com.moonggeul.backend.domain.user.presentation.dto.response.UserDetailResponse;
+import com.moonggeul.backend.domain.user.presentation.dto.response.UserFollowNotification;
 import com.moonggeul.backend.domain.user.presentation.dto.response.UserSimpleResponse;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
@@ -14,7 +15,7 @@ public interface UserService {
 
     Slice<UserSimpleResponse> findAll(String nickname, Pageable pageable, User user);
 
-	void follow(Long userId, User user);
+	UserFollowNotification follow(Long userId, User user);
 
 	void unfollow(Long userId, User user);
 
