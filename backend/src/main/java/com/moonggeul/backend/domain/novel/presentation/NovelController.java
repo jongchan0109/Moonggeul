@@ -1,10 +1,13 @@
 package com.moonggeul.backend.domain.novel.presentation;
 
+import com.moonggeul.backend.domain.novel.presentation.dto.request.CreateNovelCommentRequest;
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelBriefResponse;
+import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelCommentInfoDto;
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelResponse;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Slice;
+import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.*;
 
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelDetailResponse;
@@ -62,6 +65,28 @@ public class NovelController {
 	@DeleteMapping("/{novelId}/like")
 	public NovelBriefResponse unlikeNovel(@PathVariable("novelId") Long novelId) {
 		return novelService.unlikeNovel(novelId);
+	}
+
+	@PostMapping("comment/{novelId}")
+	public void createNovelComment(
+			@PathVariable("novelId") Long novelId,
+			@RequestBody CreateNovelCommentRequest createEssayCommentRequest) {
+
+		novelService.createNovelComment(novelId, createEssayCommentRequest);
+	}
+
+	@DeleteMapping("comment/{commentId}")
+	public void deleteNovelComment(@PathVariable("commentId") Long commentId) {
+		novelService.deleteNovelComment(commentId);
+	}
+
+	@GetMapping("comment/{novelId}")
+	public Slice<NovelCommentInfoDto> getNovelComment(
+			@RequestParam(value = "page", defaultValue = "0") Integer page,
+			@RequestParam(value = "size", defaultValue = "10") Integer size) {
+
+		PageRequest pageRequest = PageRequest.of(page,size, Sort.Direction.DESC,"createdAt");
+		return novelService.findAllNovelComment(pageRequest);
 	}
 
 
