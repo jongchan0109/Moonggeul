@@ -10,7 +10,7 @@ public enum TargetType {
     SHORT_ESSAY("단필", "short-essays"),
     ESSAY("장필", "essays"),
     NOVEL("연필", "novels"),
-    PARAGRAPH("문맥", "paragraphs");
+    PARAGRAPH("문단", "paragraphs");
 
     private final String value;
     private final String url;
