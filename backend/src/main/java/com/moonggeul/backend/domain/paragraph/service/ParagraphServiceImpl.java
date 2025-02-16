@@ -1,5 +1,11 @@
 package com.moonggeul.backend.domain.paragraph.service;
 
+import com.moonggeul.backend.domain.notification.domain.NotificationType;
+import com.moonggeul.backend.domain.notification.domain.TargetType;
+import com.moonggeul.backend.domain.paragraph.presentation.dto.response.ParagraphLikeNotification;
+import com.moonggeul.backend.domain.user.domain.HostInfo;
+import com.moonggeul.backend.global.aop.Notify;
+import com.moonggeul.backend.global.utils.user.UserUtils;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -37,6 +43,7 @@ public class ParagraphServiceImpl implements ParagraphService {
     private final ParagraphRepository paragraphRepository;
     private final NovelRepository novelRepository;
     private final ParagraphLikeRepository paragraphLikeRepository;
+    private final UserUtils userUtils;
 
     @Override
     public ParagraphDetailResponse startParagraph(Long novelId, User user) {
@@ -46,7 +53,7 @@ public class ParagraphServiceImpl implements ParagraphService {
         if (novel.getIsEnd()) {
             throw NovelIsEndException.EXCEPTION;
         }
-
+        user = userUtils.getUserById(user.getId());
         Paragraph paragraph = Paragraph.builder()
             .user(user)
             .novel(novel)
@@ -76,8 +83,9 @@ public class ParagraphServiceImpl implements ParagraphService {
         return createResponse(paragraph, user);
     }
 
+    @Notify
     @Override
-    public void like(Long paragraphId, User user) {
+    public ParagraphLikeNotification like(Long paragraphId, User user) {
         Paragraph paragraph = findById(paragraphId);
 
         if (paragraphLikeRepository.existsByParagraphAndUser(paragraph, user)) {
@@ -87,6 +95,13 @@ public class ParagraphServiceImpl implements ParagraphService {
         ParagraphLike paragraphLike = new ParagraphLike(paragraph, user);
         paragraphLikeRepository.save(paragraphLike);
         paragraph.addLike(paragraphLike);
+
+
+        User toUser = paragraph.getUser();
+
+        return new ParagraphLikeNotification(new HostInfo(toUser.getId(), toUser.getNickname(), toUser.getProfileImgUrl()),
+            new HostInfo(user.getId(), user.getNickname(),
+                user.getProfileImgUrl()), NotificationType.LIKE, TargetType.PARAGRAPH, paragraph.getId());
     }
 
     @Override

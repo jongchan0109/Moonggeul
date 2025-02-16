@@ -1,5 +1,6 @@
 package com.moonggeul.backend.domain.paragraph.service;
 
+import com.moonggeul.backend.domain.paragraph.presentation.dto.response.ParagraphLikeNotification;
 import java.util.List;
 
 import org.springframework.data.domain.Pageable;
@@ -16,7 +17,7 @@ public interface ParagraphService {
 
     ParagraphDetailResponse writeParagraph(Long paragraphId, ParagraphWriteRequest paragraphWriteRequest, User user);
 
-    void like(Long paragraphId, User user);
+    ParagraphLikeNotification like(Long paragraphId, User user);
 
     void unlike(Long paragraphId, User user);
 
