@@ -11,8 +11,13 @@ import com.moonggeul.backend.domain.essay.presentation.dto.request.CreateEssayCo
 import com.moonggeul.backend.domain.essay.presentation.dto.request.CreateEssayRequest;
 import com.moonggeul.backend.domain.essay.presentation.dto.request.UpdateEssayRequest;
 import com.moonggeul.backend.domain.essay.presentation.dto.response.EssayCommentInfoDto;
+import com.moonggeul.backend.domain.essay.presentation.dto.response.EssayLikeNotification;
 import com.moonggeul.backend.domain.essay.presentation.dto.response.EssayResponse;
+import com.moonggeul.backend.domain.notification.domain.NotificationType;
+import com.moonggeul.backend.domain.notification.domain.TargetType;
+import com.moonggeul.backend.domain.user.domain.HostInfo;
 import com.moonggeul.backend.domain.user.domain.User;
+import com.moonggeul.backend.global.aop.Notify;
 import com.moonggeul.backend.global.utils.security.SecurityUtils;
 import com.moonggeul.backend.global.utils.user.UserUtils;
 import lombok.RequiredArgsConstructor;
@@ -163,8 +168,9 @@ public class EssayService {
         return essays.map(essay -> getEssayResponse(essay,currentUserId));
     }
 
+    @Notify
     @Transactional
-    public EssayResponse likeEssay(Long essayId) {
+    public EssayLikeNotification likeEssay(Long essayId) {
         User user = userUtils.getUserFromSecurityContext();
 
         Essay essay = queryEssay(essayId);
@@ -179,7 +185,12 @@ public class EssayService {
 
         essayLikeRepository.save(essayLike);
 
-        return getEssayResponse(essay, user.getId());
+        User toUser = essay.getUser();
+
+        return new EssayLikeNotification(new HostInfo(toUser.getId(), toUser.getNickname(), toUser.getProfileImgUrl()),
+            new HostInfo(user.getId(), user.getNickname(),
+                user.getProfileImgUrl()), NotificationType.LIKE, TargetType.ESSAY, essay.getId());
+
     }
 
     @Transactional
