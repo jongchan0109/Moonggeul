@@ -5,6 +5,7 @@ import com.moonggeul.backend.domain.user.presentation.dto.request.UpdateUserRequ
 import com.moonggeul.backend.domain.user.presentation.dto.response.UserDetailResponse;
 import com.moonggeul.backend.domain.user.presentation.dto.response.UserFollowNotification;
 import com.moonggeul.backend.domain.user.presentation.dto.response.UserSimpleResponse;
+import com.moonggeul.backend.domain.user.presentation.dto.response.UserUnfollowDeleteNotification;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
 
@@ -17,7 +18,7 @@ public interface UserService {
 
 	UserFollowNotification follow(Long userId, User user);
 
-	void unfollow(Long userId, User user);
+	UserUnfollowDeleteNotification unfollow(Long userId, User user);
 
 	Slice<UserSimpleResponse> getFollowings(String nickname, Pageable pageable, Long userId);
 

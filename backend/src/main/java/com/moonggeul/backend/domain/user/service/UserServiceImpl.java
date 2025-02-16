@@ -14,6 +14,8 @@ import com.moonggeul.backend.domain.user.presentation.dto.request.UpdateUserRequ
 import com.moonggeul.backend.domain.user.presentation.dto.response.UserDetailResponse;
 import com.moonggeul.backend.domain.user.presentation.dto.response.UserFollowNotification;
 import com.moonggeul.backend.domain.user.presentation.dto.response.UserSimpleResponse;
+import com.moonggeul.backend.domain.user.presentation.dto.response.UserUnfollowDeleteNotification;
+import com.moonggeul.backend.global.aop.DeleteNotification;
 import com.moonggeul.backend.global.aop.Notify;
 import com.moonggeul.backend.global.exception.UserNotFoundException;
 
@@ -95,9 +97,10 @@ public class UserServiceImpl implements UserService {
 
 	}
 
+	@DeleteNotification
 	@Transactional
 	@Override
-	public void unfollow(Long toId, User user) {
+	public UserUnfollowDeleteNotification unfollow(Long toId, User user) {
 		if (user.getId().equals(toId)) {
 			throw CannotFollowSelfException.EXCEPTION;
 		}
@@ -110,6 +113,12 @@ public class UserServiceImpl implements UserService {
 
 		user.removeFollowing(follow);
 		toUser.removeFollower(follow);
+
+		return UserUnfollowDeleteNotification.builder()
+			.receiver(new HostInfo(toUser.getUserInfo()))
+			.sender(new HostInfo(user.getUserInfo()))
+			.targetId(follow.getId())
+			.build();
 	}
 
 	@Transactional(readOnly = true)
