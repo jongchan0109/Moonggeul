@@ -38,4 +38,14 @@ public class NovelComment extends BaseEntity {
         this.content = content;
     }
 
+
+    public NovelCommentInfoVo getNovelCommentInfoVo() {
+        return NovelCommentInfoVo.builder()
+                .novelCommentId(id)
+                .content(content)
+                .hostInfoVO(user.getUserInfo())
+                .build();
+    }
+
+
 }
