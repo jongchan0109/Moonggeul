@@ -4,6 +4,14 @@ import "../styles/Navbar.css";
 import ExpandableSearch from "./ExpandableSearch"; // 검색 창 컴포넌트 가져오기
 
 const Navbar: React.FC = () => {
+  const handleProfileClick = () => {
+    // 현재 경로가 로그인 페이지가 아닌 경우에만 저장
+    if (window.location.pathname !== "/login") {
+      localStorage.setItem("lastVisitedPage", window.location.pathname);
+    }
+    if (!localStorage.getItem("access_token")) window.location.href = "/login";
+    else {
+      localStorage.setItem("access_token", "");
   const navigate = useNavigate();
 
   // 검색어 입력 후 Enter 시 호출되는 함수
@@ -42,6 +50,12 @@ const Navbar: React.FC = () => {
           <button className="icon-button" aria-label="알림 확인">
             🔔
           </button>
+          <button
+            className="icon-button"
+            aria-label="프로필"
+            onClick={handleProfileClick}
+          >
+            <a href="/login">🧑</a>
           <button className="icon-button" aria-label="프로필">
             <Link to="/login">🧑</Link>
           </button>
