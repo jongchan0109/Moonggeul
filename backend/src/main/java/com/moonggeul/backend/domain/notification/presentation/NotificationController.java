@@ -11,6 +11,7 @@ import org.springframework.data.domain.Slice;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -42,6 +43,12 @@ public class NotificationController {
     public NotificationSizeResponse getSize() {
         User user = userUtils.getUserFromSecurityContext();
         return notificationService.getNotificationSize(user);
+    }
+
+    @GetMapping("/{notificationId}")
+    public void readNotification(@PathVariable Long notificationId) {
+        User user = userUtils.getUserFromSecurityContext();
+        notificationService.readNotification(notificationId, user);
     }
 
 }
