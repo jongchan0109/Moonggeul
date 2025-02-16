@@ -21,4 +21,7 @@ public interface NotificationService {
     NotificationSizeResponse getNotificationSize(User user);
 
     void readNotification(Long notificationId, User user);
+
+    void deleteNotification(Long senderId, Long receiverId, TargetType targetType, Long targetId);
+
 }

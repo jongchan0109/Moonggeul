@@ -16,6 +16,7 @@ import com.moonggeul.backend.domain.user.domain.repository.UserRepository;
 import com.moonggeul.backend.global.exception.UserNotFoundException;
 import java.io.IOException;
 import java.util.Map;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
@@ -94,6 +95,21 @@ public class NotificationServiceImpl implements NotificationService {
         }
 
         notification.read();
+    }
+
+    @Override
+    public void deleteNotification(Long senderId, Long receiverId, TargetType targetType,
+        Long targetId) {
+
+        Optional<Notification> notificationOpt = notificationRepository.findNotification(
+            senderId, receiverId, targetType, targetId);
+
+        if (notificationOpt.isEmpty()) {
+            return;
+        }
+
+        Notification notification = notificationOpt.get();
+        notificationRepository.delete(notification);
     }
 
     private Notification createNotification(User receiver, User sender, NotificationType notificationType,

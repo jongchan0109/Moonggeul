@@ -1,6 +1,7 @@
 package com.moonggeul.backend.domain.paragraph.service;
 
 import com.moonggeul.backend.domain.paragraph.presentation.dto.response.ParagraphLikeNotification;
+import com.moonggeul.backend.domain.paragraph.presentation.dto.response.ParagraphUnlikeDeleteNotification;
 import java.util.List;
 
 import org.springframework.data.domain.Pageable;
@@ -19,7 +20,7 @@ public interface ParagraphService {
 
     ParagraphLikeNotification like(Long paragraphId, User user);
 
-    void unlike(Long paragraphId, User user);
+    ParagraphUnlikeDeleteNotification unlike(Long paragraphId, User user);
 
     List<ParagraphDetailResponse> getNovelParagraphs(Long novelId, User user);
 

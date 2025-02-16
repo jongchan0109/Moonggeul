@@ -3,7 +3,9 @@ package com.moonggeul.backend.domain.paragraph.service;
 import com.moonggeul.backend.domain.notification.domain.NotificationType;
 import com.moonggeul.backend.domain.notification.domain.TargetType;
 import com.moonggeul.backend.domain.paragraph.presentation.dto.response.ParagraphLikeNotification;
+import com.moonggeul.backend.domain.paragraph.presentation.dto.response.ParagraphUnlikeDeleteNotification;
 import com.moonggeul.backend.domain.user.domain.HostInfo;
+import com.moonggeul.backend.global.aop.DeleteNotification;
 import com.moonggeul.backend.global.aop.Notify;
 import com.moonggeul.backend.global.utils.user.UserUtils;
 import java.util.ArrayList;
@@ -96,16 +98,18 @@ public class ParagraphServiceImpl implements ParagraphService {
         paragraphLikeRepository.save(paragraphLike);
         paragraph.addLike(paragraphLike);
 
-
         User toUser = paragraph.getUser();
 
-        return new ParagraphLikeNotification(new HostInfo(toUser.getId(), toUser.getNickname(), toUser.getProfileImgUrl()),
+        return new ParagraphLikeNotification(
+            new HostInfo(toUser.getId(), toUser.getNickname(), toUser.getProfileImgUrl()),
             new HostInfo(user.getId(), user.getNickname(),
-                user.getProfileImgUrl()), NotificationType.LIKE, TargetType.PARAGRAPH, paragraph.getId());
+                user.getProfileImgUrl()), NotificationType.LIKE, TargetType.PARAGRAPH,
+            paragraph.getId());
     }
 
+    @DeleteNotification
     @Override
-    public void unlike(Long paragraphId, User user) {
+    public ParagraphUnlikeDeleteNotification unlike(Long paragraphId, User user) {
         Paragraph paragraph = findById(paragraphId);
 
         ParagraphLike paragraphLike = paragraphLikeRepository.findByParagraphAndUser(paragraph, user)
@@ -113,11 +117,19 @@ public class ParagraphServiceImpl implements ParagraphService {
 
         paragraphLikeRepository.delete(paragraphLike);
         paragraph.deleteLike(paragraphLike);
+
+        return ParagraphUnlikeDeleteNotification.builder()
+            .sender(new HostInfo(user.getUserInfo()))
+            .receiver(new HostInfo(paragraph.getUser().getUserInfo()))
+            .targetId(paragraphId)
+            .build();
+
     }
 
     @Override
     public List<ParagraphDetailResponse> getNovelParagraphs(Long novelId, User user) {
-        Novel novel = novelRepository.findById(novelId).orElseThrow(() -> NovelNotFoundException.EXCEPTION);
+        Novel novel = novelRepository.findById(novelId)
+            .orElseThrow(() -> NovelNotFoundException.EXCEPTION);
         List<Paragraph> paragraphs = paragraphRepository.findAdoptedParagraphsByNovelOrderByOldest(
             novel.getId());
         List<ParagraphDetailResponse> responses = new ArrayList<>();

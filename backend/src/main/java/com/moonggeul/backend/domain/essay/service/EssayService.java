@@ -13,10 +13,12 @@ import com.moonggeul.backend.domain.essay.presentation.dto.request.UpdateEssayRe
 import com.moonggeul.backend.domain.essay.presentation.dto.response.EssayCommentInfoDto;
 import com.moonggeul.backend.domain.essay.presentation.dto.response.EssayLikeNotification;
 import com.moonggeul.backend.domain.essay.presentation.dto.response.EssayResponse;
+import com.moonggeul.backend.domain.essay.presentation.dto.response.EssayUnlikeDeleteNotification;
 import com.moonggeul.backend.domain.notification.domain.NotificationType;
 import com.moonggeul.backend.domain.notification.domain.TargetType;
 import com.moonggeul.backend.domain.user.domain.HostInfo;
 import com.moonggeul.backend.domain.user.domain.User;
+import com.moonggeul.backend.global.aop.DeleteNotification;
 import com.moonggeul.backend.global.aop.Notify;
 import com.moonggeul.backend.global.utils.security.SecurityUtils;
 import com.moonggeul.backend.global.utils.user.UserUtils;
@@ -193,8 +195,9 @@ public class EssayService {
 
     }
 
+    @DeleteNotification
     @Transactional
-    public EssayResponse unlikeEssay(Long essayId) {
+    public EssayUnlikeDeleteNotification unlikeEssay(Long essayId) {
         User user = userUtils.getUserFromSecurityContext();
         Essay essay = queryEssay(essayId);
 
@@ -206,7 +209,11 @@ public class EssayService {
 
         essayLikeRepository.deleteByEssayAndUser(essay, user);
 
-        return getEssayResponse(essay, user.getId());
+        return EssayUnlikeDeleteNotification.builder()
+            .sender(new HostInfo(user.getUserInfo()))
+            .receiver(new HostInfo(essay.getUser().getUserInfo()))
+            .targetId(essayId)
+            .build();
     }
 
     @Transactional
