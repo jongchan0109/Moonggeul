@@ -1,4 +1,5 @@
 import React from "react";
+import { Link, useNavigate } from "react-router-dom";
 import "../styles/Navbar.css";
 import ExpandableSearch from "./ExpandableSearch"; // 검색 창 컴포넌트 가져오기
 
@@ -11,6 +12,12 @@ const Navbar: React.FC = () => {
     if (!localStorage.getItem("access_token")) window.location.href = "/login";
     else {
       localStorage.setItem("access_token", "");
+  const navigate = useNavigate();
+
+  // 검색어 입력 후 Enter 시 호출되는 함수
+  const handleSearch = (nickname: string) => {
+    if (nickname.trim()) {
+      navigate(`/search?nickname=${encodeURIComponent(nickname)}`);
     }
   };
 
@@ -23,20 +30,20 @@ const Navbar: React.FC = () => {
       <nav className="navbar">
         {/* 왼쪽: 로고와 메뉴 */}
         <div className="navbar-left">
-          <a href="/" aria-label="뭉글 메인 페이지로 이동">
+          <Link to="/" aria-label="뭉글 메인 페이지로 이동">
             <div className="navbar-logo"></div>
-          </a>
+          </Link>
           <div className="navbar-links">
-            <a href="/short-essay">단필</a>
-            <a href="/long-essay">장필</a>
-            <a href="/novel">연필</a>
-            <a href="/mypage">마이페이지</a>
+            <Link to="/short-essay">단필</Link>
+            <Link to="/long-essay">장필</Link>
+            <Link to="/novel">연필</Link>
+            <Link to="/mypage">마이페이지</Link>
           </div>
         </div>
 
         {/* 오른쪽: 검색 및 아이콘 */}
         <div className="navbar-right">
-          <ExpandableSearch />
+          <ExpandableSearch onSearch={handleSearch} />
           <button className="icon-button" aria-label="다크 모드">
             🌙
           </button>
@@ -49,6 +56,8 @@ const Navbar: React.FC = () => {
             onClick={handleProfileClick}
           >
             <a href="/login">🧑</a>
+          <button className="icon-button" aria-label="프로필">
+            <Link to="/login">🧑</Link>
           </button>
         </div>
       </nav>
