@@ -78,4 +78,8 @@ public class Novel extends BaseEntity {
     public int getLikeNum() {
         return novelLikes.size();
     }
+
+    public int getCommentNum() {
+        return novelComments.size();
+    }
 }

@@ -227,12 +227,11 @@ public class NovelServiceImpl implements NovelService {
 				.build();
 	}
 
-	// TODO: 2/15/25 연필에 대한 댓글 기능 추가시 수정 예정 (댓글 필요 여부 미정)
 	private NovelBriefResponse getNovelBriefResponse(Novel novel, Long currentUserId) {
 		return new NovelBriefResponse(
 				novel.getNovelInfo(),
 				novel.getLikeNum(),
-				12,
+				novel.getCommentNum(),
 				checkLike(novel,currentUserId));
 	}
 
