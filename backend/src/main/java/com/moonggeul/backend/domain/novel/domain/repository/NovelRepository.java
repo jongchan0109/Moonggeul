@@ -1,5 +1,6 @@
 package com.moonggeul.backend.domain.novel.domain.repository;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.domain.Page;
@@ -8,6 +9,7 @@ import org.springframework.data.domain.Slice;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import com.moonggeul.backend.domain.novel.domain.Novel;
+import org.springframework.data.repository.query.Param;
 
 public interface NovelRepository extends JpaRepository<Novel, Long> {
 	Page<Novel> findByIsEndTrueOrderByLastModifiedAtDesc(Pageable pageable);
@@ -19,5 +21,8 @@ public interface NovelRepository extends JpaRepository<Novel, Long> {
 			"WHERE n.isEnd = true " +
 			"ORDER BY SIZE(n.novelLikes) DESC, n.lastModifiedAt DESC")
 	Page<Novel> findAllSortedByLikes(Pageable pageable);
+
+	@Query("SELECT n FROM Novel n WHERE n.id IN :novelIds ORDER BY n.createdAt DESC")
+	Page<Novel> findNovelsByIds(@Param("novelIds") List<Long> novelIds, Pageable pageable);
 
 }
