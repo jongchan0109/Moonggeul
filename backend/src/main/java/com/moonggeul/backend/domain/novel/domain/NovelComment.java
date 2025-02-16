@@ -47,5 +47,14 @@ public class NovelComment extends BaseEntity {
                 .build();
     }
 
+    public void validUserIsHost(Long id) {
+        if (!checkUserIsHost(id)) {
+            throw NotNovelCommentHostException.EXCEPTION;
+        }
+    }
+
+    public boolean checkUserIsHost(Long id) {
+        return user.getId().equals(id);
+    }
 
 }
