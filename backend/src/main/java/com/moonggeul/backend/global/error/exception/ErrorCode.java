@@ -28,6 +28,7 @@ public enum ErrorCode {
     PARAGRAPH_ALREADY_LIKED(400, "문단에 이미 좋아요를 눌렀습니다."),
     PARAGRAPH_NOT_LIKED(400, "문단에 좋아요를 누르지 않았습니다."),
     NOVEL_IS_END(400, "연필 작성 시간이 완료되었습니다."),
+    NOTIFICATION_NOT_OWNER(400, "사용자의 알림이 아닙니다."),
 
     /* 401 UNAUTHORIZED : 인증되지 않은 사용자 */
     INVALID_TOKEN(401, "토큰이 유효하지 않습니다."),

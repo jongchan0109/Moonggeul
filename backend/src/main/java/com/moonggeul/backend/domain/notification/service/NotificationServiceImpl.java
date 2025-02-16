@@ -7,6 +7,7 @@ import com.moonggeul.backend.domain.notification.domain.NotificationType;
 import com.moonggeul.backend.domain.notification.domain.TargetType;
 import com.moonggeul.backend.domain.notification.domain.repository.EmitterRepository;
 import com.moonggeul.backend.domain.notification.domain.repository.NotificationRepository;
+import com.moonggeul.backend.domain.notification.exception.NotificationNotOwnerException;
 import com.moonggeul.backend.domain.notification.presentation.dto.NotificationDetailResponse;
 import com.moonggeul.backend.domain.notification.presentation.dto.NotificationSizeResponse;
 import com.moonggeul.backend.domain.user.domain.HostInfo;
@@ -87,6 +88,11 @@ public class NotificationServiceImpl implements NotificationService {
     @Override
     public void readNotification(Long notificationId, User user) {
         Notification notification = notificationRepository.findById(notificationId).orElseThrow(RuntimeException::new);
+
+        if (!notification.getReceiver().getId().equals(user.getId())) {
+            throw NotificationNotOwnerException.EXCEPTION;
+        }
+
         notification.read();
     }
 
