@@ -79,4 +79,15 @@ public class NovelController {
 	public void deleteNovelComment(@PathVariable("commentId") Long commentId) {
 		novelService.deleteNovelComment(commentId);
 	}
+
+	@GetMapping("comment/{novelId}")
+	public Slice<NovelCommentInfoDto> getNovelComment(
+			@RequestParam(value = "page", defaultValue = "0") Integer page,
+			@RequestParam(value = "size", defaultValue = "10") Integer size) {
+
+		PageRequest pageRequest = PageRequest.of(page,size, Sort.Direction.DESC,"createdAt");
+		return novelService.findAllNovelComment(pageRequest);
+	}
+
+
 }
