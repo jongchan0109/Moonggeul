@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.moonggeul.backend.domain.paragraph.domain.Paragraph;
 
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -46,5 +47,9 @@ public interface ParagraphRepository extends JpaRepository<Paragraph, Long> {
 
     @Query("SELECT p FROM Paragraph p JOIN FETCH p.novel n WHERE p.isAdopted = true AND n.id = :novelId order by p.createdAt asc")
     List<Paragraph> findAdoptedParagraphs(@Param("novelId") Long novelId);
+
+    @Query("SELECT distinct p.novel.id FROM Paragraph p " +
+            "WHERE p.isAdopted = true AND p.user.id = :userId")
+    Page<Long> findMyAdoptedNovelIds(@Param("userId") Long userId, Pageable pageable);
 }
 

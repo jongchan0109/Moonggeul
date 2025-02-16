@@ -75,6 +75,15 @@ public class NovelController {
 		novelService.createNovelComment(novelId, createEssayCommentRequest);
 	}
 
+	@GetMapping("/my")
+	public Page<NovelDetailResponse> getAdoptedNovels(
+			@RequestParam(value = "page", defaultValue = "0") Integer page,
+			@RequestParam(value = "size", defaultValue = "10") Integer size) {
+
+		PageRequest pageRequest = PageRequest.of(page, size);
+		return novelService.findMyAdoptedNovel(pageRequest);
+	}
+
 	@DeleteMapping("comment/{commentId}")
 	public void deleteNovelComment(@PathVariable("commentId") Long commentId) {
 		novelService.deleteNovelComment(commentId);

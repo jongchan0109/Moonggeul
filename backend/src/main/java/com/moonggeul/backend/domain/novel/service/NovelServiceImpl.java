@@ -107,6 +107,18 @@ public class NovelServiceImpl implements NovelService {
 	}
 
 	@Override
+	public Page<NovelDetailResponse> findMyAdoptedNovel(PageRequest pageRequest) {
+
+		Long currentUserId = securityUtils.getCurrentUserId();
+
+		Page<Long> novelIdPage = paragraphRepository.findMyAdoptedNovelIds(currentUserId, pageRequest);
+
+		Page<Novel> pageNovel = novelRepository.findNovelsByIds(novelIdPage.getContent(), pageRequest);
+
+		return pageNovel.map(novel -> new NovelDetailResponse(novel.getNovelInfo()));
+	}
+
+	@Override
 	public NovelResponse getNovelDetail(Long novelId) {
 
 		Novel novel = findById(novelId);

@@ -41,6 +41,7 @@ public class JwtTokenFilter extends OncePerRequestFilter {
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
         String path = request.getRequestURI();
+        String method = request.getMethod();
 
         List<String> excludePaths = Arrays.asList(
                 "/api/v1/credentials/test-login",
@@ -55,9 +56,14 @@ public class JwtTokenFilter extends OncePerRequestFilter {
                 "/api/v1/credentials/refresh",
                 "/actuator/health",
                 "/actuator/info",
-                "/actuator/prometheus",
-                "/api/v1/essays"
+                "/actuator/prometheus"
+
         );
+
+        // ✅ 특정 URL이 GET 요청일 때만 필터 제외
+        if (path.startsWith("/api/v1/essays") && "GET".equalsIgnoreCase(method)) {
+            return true; // GET 요청이면 필터 제외
+        }
 
         return excludePaths.stream().anyMatch(path::startsWith); // ✅ 제외할 URL이면 필터 실행 안 함
     }
