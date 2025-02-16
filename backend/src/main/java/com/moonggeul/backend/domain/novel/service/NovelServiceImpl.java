@@ -183,6 +183,18 @@ public class NovelServiceImpl implements NovelService {
 		novelCommentRepository.delete(novelComment);
 	}
 
+	@Transactional
+	@Override
+	public Slice<NovelCommentInfoDto> findAllNovelComment(PageRequest pageRequest) {
+
+		Long currentUserId = securityUtils.getCurrentUserId();
+
+		Slice<NovelComment> sliceNovelComments = novelCommentRepository.findSliceByOrderByCreatedAtDesc(pageRequest);
+
+		return sliceNovelComments.map(novelComment ->
+				new NovelCommentInfoDto(novelComment.getNovelCommentInfoVo(),novelComment.checkUserIsHost(currentUserId)));
+	}
+
 	private boolean checkLike(Novel novel, Long currentUserId) {
 		User user = userUtils.getUserById(currentUserId);
 		return novelLikeRepository.existsByNovelAndUser(novel,user);
