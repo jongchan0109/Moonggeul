@@ -8,6 +8,7 @@ import com.moonggeul.backend.domain.notification.domain.TargetType;
 import com.moonggeul.backend.domain.notification.domain.repository.EmitterRepository;
 import com.moonggeul.backend.domain.notification.domain.repository.NotificationRepository;
 import com.moonggeul.backend.domain.notification.presentation.dto.NotificationDetailResponse;
+import com.moonggeul.backend.domain.notification.presentation.dto.NotificationSizeResponse;
 import com.moonggeul.backend.domain.user.domain.HostInfo;
 import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.domain.user.domain.repository.UserRepository;
@@ -75,6 +76,12 @@ public class NotificationServiceImpl implements NotificationService {
         Slice<Notification> notifications = notificationRepository.findByReceiver(user, pageable);
         return notifications.map(notification ->
             new NotificationDetailResponse(notification.getNotificationInfo()));
+    }
+
+    @Override
+    public NotificationSizeResponse getNotificationSize(User user) {
+        long count = notificationRepository.countByReceiverAndIsRaed(user, false);
+        return new NotificationSizeResponse(count);
     }
 
     private Notification createNotification(User receiver, User sender, NotificationType notificationType,

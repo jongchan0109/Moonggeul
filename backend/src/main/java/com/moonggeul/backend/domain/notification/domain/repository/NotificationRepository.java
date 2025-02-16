@@ -9,4 +9,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface NotificationRepository extends JpaRepository<Notification, Long> {
 
     Slice<Notification> findByReceiver(User user, Pageable pageable);
+
+    long countByReceiverAndIsRaed(User receiver, Boolean isRead);
 }
