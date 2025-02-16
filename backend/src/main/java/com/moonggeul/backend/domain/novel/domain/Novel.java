@@ -37,6 +37,9 @@ public class Novel extends BaseEntity {
     @OneToMany(mappedBy = "novel",cascade = CascadeType.ALL)
     private List<NovelLike> novelLikes = new ArrayList<>();
 
+    @OneToMany(mappedBy = "novel",cascade = CascadeType.ALL)
+    private List<NovelComment> novelComments = new ArrayList<>();
+
     private String category;
 
     private Double rating;
