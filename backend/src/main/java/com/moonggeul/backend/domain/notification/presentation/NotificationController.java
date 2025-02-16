@@ -1,6 +1,7 @@
 package com.moonggeul.backend.domain.notification.presentation;
 
 import com.moonggeul.backend.domain.notification.presentation.dto.NotificationDetailResponse;
+import com.moonggeul.backend.domain.notification.presentation.dto.NotificationSizeResponse;
 import com.moonggeul.backend.domain.notification.service.NotificationService;
 import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.global.utils.user.UserUtils;
@@ -35,6 +36,12 @@ public class NotificationController {
         @PageableDefault(sort = "id", direction = Sort.Direction.DESC) Pageable pageable) {
         User user = userUtils.getUserFromSecurityContext();
         return notificationService.getUsersNotifications(user, pageable);
+    }
+
+    @GetMapping("/size")
+    public NotificationSizeResponse getSize() {
+        User user = userUtils.getUserFromSecurityContext();
+        return notificationService.getNotificationSize(user);
     }
 
 }
