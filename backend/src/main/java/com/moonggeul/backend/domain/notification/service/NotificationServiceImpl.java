@@ -15,9 +15,13 @@ import com.moonggeul.backend.global.exception.UserNotFoundException;
 import java.io.IOException;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Slice;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
+@Transactional
 @Service
 @RequiredArgsConstructor
 public class NotificationServiceImpl implements NotificationService {
@@ -64,6 +68,13 @@ public class NotificationServiceImpl implements NotificationService {
                     new NotificationDetailResponse(notification.getNotificationInfo()));
             }
         );
+    }
+
+    @Override
+    public Slice<NotificationDetailResponse> getUsersNotifications(User user, Pageable pageable) {
+        Slice<Notification> notifications = notificationRepository.findByReceiver(user, pageable);
+        return notifications.map(notification ->
+            new NotificationDetailResponse(notification.getNotificationInfo()));
     }
 
     private Notification createNotification(User receiver, User sender, NotificationType notificationType,
