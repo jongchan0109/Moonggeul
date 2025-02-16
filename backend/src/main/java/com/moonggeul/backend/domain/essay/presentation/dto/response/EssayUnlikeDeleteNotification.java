@@ -20,8 +20,8 @@ public class EssayUnlikeDeleteNotification implements DeleteNotificationInfo {
     public EssayUnlikeDeleteNotification(HostInfo receiver, HostInfo sender, Long targetId) {
         this.receiver = receiver;
         this.sender = sender;
-        this.notificationType = NotificationType.FOLLOW;
-        this.targetType = null;
+        this.notificationType = NotificationType.LIKE;
+        this.targetType = TargetType.ESSAY;
         this.targetId = targetId;
     }
 

@@ -20,8 +20,8 @@ public class ShortEssayLikeDeleteNotification implements DeleteNotificationInfo 
     public ShortEssayLikeDeleteNotification(HostInfo receiver, HostInfo sender, Long targetId) {
         this.receiver = receiver;
         this.sender = sender;
-        this.notificationType = NotificationType.FOLLOW;
-        this.targetType = null;
+        this.notificationType = NotificationType.LIKE;
+        this.targetType = TargetType.SHORT_ESSAY;
         this.targetId = targetId;
     }
 
