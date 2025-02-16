@@ -74,4 +74,9 @@ public class NovelController {
 
 		novelService.createNovelComment(novelId, createEssayCommentRequest);
 	}
+
+	@DeleteMapping("comment/{commentId}")
+	public void deleteNovelComment(@PathVariable("commentId") Long commentId) {
+		novelService.deleteNovelComment(commentId);
+	}
 }
