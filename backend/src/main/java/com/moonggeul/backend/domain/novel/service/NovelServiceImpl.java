@@ -1,7 +1,10 @@
 package com.moonggeul.backend.domain.novel.service;
 
+import com.moonggeul.backend.domain.novel.domain.NovelComment;
 import com.moonggeul.backend.domain.novel.domain.NovelLike;
+import com.moonggeul.backend.domain.novel.domain.repository.NovelCommentRepository;
 import com.moonggeul.backend.domain.novel.domain.repository.NovelLikeRepository;
+import com.moonggeul.backend.domain.novel.exception.NovelCommentNotFoundException;
 import com.moonggeul.backend.domain.novel.exception.NovelLikeAlreadyExistsException;
 import com.moonggeul.backend.domain.novel.exception.NovelLikeNotFoundException;
 import com.moonggeul.backend.domain.novel.exception.NovelNotFoundException;
@@ -9,7 +12,9 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.util.List;
 
+import com.moonggeul.backend.domain.novel.presentation.dto.request.CreateNovelCommentRequest;
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelBriefResponse;
+import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelCommentInfoDto;
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelResponse;
 import com.moonggeul.backend.domain.paragraph.domain.Paragraph;
 import com.moonggeul.backend.domain.paragraph.domain.repository.ParagraphRepository;
@@ -40,6 +45,7 @@ public class NovelServiceImpl implements NovelService {
 	private final ParagraphRepository paragraphRepository;
 	private final UserUtils userUtils;
 	private final NovelLikeRepository novelLikeRepository;
+	private final NovelCommentRepository novelCommentRepository;
 
 	//@Scheduled(cron = "0 0 0,4,8,12,16,20 * * *")
 	@Scheduled(cron = "0 0,30 * * * *")
@@ -151,6 +157,20 @@ public class NovelServiceImpl implements NovelService {
 		return getNovelBriefResponse(novel, user.getId());
 	}
 
+	@Transactional
+	@Override
+	public void createNovelComment(Long novelId, CreateNovelCommentRequest createNovelCommentRequest) {
+
+		User user = userUtils.getUserFromSecurityContext();
+
+		Novel novel = findById(novelId);
+
+		NovelComment novelComment = makeNovelComment(user, novel, createNovelCommentRequest.getContent());
+
+		novelCommentRepository.save(novelComment);
+	}
+
+
 	private boolean checkLike(Novel novel, Long currentUserId) {
 		User user = userUtils.getUserById(currentUserId);
 		return novelLikeRepository.existsByNovelAndUser(novel,user);
@@ -174,6 +194,15 @@ public class NovelServiceImpl implements NovelService {
 				.build();
 	}
 
+	private NovelComment makeNovelComment(User user, Novel novel, String content) {
+
+		return NovelComment.builder()
+				.novel(novel)
+				.user(user)
+				.content(content)
+				.build();
+	}
+
 	// TODO: 2/15/25 연필에 대한 댓글 기능 추가시 수정 예정 (댓글 필요 여부 미정)
 	private NovelBriefResponse getNovelBriefResponse(Novel novel, Long currentUserId) {
 		return new NovelBriefResponse(
@@ -183,5 +212,10 @@ public class NovelServiceImpl implements NovelService {
 				checkLike(novel,currentUserId));
 	}
 
+	private NovelComment queryNovelComment(Long id) {
+		return novelCommentRepository
+				.findById(id)
+				.orElseThrow(()-> NovelCommentNotFoundException.EXCEPTION);
+	}
 
 }
