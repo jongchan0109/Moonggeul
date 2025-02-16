@@ -2,7 +2,16 @@ package com.moonggeul.backend.domain.notification.service;
 
 import static io.lettuce.core.RedisURI.DEFAULT_TIMEOUT;
 
+import com.moonggeul.backend.domain.notification.domain.Notification;
+import com.moonggeul.backend.domain.notification.domain.NotificationType;
+import com.moonggeul.backend.domain.notification.domain.TargetType;
 import com.moonggeul.backend.domain.notification.domain.repository.EmitterRepository;
+import com.moonggeul.backend.domain.notification.domain.repository.NotificationRepository;
+import com.moonggeul.backend.domain.notification.presentation.dto.NotificationDetailResponse;
+import com.moonggeul.backend.domain.user.domain.HostInfo;
+import com.moonggeul.backend.domain.user.domain.User;
+import com.moonggeul.backend.domain.user.domain.repository.UserRepository;
+import com.moonggeul.backend.global.exception.UserNotFoundException;
 import java.io.IOException;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
@@ -14,6 +23,8 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 public class NotificationServiceImpl implements NotificationService {
 
     private final EmitterRepository emitterRepository;
+    private final NotificationRepository notificationRepository;
+    private final UserRepository userRepository;
 
     @Override
     public SseEmitter subscribe(Long userId, String lastEventId) {
@@ -31,6 +42,41 @@ public class NotificationServiceImpl implements NotificationService {
         }
 
         return emitter;
+    }
+
+    @Override
+    public void send(HostInfo receiver, HostInfo sender, NotificationType notificationType, TargetType targetType,
+        Long targetId, String content, String url) {
+
+        User receiverUser = userRepository.findById(receiver.getUserId()).orElseThrow(() -> UserNotFoundException.EXCEPTION);
+        User sendUser = userRepository.findById(sender.getUserId()).orElseThrow(() -> UserNotFoundException.EXCEPTION);
+
+        Notification notification = notificationRepository.save(
+            createNotification(receiverUser, sendUser, notificationType, targetType, targetId, content, url));
+
+        Long userId = receiver.getUserId();
+        String eventId = userId + "_" + System.currentTimeMillis();
+        Map<String, SseEmitter> emitters = emitterRepository.findAllEmitterStartWithByUserId(userId);
+        emitters.forEach(
+            (key, emitter) -> {
+                emitterRepository.saveEventCache(key, notification);
+                sendNotification(emitter, eventId, key,
+                    new NotificationDetailResponse(notification.getNotificationInfo()));
+            }
+        );
+    }
+
+    private Notification createNotification(User receiver, User sender, NotificationType notificationType,
+        TargetType targetType, Long targetId, String content, String url) {
+        return Notification.builder()
+            .receiver(receiver)
+            .sender(sender)
+            .notificationType(notificationType)
+            .targetType(targetType)
+            .targetId(targetId)
+            .content(content)
+            .url(url)
+            .build();
     }
 
     private void sendLostData(String lastEventId, Long userId, String emitterId, SseEmitter emitter) {

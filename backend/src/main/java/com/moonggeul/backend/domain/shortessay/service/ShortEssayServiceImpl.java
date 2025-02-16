@@ -1,8 +1,13 @@
 package com.moonggeul.backend.domain.shortessay.service;
 
+import com.moonggeul.backend.domain.notification.domain.NotificationType;
+import com.moonggeul.backend.domain.notification.domain.TargetType;
 import com.moonggeul.backend.domain.shortessay.exception.ShortEssayNotLikedException;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayCommentResponse;
+import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayLikeNotification;
+import com.moonggeul.backend.domain.user.domain.HostInfo;
 import com.moonggeul.backend.domain.user.domain.repository.UserRepository;
+import com.moonggeul.backend.global.aop.Notify;
 import com.moonggeul.backend.global.exception.UserNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
@@ -125,8 +130,9 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 		shortEssay.deleteComment(shortEssayComment);
 	}
 
+	@Notify
 	@Override
-	public void like(Long shortEssayId, User user) {
+	public ShortEssayLikeNotification like(Long shortEssayId, User user) {
 		shortEssayLikeRepository.findByUserIdAndShortEssayId(user.getId(), shortEssayId)
 			.ifPresent(like -> {
 				throw ShortEssayAlreadyLikedException.EXCEPTION;
@@ -140,6 +146,12 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 
 		shortEssayLikeRepository.save(shortEssayLike);
 		shortEssay.like(shortEssayLike);
+
+		User toUser = shortEssay.getUser();
+
+		return new ShortEssayLikeNotification(new HostInfo(toUser.getId(), toUser.getNickname(), toUser.getProfileImgUrl()),
+			new HostInfo(user.getId(), user.getNickname(),
+				user.getProfileImgUrl()), NotificationType.LIKE, TargetType.SHORT_ESSAY, shortEssay.getId());
 	}
 
 	@Override

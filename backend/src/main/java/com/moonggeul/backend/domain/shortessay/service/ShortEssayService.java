@@ -1,6 +1,7 @@
 package com.moonggeul.backend.domain.shortessay.service;
 
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayCommentResponse;
+import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayLikeNotification;
 import java.util.List;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
@@ -25,7 +26,7 @@ public interface ShortEssayService {
 
 	void deleteComment(Long shortEssayId, Long shortEssayCommentId, User user);
 
-	void like(Long shortEssayId, User user);
+	ShortEssayLikeNotification like(Long shortEssayId, User user);
 
     void unlike(Long shortEssayId, User user);
 

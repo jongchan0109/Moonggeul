@@ -19,6 +19,18 @@ public class EmitterRepositoryImpl implements EmitterRepository {
     }
 
     @Override
+    public void saveEventCache(String eventCacheId, Object event) {
+        eventCache.put(eventCacheId, event);
+    }
+
+    @Override
+    public Map<String, SseEmitter> findAllEmitterStartWithByUserId(Long userId) {
+        return emitters.entrySet().stream()
+            .filter(entry -> entry.getKey().startsWith(Long.toString(userId)))
+            .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+    }
+
+    @Override
     public void deleteById(String id) {
         emitters.remove(id);
     }
@@ -28,4 +40,5 @@ public class EmitterRepositoryImpl implements EmitterRepository {
         return eventCache.entrySet().stream()
             .filter(entry -> entry.getKey().startsWith(Long.toString(userId)))
             .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));	}
+
 }

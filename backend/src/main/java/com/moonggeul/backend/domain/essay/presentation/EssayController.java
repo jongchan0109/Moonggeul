@@ -97,8 +97,8 @@ public class EssayController {
     }
 
     @PostMapping("/{id}/like")
-    public EssayResponse likeEssay(@PathVariable("id") Long essayId) {
-        return essayService.likeEssay(essayId);
+    public void likeEssay(@PathVariable("id") Long essayId) {
+        essayService.likeEssay(essayId);
     }
 
     @DeleteMapping("/{id}/like")
