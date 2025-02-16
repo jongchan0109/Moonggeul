@@ -19,6 +19,8 @@ public interface NovelService {
 
     Page<NovelDetailResponse> findAllNovel(PageRequest pageRequest, String sort);
 
+    Page<NovelDetailResponse> findMyAdoptedNovel(PageRequest pageRequest);
+
     NovelResponse getNovelDetail(Long novelId);
 
     NovelBriefResponse likeNovel(Long novelId);
