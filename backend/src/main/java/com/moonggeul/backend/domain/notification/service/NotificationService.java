@@ -19,4 +19,6 @@ public interface NotificationService {
     Slice<NotificationDetailResponse> getUsersNotifications(User user, Pageable pageable);
 
     NotificationSizeResponse getNotificationSize(User user);
+
+    void readNotification(Long notificationId, User user);
 }

@@ -84,6 +84,12 @@ public class NotificationServiceImpl implements NotificationService {
         return new NotificationSizeResponse(count);
     }
 
+    @Override
+    public void readNotification(Long notificationId, User user) {
+        Notification notification = notificationRepository.findById(notificationId).orElseThrow(RuntimeException::new);
+        notification.read();
+    }
+
     private Notification createNotification(User receiver, User sender, NotificationType notificationType,
         TargetType targetType, Long targetId, String content, String url) {
         return Notification.builder()
