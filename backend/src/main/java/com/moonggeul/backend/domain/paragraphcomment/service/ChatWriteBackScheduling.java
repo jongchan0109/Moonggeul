@@ -4,11 +4,9 @@ package com.moonggeul.backend.domain.paragraphcomment.service;
 import com.moonggeul.backend.domain.paragraph.domain.repository.ParagraphRepository;
 import com.moonggeul.backend.domain.paragraphcomment.domain.repository.ChatJdbcRepository;
 import com.moonggeul.backend.domain.paragraphcomment.presentation.dto.request.ChatMessageSaveDto;
-import com.moonggeul.backend.global.utils.user.UserUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.*;
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -38,9 +36,14 @@ public class ChatWriteBackScheduling {
                 ZSetOperations.TypedTuple<ChatMessageSaveDto> chatMessageDto = cursor.next();
                 ChatMessageSaveDto chatMessage = chatMessageDto.getValue();
 
-                if (paragraphRepository.existsById(Long.valueOf(chatMessage.getParagraphId()))) {
+//                if (paragraphRepository.existsById(Long.valueOf(chatMessage.getParagraphId()))) {
+//                    chatList.add(chatMessage);
+//                }
+
+                if (chatMessage.getParagraphId() != null && paragraphRepository.existsById(Long.valueOf(chatMessage.getParagraphId()))) {
                     chatList.add(chatMessage);
                 }
+
 
             }
 
