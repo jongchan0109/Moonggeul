@@ -139,4 +139,9 @@ public class ShortEssayController {
         return shortEssayService.getComments(shortEssayId, pageable, user);
     }
 
+    @GetMapping("/not-login")
+    public List<ShortEssayDetailResponse> getNotLoginShortEssays(@PageableDefault Pageable pageable) {
+        return shortEssayService.getShortEssays(pageable);
+    }
+
 }
