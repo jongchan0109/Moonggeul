@@ -240,7 +240,7 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 	@Override
 	public Page<ShortEssayDetailResponse> getShortEssaysKeyword(String sortRule, String keyword,
 		Pageable pageable, User user) {
-		Page<ShortEssay> shortEssays = shortEssayRepository.findByKeywordsContaining(keyword, pageable);
+		Page<ShortEssay> shortEssays = shortEssayRepository.findByKeywordsExactMatch(keyword, pageable);
 		return shortEssays.map((shortEssay) -> createShortEssayDetailResponse(shortEssay, user));
 	}
 
