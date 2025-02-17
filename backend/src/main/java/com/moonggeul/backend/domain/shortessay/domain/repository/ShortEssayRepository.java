@@ -24,5 +24,6 @@ public interface ShortEssayRepository extends JpaRepository<ShortEssay, Long> {
 	@Query("SELECT DISTINCT s FROM ShortEssay s LEFT JOIN s.keywords k WHERE LOWER(k) = LOWER(:keyword) ORDER BY s.createdAt DESC")
 	Page<ShortEssay> findByKeywordsExactMatch(@Param("keyword") String keyword, Pageable pageable);
 
+	Page<ShortEssay> findAllByOrderByCreatedAtDesc(Pageable pageable);
 
 }
