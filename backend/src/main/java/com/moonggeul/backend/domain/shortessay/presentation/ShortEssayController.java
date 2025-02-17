@@ -2,6 +2,8 @@ package com.moonggeul.backend.domain.shortessay.presentation;
 
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayCommentResponse;
 import java.util.List;
+
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
 import org.springframework.data.web.PageableDefault;
@@ -55,7 +57,7 @@ public class ShortEssayController {
     }
 
     @GetMapping
-    public Slice<ShortEssayDetailResponse> getShortEssays(
+    public Page<ShortEssayDetailResponse> getShortEssays(
         @RequestParam(required = false, defaultValue = "latest") String sortRule,
         @RequestParam(required = false, defaultValue = "") String word,
         @PageableDefault Pageable pageable) {
@@ -64,7 +66,7 @@ public class ShortEssayController {
     }
 
     @GetMapping("/keyword")
-    public Slice<ShortEssayDetailResponse> getShortEssaysKeyword(
+    public Page<ShortEssayDetailResponse> getShortEssaysKeyword(
         @RequestParam(required = false, defaultValue = "latest") String sortRule,
         @RequestParam(required = false, defaultValue = "") String keyword,
         @PageableDefault Pageable pageable) {
@@ -118,14 +120,14 @@ public class ShortEssayController {
     }
 
     @GetMapping("users/{userId}")
-    public Slice<ShortEssayDetailResponse> getUserShortEssays(@PathVariable Long userId,
+    public Page<ShortEssayDetailResponse> getUserShortEssays(@PathVariable Long userId,
         @PageableDefault Pageable pageable) {
         User user = userUtils.getUserFromSecurityContext();
         return shortEssayService.getUserShortEssays(userId, pageable, user);
     }
 
     @GetMapping("users/my")
-    public Slice<ShortEssayDetailResponse> getMyShortEssays(@PageableDefault Pageable pageable) {
+    public Page<ShortEssayDetailResponse> getMyShortEssays(@PageableDefault Pageable pageable) {
         User user = userUtils.getUserFromSecurityContext();
         return shortEssayService.getUserShortEssays(user.getId(), pageable, user);
     }

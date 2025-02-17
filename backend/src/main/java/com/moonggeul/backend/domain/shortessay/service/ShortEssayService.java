@@ -4,6 +4,8 @@ import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayC
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayLikeDeleteNotification;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayLikeNotification;
 import java.util.List;
+
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
 
@@ -21,7 +23,7 @@ public interface ShortEssayService {
 
 	void delete(Long shortEssayId, User user);
 
-	Slice<ShortEssayDetailResponse> getShortEssays(String sortRule, String word, Pageable pageable, User user);
+	Page<ShortEssayDetailResponse> getShortEssays(String sortRule, String word, Pageable pageable, User user);
 
 	ShortEssayCommentInfoVo comment(Long shortEssayId, WriteShortEssayCommentRequest commentRequest, User user);
 
@@ -33,9 +35,9 @@ public interface ShortEssayService {
 
 	List<ShortEssayDetailResponse> getShortEssayShorts(Long currentShortEssayId, int size, String direction, User user);
 
-	Slice<ShortEssayDetailResponse> getUserShortEssays(Long userId, Pageable pageable, User currentUser);
+	Page<ShortEssayDetailResponse> getUserShortEssays(Long userId, Pageable pageable, User currentUser);
 
 	Slice<ShortEssayCommentResponse> getComments(Long shortEssayId, Pageable pageable, User user);
 
-	Slice<ShortEssayDetailResponse> getShortEssaysKeyword(String sortRule, String keyword, Pageable pageable, User user);
+	Page<ShortEssayDetailResponse> getShortEssaysKeyword(String sortRule, String keyword, Pageable pageable, User user);
 }

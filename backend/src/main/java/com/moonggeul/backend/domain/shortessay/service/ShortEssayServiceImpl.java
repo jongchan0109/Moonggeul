@@ -88,9 +88,9 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 
 	@Transactional(readOnly = true)
 	@Override
-	public Slice<ShortEssayDetailResponse> getShortEssays(String sortRule, String word, Pageable pageable, User user) {
+	public Page<ShortEssayDetailResponse> getShortEssays(String sortRule, String word, Pageable pageable, User user) {
 
-		Slice<ShortEssay> shortEssays;
+		Page<ShortEssay> shortEssays;
 
 		if (sortRule.equals("latest")) {
 			shortEssays = shortEssayRepository.findByContentContainingOrKeywordsContaining(word, pageable);
@@ -218,9 +218,9 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 	}
 
 	@Override
-	public Slice<ShortEssayDetailResponse> getUserShortEssays(Long userId, Pageable pageable, User currentUser) {
+	public Page<ShortEssayDetailResponse> getUserShortEssays(Long userId, Pageable pageable, User currentUser) {
 		userRepository.findById(userId).orElseThrow(() -> UserNotFoundException.EXCEPTION);
-		Slice<ShortEssay> shortEssays = shortEssayRepository.findAllByUserId(userId, pageable);
+		Page<ShortEssay> shortEssays = shortEssayRepository.findAllByUserId(userId, pageable);
 		return shortEssays.map(shortEssay -> createShortEssayDetailResponse(shortEssay, currentUser));
 	}
 
@@ -238,15 +238,9 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 	}
 
 	@Override
-	public Slice<ShortEssayDetailResponse> getShortEssaysKeyword(String sortRule, String keyword,
+	public Page<ShortEssayDetailResponse> getShortEssaysKeyword(String sortRule, String keyword,
 		Pageable pageable, User user) {
-		Slice<ShortEssay> shortEssays;
-
-		if (sortRule.equals("latest")) {
-			shortEssays = shortEssayRepository.findByKeywordsContaining(keyword, pageable);
-		} else {
-			shortEssays = shortEssayRepository.findAll(pageable);
-		}
+		Page<ShortEssay> shortEssays = shortEssayRepository.findByKeywordsContaining(keyword, pageable);
 		return shortEssays.map((shortEssay) -> createShortEssayDetailResponse(shortEssay, user));
 	}
 

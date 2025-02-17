@@ -13,16 +13,16 @@ import feign.Param;
 public interface ShortEssayRepository extends JpaRepository<ShortEssay, Long> {
 
 	@Query("SELECT DISTINCT s FROM ShortEssay s LEFT JOIN s.keywords k WHERE (LOWER(s.content) LIKE LOWER(CONCAT('%', :word, '%')) OR LOWER(k) LIKE LOWER(CONCAT('%', :word, '%'))) ORDER BY s.createdAt DESC")
-	Slice<ShortEssay> findByContentContainingOrKeywordsContaining(@Param("word") String word, Pageable pageable);
+	Page<ShortEssay> findByContentContainingOrKeywordsContaining(@Param("word") String word, Pageable pageable);
 
 	Page<ShortEssay> findByIdLessThan(Long currentShortEssayId, Pageable pageable);
 
 	Page<ShortEssay> findByIdGreaterThan(Long currentShortEssayId, Pageable pageable);
 
 	@Query("SELECT s FROM ShortEssay s WHERE s.user.id = :userId ORDER BY s.createdAt DESC")
-	Slice<ShortEssay> findAllByUserId(Long userId, Pageable pageable);
+	Page<ShortEssay> findAllByUserId(Long userId, Pageable pageable);
 
 	@Query("SELECT DISTINCT s FROM ShortEssay s LEFT JOIN s.keywords k WHERE LOWER(k) LIKE LOWER(CONCAT('%', :keyword, '%')) ORDER BY s.createdAt DESC")
-	Slice<ShortEssay> findByKeywordsContaining(@Param("keyword") String keyword, Pageable pageable);
+	Page<ShortEssay> findByKeywordsContaining(@Param("keyword") String keyword, Pageable pageable);
 
 }
