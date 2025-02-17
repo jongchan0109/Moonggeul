@@ -1,12 +1,17 @@
 import React from "react";
-import KeywordList from "../KeywordList";
-import { Pagination, Typography, Chip, Stack, Divider } from "@mui/material";
+import { Pagination, Typography, Chip, Stack, Box } from "@mui/material";
 import ShortEssayHeader from "../ShortEssay/ShortEssayHeader";
-import "../../styles/LongEssayList.css";
+import KeywordList from "../KeywordList";
+import "../../styles/LongEssay/LongEssayList.css";
+
+/**
+ * LongEssayList.css: 리스트(그리드) 전체 스타일
+ */
+import "../../styles/LongEssay/LongEssayList.css";
 
 interface HostInfo {
   userId: number;
-  nickname: string;
+  userNickname: string;
   profilePath?: string;
 }
 
@@ -26,6 +31,7 @@ interface LongEssayListProps {
   setPage: (page: number) => void;
   page: number;
   totalPages: number;
+  columns?: number; // 한 줄에 몇 개씩 보일지 결정
 }
 
 const LongEssayList: React.FC<LongEssayListProps> = ({
@@ -33,82 +39,89 @@ const LongEssayList: React.FC<LongEssayListProps> = ({
   setPage,
   page,
   totalPages,
+  columns = 1, // 기본 2열
 }) => {
   return (
-    <>
-      <div className="essay-list-container">
-        <div className="essay-list">
-          {essays.length > 0 ? (
-            essays.map((essay, index) => (
-              <div
-                key={essay.essayId}
-                className="essay-line"
-                style={{ padding: "10px 0" }}
+    <Box className="essay-list-container">
+      {essays.length > 0 ? (
+        <Box
+          className="essay-list-grid"
+          sx={{
+            display: "grid",
+            gridTemplateColumns: `repeat(${columns}, 1fr)`,
+            gap: 3,
+            textAlign: "left",
+          }}
+        >
+          {essays.map((essay) => (
+            <Box key={essay.essayId} className="essay-item">
+              {/* 작성자 정보 */}
+              <ShortEssayHeader hostInfo={essay.hostInfo} />
+
+              {/* 제목 */}
+              <Typography variant="h6" fontWeight="bold" mt={1} align="left">
+                {essay.title}
+              </Typography>
+
+              {/* 한 문장 (sentence) */}
+              <Stack direction="row" spacing={1} mt={1}>
+                <Chip
+                  label={essay.sentence}
+                  color="primary"
+                  variant="outlined"
+                />
+              </Stack>
+
+              {/* 본문 내용 (최대 3줄 높이 유지) */}
+              <Typography
+                variant="body2"
+                mt={1}
+                align="left"
+                sx={{
+                  display: "-webkit-box",
+                  WebkitLineClamp: 3,
+                  WebkitBoxOrient: "vertical",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  height: "4.2em",
+                  lineHeight: "1.4em",
+                  fontSize: "14px",
+                }}
               >
-                {/* 작성자 정보 */}
-                <ShortEssayHeader hostInfo={essay.hostInfo} />
+                {essay.content}
+              </Typography>
 
-                {/* 제목 */}
-                <Typography variant="h6" fontWeight="bold" mt={1}>
-                  {essay.title}
-                </Typography>
+              {/* 키워드 */}
+              <Box className="essay-keywords" sx={{ mt: 1 }}>
+                {essay.keywords && <KeywordList keywords={essay.keywords} />}
+              </Box>
 
-                {/* 한 문장 (sentence) 키워드 스타일 적용 */}
-                <Stack direction="row" spacing={1} mt={1}>
-                  <Chip
-                    label={essay.sentence}
-                    color="primary"
-                    variant="outlined"
-                  />
-                </Stack>
+              {/* 하단 정보 */}
+              <Box
+                className="essay-footer"
+                sx={{
+                  mt: 1,
+                  display: "flex",
+                  gap: 2,
+                  fontSize: "13px",
+                  color: "#999",
+                  textAlign: "left",
+                }}
+              >
+                <span>좋아요 {essay.likeCount}</span>
+                <span>댓글 {essay.commentCount}</span>
+              </Box>
+            </Box>
+          ))}
+        </Box>
+      ) : (
+        <Typography variant="body1" color="text.secondary" align="left">
+          등록된 글이 없습니다.
+        </Typography>
+      )}
 
-                {/* 본문 내용 (최대 3줄 높이 유지) */}
-                <Typography
-                  variant="body2"
-                  mt={1}
-                  sx={{
-                    display: "-webkit-box",
-                    WebkitLineClamp: 3,
-                    WebkitBoxOrient: "vertical",
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    height: "4.2em", // 3줄 높이 유지 (기준 폰트 크기 14px, line-height: 1.4em)
-                    lineHeight: "1.4em",
-                    fontSize: "14px",
-                  }}
-                >
-                  {essay.content}
-                </Typography>
-
-                {/* 키워드 */}
-                <div className="essay-keywords" style={{ marginTop: "10px" }}>
-                  {essay.keywords && <KeywordList keywords={essay.keywords} />}
-                </div>
-
-                {/* 하단 정보 */}
-                <div className="essay-footer" style={{ marginTop: "10px" }}>
-                  <span className="essay-likes">공감 {essay.likeCount}</span>
-                  <span className="essay-comments">
-                    댓글 {essay.commentCount}
-                  </span>
-                </div>
-
-                {/* 구분선 */}
-                {index < essays.length - 1 && <Divider sx={{ my: 2 }} />}
-              </div>
-            ))
-          ) : (
-            <Typography
-              className="no-essays"
-              variant="body1"
-              color="textSecondary"
-            >
-              등록된 글이 없습니다.
-            </Typography>
-          )}
-        </div>
-
-        {/* MUI 페이지네이션 컴포넌트 */}
+      {/* 페이지네이션 (totalPages > 1일 때만 렌더링) */}
+      {totalPages > 1 && (
         <Pagination
           count={totalPages}
           page={page + 1}
@@ -117,8 +130,8 @@ const LongEssayList: React.FC<LongEssayListProps> = ({
           color="primary"
           sx={{ display: "flex", justifyContent: "center", mt: 3 }}
         />
-      </div>
-    </>
+      )}
+    </Box>
   );
 };
 
