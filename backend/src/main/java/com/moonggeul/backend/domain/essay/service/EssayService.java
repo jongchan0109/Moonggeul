@@ -24,6 +24,7 @@ import com.moonggeul.backend.global.utils.security.SecurityUtils;
 import com.moonggeul.backend.global.utils.user.UserUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
@@ -124,11 +125,11 @@ public class EssayService {
         return getEssayResponse(essay,currentUserId);
     }
 
-    public Slice<EssayResponse> findAllEssay(PageRequest pageRequest, String sort) {
+    public Page<EssayResponse> findAllEssay(PageRequest pageRequest, String sort) {
 
         // Long currentUserId = securityUtils.getCurrentUserId();
 
-        Slice<Essay> sliceReservation;
+        Page<Essay> sliceReservation;
 
         if ("likes".equals(sort)) {
             sliceReservation = essayRepository.findAllSortedByLikes(pageRequest);
@@ -139,33 +140,33 @@ public class EssayService {
         return sliceReservation.map(this::notUSerEssayResponse);
     }
 
-    public Slice<EssayResponse> findAllUsersEssay(Long userId, PageRequest pageRequest) {
+    public Page<EssayResponse> findAllUsersEssay(Long userId, PageRequest pageRequest) {
 
         Long currentUserId = securityUtils.getCurrentUserId();
 
         User user = userUtils.getUserById(userId);
 
-        Slice<Essay> sliceReservation = essayRepository.findAllUserEssay(user.getId(),pageRequest);
+        Page<Essay> sliceReservation = essayRepository.findAllUserEssay(user.getId(),pageRequest);
 
         return sliceReservation.map(
                 essay -> getEssayResponse(essay,currentUserId));
     }
 
-    public Slice<EssayResponse> findAllMyEssay(PageRequest pageRequest) {
+    public Page<EssayResponse> findAllMyEssay(PageRequest pageRequest) {
 
         Long currentUserId = securityUtils.getCurrentUserId();
 
-        Slice<Essay> sliceReservation = essayRepository.findAllUserEssay(currentUserId,pageRequest);
+        Page<Essay> sliceReservation = essayRepository.findAllUserEssay(currentUserId,pageRequest);
 
         return sliceReservation.map(
                 essay -> getEssayResponse(essay,currentUserId));
     }
 
-    public Slice<EssayResponse> search(String word, Pageable pageable){
+    public Page<EssayResponse> search(String word, Pageable pageable){
 
         Long currentUserId = securityUtils.getCurrentUserId();
 
-        Slice<Essay> essays = essayRepository.searchEssays(word, pageable);
+        Page<Essay> essays = essayRepository.searchEssays(word, pageable);
 
         return essays.map(essay -> getEssayResponse(essay,currentUserId));
     }

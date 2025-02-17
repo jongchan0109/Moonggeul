@@ -9,10 +9,7 @@ import com.moonggeul.backend.domain.essay.service.EssayService;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayDetailResponse;
 import com.moonggeul.backend.domain.user.domain.User;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Slice;
-import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.*;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
 
@@ -57,7 +54,7 @@ public class EssayController {
     }
 
     @GetMapping
-    public Slice<EssayResponse> getEssays(
+    public Page<EssayResponse> getEssays(
             @RequestParam(value = "page", defaultValue = "0") Integer page,
             @RequestParam(value = "size", defaultValue = "10") Integer size,
             @RequestParam(value = "sort", defaultValue = "latest") String sort) {
@@ -67,7 +64,7 @@ public class EssayController {
     }
 
     @GetMapping("users/{userId}")
-    public Slice<EssayResponse> getUserEssays(
+    public Page<EssayResponse> getUserEssays(
             @PathVariable Long userId,
             @RequestParam(value = "page", defaultValue = "0") Integer page,
             @RequestParam(value = "size", defaultValue = "10") Integer size) {
@@ -77,7 +74,7 @@ public class EssayController {
     }
 
     @GetMapping("users/my")
-    public Slice<EssayResponse> getMyEssays(
+    public Page<EssayResponse> getMyEssays(
             @RequestParam(value = "page", defaultValue = "0") Integer page,
             @RequestParam(value = "size", defaultValue = "10") Integer size) {
 
@@ -86,7 +83,7 @@ public class EssayController {
     }
 
     @GetMapping("/search")
-    public Slice<EssayResponse> searchEssay(
+    public Page<EssayResponse> searchEssay(
             @RequestParam(value = "page", defaultValue = "0") Integer page,
             @RequestParam(value = "size", defaultValue = "10") Integer size,
             @RequestParam(value = "word") String word) {
@@ -102,8 +99,8 @@ public class EssayController {
     }
 
     @DeleteMapping("/{id}/like")
-    public EssayResponse unlikeEssay(@PathVariable("id") Long essayId) {
-        return essayService.unlikeEssay(essayId);
+    public void unlikeEssay(@PathVariable("id") Long essayId) {
+         essayService.unlikeEssay(essayId);
     }
 
     @PostMapping("comment/{essayId}")
