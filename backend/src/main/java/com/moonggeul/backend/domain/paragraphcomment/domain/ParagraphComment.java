@@ -1,5 +1,6 @@
 package com.moonggeul.backend.domain.paragraphcomment.domain;
 
+import com.moonggeul.backend.domain.essay.exception.NotEssayCommentHostException;
 import com.moonggeul.backend.domain.paragraph.domain.Paragraph;
 import com.moonggeul.backend.domain.user.domain.User;
 import jakarta.persistence.*;
@@ -14,7 +15,7 @@ import java.io.Serializable;
 @Getter
 @Entity
 @Table(name = "paragraph_comments")
-public class ParagraphComment implements Serializable {
+public class ParagraphComment implements Serializable  {
 
     private static final long serialVersionUID = 5090380600159441769L;
 
@@ -44,5 +45,14 @@ public class ParagraphComment implements Serializable {
         this.createdAt = createdAt;
     }
 
+    public void validUserIsHost(Long id) {
+        if (!checkUserIsHost(id)) {
+            throw NotEssayCommentHostException.EXCEPTION;
+        }
+    }
+
+    public boolean checkUserIsHost(Long id) {
+        return user.getId().equals(id);
+    }
 
 }
