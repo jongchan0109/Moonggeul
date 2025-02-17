@@ -15,7 +15,7 @@ import java.util.List;
 import com.moonggeul.backend.domain.novel.presentation.dto.request.CreateNovelCommentRequest;
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelBriefResponse;
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelCommentInfoDto;
-import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelResponse;
+import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelDetailResponse;
 import com.moonggeul.backend.domain.novel.presentation.dto.response.TodayKeywordResponse;
 import com.moonggeul.backend.domain.paragraph.domain.Paragraph;
 import com.moonggeul.backend.domain.paragraph.domain.repository.ParagraphRepository;
@@ -32,7 +32,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.moonggeul.backend.domain.novel.domain.Novel;
 import com.moonggeul.backend.domain.novel.domain.NovelCategory;
 import com.moonggeul.backend.domain.novel.domain.repository.NovelRepository;
-import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelDetailResponse;
+import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelListResponse;
 import com.moonggeul.backend.domain.user.domain.User;
 
 import lombok.RequiredArgsConstructor;
@@ -64,7 +64,6 @@ public class NovelServiceImpl implements NovelService {
 		Novel novel = Novel.builder()
 			.content(content)
 			.category(category.getValue())
-			.rating(0.0)
 			.isEnd(false)
 			.title("소설이 만들어지면 자동으로 제목이 생성됩니다")
 			.build();
@@ -74,7 +73,7 @@ public class NovelServiceImpl implements NovelService {
 
 	private static NovelCategory getCategory() {
 		DayOfWeek today = LocalDate.now().getDayOfWeek();
-		NovelCategory category = switch (today) {
+        return switch (today) {
 			case MONDAY -> NovelCategory.MON;
 			case TUESDAY -> NovelCategory.TUE;
 			case WEDNESDAY -> NovelCategory.WED;
@@ -83,23 +82,16 @@ public class NovelServiceImpl implements NovelService {
 			case SATURDAY -> NovelCategory.SAT;
 			case SUNDAY -> NovelCategory.SUN;
 		};
-		return category;
 	}
 
 	@Override
-	public NovelDetailResponse getCurrentNovel(User user) {
-		Novel novel = novelRepository.findLatestNovel().orElseThrow(() -> NovelNotFoundException.EXCEPTION);
-		return new NovelDetailResponse(novel.getNovelInfo());
-	}
-
-	@Override
-	public NovelDetailResponse getNovel(Long novelId, User user) {
+	public NovelListResponse getNovel(Long novelId, User user) {
 		Novel novel = findById(novelId);
-		return new NovelDetailResponse(novel.getNovelInfo());
+		return new NovelListResponse(novel.getNovelInfo());
 	}
 
 	@Override
-	public Page<NovelDetailResponse> findAllNovel(PageRequest pageRequest, String sort) {
+	public Page<NovelListResponse> findAllNovel(PageRequest pageRequest, String sort) {
 
 		Page<Novel> pageNovel;
 
@@ -109,11 +101,11 @@ public class NovelServiceImpl implements NovelService {
 			pageNovel = novelRepository.findByIsEndTrueOrderByLastModifiedAtDesc(pageRequest);
 		}
 
-		return pageNovel.map(novel -> new NovelDetailResponse(novel.getNovelInfo()));
+		return pageNovel.map(novel -> new NovelListResponse(novel.getNovelInfo()));
 	}
 
 	@Override
-	public Page<NovelDetailResponse> findMyAdoptedNovel(PageRequest pageRequest) {
+	public Page<NovelListResponse> findMyAdoptedNovel(PageRequest pageRequest) {
 
 		Long currentUserId = securityUtils.getCurrentUserId();
 
@@ -121,25 +113,25 @@ public class NovelServiceImpl implements NovelService {
 
 		Page<Novel> pageNovel = novelRepository.findNovelsByIds(novelIdPage.getContent(), pageRequest);
 
-		return pageNovel.map(novel -> new NovelDetailResponse(novel.getNovelInfo()));
+		return pageNovel.map(novel -> new NovelListResponse(novel.getNovelInfo()));
 	}
 
 	@Override
-	public NovelResponse getNovelDetail(Long novelId) {
+	public NovelDetailResponse getNovelDetail(Long novelId, User user) {
 
 		Novel novel = findById(novelId);
 
 		List<Paragraph> paragraphs = paragraphRepository.findAdoptedParagraphs(novelId);
 
-		return getNovelResponse(novel,paragraphs);
+		return getNovelResponse(novel,paragraphs, user);
 	}
 
 	@Override
-	public NovelResponse getCurrentNovel() {
+	public NovelDetailResponse getCurrentNovel(User user) {
 
 		Novel novel = novelRepository.findLatestNovel().orElseThrow(() -> NovelNotFoundException.EXCEPTION);
 		List<Paragraph> paragraphs = paragraphRepository.findAdoptedParagraphs(novel.getId());
-		return getNovelResponse(novel,paragraphs);
+		return getNovelResponse(novel,paragraphs, user);
 	}
 
 	@Override
@@ -220,9 +212,9 @@ public class NovelServiceImpl implements NovelService {
 	}
 
 	@Override
-	public Page<NovelDetailResponse> findAllByCategory(Pageable pageable, String category, User user) {
+	public Page<NovelListResponse> findAllByCategory(Pageable pageable, String category, User user) {
 		Page<Novel> novels = novelRepository.findByCategory(category, pageable);
-		return novels.map(novel -> new NovelDetailResponse(novel.getNovelInfo()));
+		return novels.map(novel -> new NovelListResponse(novel.getNovelInfo()));
 
 	}
 
@@ -235,10 +227,11 @@ public class NovelServiceImpl implements NovelService {
 		return novelRepository.findById(novelId).orElseThrow(() -> NovelNotFoundException.EXCEPTION);
 	}
 
-	private NovelResponse getNovelResponse(Novel novel, List<Paragraph> paragraphs) {
-		return new NovelResponse(
+	private NovelDetailResponse getNovelResponse(Novel novel, List<Paragraph> paragraphs, User user) {
+		return new NovelDetailResponse(
 				novel.getNovelInfo(),
-				paragraphs);
+				paragraphs,
+			checkLike(novel, user.getId()));
 	}
 
 	private NovelLike makeNovelLike(Novel novel, User user){

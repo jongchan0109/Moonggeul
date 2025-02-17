@@ -3,8 +3,8 @@ package com.moonggeul.backend.domain.novel.service;
 import com.moonggeul.backend.domain.novel.presentation.dto.request.CreateNovelCommentRequest;
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelBriefResponse;
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelCommentInfoDto;
+import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelListResponse;
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelDetailResponse;
-import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelResponse;
 import com.moonggeul.backend.domain.novel.presentation.dto.response.TodayKeywordResponse;
 import com.moonggeul.backend.domain.user.domain.User;
 import org.springframework.data.domain.Page;
@@ -15,15 +15,13 @@ import org.springframework.data.domain.Slice;
 public interface NovelService {
 	NovelDetailResponse getCurrentNovel(User user);
 
-    NovelResponse getCurrentNovel();
+    NovelListResponse getNovel(Long novelId, User user);
 
-    NovelDetailResponse getNovel(Long novelId, User user);
+    Page<NovelListResponse> findAllNovel(PageRequest pageRequest, String sort);
 
-    Page<NovelDetailResponse> findAllNovel(PageRequest pageRequest, String sort);
+    Page<NovelListResponse> findMyAdoptedNovel(PageRequest pageRequest);
 
-    Page<NovelDetailResponse> findMyAdoptedNovel(PageRequest pageRequest);
-
-    NovelResponse getNovelDetail(Long novelId);
+    NovelDetailResponse getNovelDetail(Long novelId, User user);
 
     NovelBriefResponse likeNovel(Long novelId);
 
@@ -37,5 +35,5 @@ public interface NovelService {
 
     TodayKeywordResponse getTodayKeyword();
 
-    Page<NovelDetailResponse> findAllByCategory(Pageable pageable, String category, User user);
+    Page<NovelListResponse> findAllByCategory(Pageable pageable, String category, User user);
 }
