@@ -1,0 +1,85 @@
+/* MainPage.css */
+
+/* 전체 컨테이너 스타일 */
+.main-container {
+  width: 80%;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* 섹션 스타일 */
+.section {
+  margin-top: 40px;
+  margin: 50px;
+  padding-bottom: 80px;
+}
+
+/* sort 섹션 스타일 */
+.section-short {
+  margin-top: 40px;
+  margin: 50px;
+  padding-bottom: 80px;
+}
+
+.section-title {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+/* 더보기 버튼 스타일 */
+.more-link {
+  text-align: right;
+  margin-top: 10px;
+}
+
+.more-link a {
+  color: #007bff;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.more-link a:hover {
+  text-decoration: underline;
+}
+
+/* ShortEssayList 스타일 수정 */
+.short-essay-list-container {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+.short-essay-card {
+  width: 180px; /* 기존보다 작게 조정 */
+  background-color: white;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.short-essay-card h3 {
+  font-size: 14px; /* 제목 크기 축소 */
+  margin-top: 5px;
+  font-weight: bold;
+}
+
+.short-essay-card p {
+  font-size: 12px; /* 본문 크기 축소 */
+  color: gray;
+  margin-top: 5px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 좋아요 및 댓글 스타일 */
+.short-essay-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: gray;
+  margin-top: 5px;
+}
