@@ -16,6 +16,7 @@ import com.moonggeul.backend.domain.novel.presentation.dto.request.CreateNovelCo
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelBriefResponse;
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelCommentInfoDto;
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelResponse;
+import com.moonggeul.backend.domain.novel.presentation.dto.response.TodayKeywordResponse;
 import com.moonggeul.backend.domain.paragraph.domain.Paragraph;
 import com.moonggeul.backend.domain.paragraph.domain.repository.ParagraphRepository;
 import com.moonggeul.backend.global.utils.security.SecurityUtils;
@@ -54,16 +55,7 @@ public class NovelServiceImpl implements NovelService {
 		Novel beforeNovel = novelRepository.findLatestNovel().orElseThrow(() -> NovelNotFoundException.EXCEPTION);
 		beforeNovel.endTime();
 
-		DayOfWeek today = LocalDate.now().getDayOfWeek();
-		NovelCategory category = switch (today) {
-			case MONDAY -> NovelCategory.MON;
-			case TUESDAY -> NovelCategory.TUE;
-			case WEDNESDAY -> NovelCategory.WED;
-			case THURSDAY -> NovelCategory.THU;
-			case FRIDAY -> NovelCategory.FRI;
-			case SATURDAY -> NovelCategory.SAT;
-			case SUNDAY -> NovelCategory.SUN;
-		};
+		NovelCategory category = getCategory();
 
 		// String content = (String) response.get("content");
 		String content = "Temp Content";
@@ -79,6 +71,19 @@ public class NovelServiceImpl implements NovelService {
 		novelRepository.save(novel);
 	}
 
+	private static NovelCategory getCategory() {
+		DayOfWeek today = LocalDate.now().getDayOfWeek();
+		NovelCategory category = switch (today) {
+			case MONDAY -> NovelCategory.MON;
+			case TUESDAY -> NovelCategory.TUE;
+			case WEDNESDAY -> NovelCategory.WED;
+			case THURSDAY -> NovelCategory.THU;
+			case FRIDAY -> NovelCategory.FRI;
+			case SATURDAY -> NovelCategory.SAT;
+			case SUNDAY -> NovelCategory.SUN;
+		};
+		return category;
+	}
 
 	@Override
 	public NovelDetailResponse getCurrentNovel(User user) {
@@ -205,6 +210,12 @@ public class NovelServiceImpl implements NovelService {
 
 		return sliceNovelComments.map(novelComment ->
 				new NovelCommentInfoDto(novelComment.getNovelCommentInfoVo(),novelComment.checkUserIsHost(currentUserId)));
+	}
+
+	@Override
+	public TodayKeywordResponse getTodayKeyword() {
+		NovelCategory category = getCategory();
+		return new TodayKeywordResponse(category.getValue());
 	}
 
 	private boolean checkLike(Novel novel, Long currentUserId) {
