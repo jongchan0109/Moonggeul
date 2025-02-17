@@ -74,4 +74,10 @@ public class ParagraphController {
         return paragraphService.getParagraphs(user.getId(), pageable, user);
     }
 
+    @GetMapping("/users/{userId}")
+    public Page<ParagraphDetailResponse> getParagraphs(@PathVariable Long userId, @PageableDefault Pageable pageable) {
+        User user = userUtils.getUserFromSecurityContext();
+        return paragraphService.getParagraphs(userId, pageable, user);
+    }
+
 }
