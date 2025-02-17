@@ -7,8 +7,10 @@ import com.moonggeul.backend.domain.paragraph.presentation.dto.response.Paragrap
 import com.moonggeul.backend.domain.paragraph.presentation.dto.response.ParagraphUnlikeDeleteNotification;
 import com.moonggeul.backend.domain.paragraphcomment.service.ChatWriteBackScheduling;
 import com.moonggeul.backend.domain.user.domain.HostInfo;
+import com.moonggeul.backend.domain.user.domain.repository.UserRepository;
 import com.moonggeul.backend.global.aop.DeleteNotification;
 import com.moonggeul.backend.global.aop.Notify;
+import com.moonggeul.backend.global.exception.UserNotFoundException;
 import com.moonggeul.backend.global.utils.user.UserUtils;
 import java.time.LocalTime;
 import java.util.ArrayList;
@@ -50,6 +52,7 @@ public class ParagraphServiceImpl implements ParagraphService {
     private final ParagraphLikeRepository paragraphLikeRepository;
     private final UserUtils userUtils;
     private final ChatWriteBackScheduling chatWriteBackScheduling;
+    private final UserRepository userRepository;
 
     @Override
     public ParagraphDetailResponse startParagraph(Long novelId, User user) {
@@ -128,6 +131,8 @@ public class ParagraphServiceImpl implements ParagraphService {
 
         paragraphLikeRepository.delete(paragraphLike);
         paragraph.deleteLike(paragraphLike);
+
+        user = userRepository.findById(user.getId()).orElseThrow(() -> UserNotFoundException.EXCEPTION);
 
         return ParagraphUnlikeDeleteNotification.builder()
             .sender(new HostInfo(user.getUserInfo()))
