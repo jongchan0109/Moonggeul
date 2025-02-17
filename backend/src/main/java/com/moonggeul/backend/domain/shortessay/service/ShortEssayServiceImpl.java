@@ -244,6 +244,14 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 		return shortEssays.map((shortEssay) -> createShortEssayDetailResponse(shortEssay, user));
 	}
 
+	@Override
+	public List<ShortEssayDetailResponse> getShortEssays(Pageable pageable) {
+			return shortEssayRepository.findAllByOrderByCreatedAtDesc(pageable)
+				.stream()
+				.map(shortEssay -> createShortEssayDetailResponse(shortEssay, null))
+				.collect(Collectors.toList());
+		}
+
 	private ShortEssay findById(Long shortEssayId) {
 		return shortEssayRepository.findById(shortEssayId).orElseThrow(() -> ShortEssayNotFoundException.EXCEPTION);
 	}
@@ -251,10 +259,12 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 	private ShortEssayDetailResponse createShortEssayDetailResponse(ShortEssay savedShortEssay, User user) {
 		ShortEssayDetailResponse shortEssayDetailResponse = new ShortEssayDetailResponse(
 			savedShortEssay.getShortEssayInfo());
-		shortEssayDetailResponse.checkIsOwner(user.getId().equals(shortEssayDetailResponse.getHostInfo().getUserId()));
-
-		shortEssayDetailResponse.checkIsLiked(shortEssayLikeRepository.existsByShortEssayIdAndUserId(savedShortEssay.getId(), user.getId()));
-
+		if (user != null) {
+			shortEssayDetailResponse.checkIsOwner(user.getId().equals(shortEssayDetailResponse.getHostInfo().getUserId()));
+			shortEssayDetailResponse.checkIsLiked(
+				shortEssayLikeRepository.existsByShortEssayIdAndUserId(savedShortEssay.getId(),
+					user.getId()));
+		}
 		return shortEssayDetailResponse;
 	}
 
