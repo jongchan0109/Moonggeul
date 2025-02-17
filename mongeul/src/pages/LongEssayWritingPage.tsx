@@ -101,20 +101,10 @@ const LongEssayWritingPage: React.FC = () => {
     }
   };
 
-  /* ─────────────────────────────
-     추천 주제 버튼 클릭 시 단순히 토픽 팝업 보임 상태만 토글
-     - 버튼을 눌러도 API 호출은 하지 않고,
-       저장되어 있는 sentence를 보여줍니다.
-  ───────────────────────────── */
   const toggleTopicPopup = () => {
     setIsTopicVisible((prev) => !prev);
   };
 
-  /* ─────────────────────────────
-     저장 API 호출 시 sentence도 함께 전송
-     - requestBody에 sentence, title, content를 포함하여 백엔드에 저장합니다.
-     - 기존 topic 필드를 sentence로 변경했습니다.
-  ───────────────────────────── */
   const handleSave = async () => {
     const requestBody = { sentence, title, content };
     try {
@@ -135,9 +125,28 @@ const LongEssayWritingPage: React.FC = () => {
     }
   };
 
-  // 임시저장 기능 (추후 API 추가 예정)
+  // 임시저장 API 호출
   const handleTempSave = async () => {
-    alert("임시저장 기능은 추후 구현됩니다.");
+    const requestBody = { sentence, title, content };
+    try {
+      const response = await fetch(
+        "https://i12b206.p.ssafy.io/api/v1/essays/draft",
+        {
+          method: "POST",
+          headers: {
+            Accept: "application/json",
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${localStorage.getItem("access_token")}`,
+          },
+          body: JSON.stringify(requestBody),
+        }
+      );
+      if (!response.ok) throw new Error("임시저장 요청 실패");
+      alert("임시저장이 완료되었습니다.");
+    } catch (error) {
+      console.error(error);
+      alert("임시저장 중 오류가 발생했습니다.");
+    }
   };
 
   return (
