@@ -1,7 +1,14 @@
 import React from "react";
 import moonggeul from "../../assets/moonggeul.png";
 
-const ShortEssayHeader = ({ hostInfo }) => {
+interface ShortEssayHeaderProps {
+  hostInfo: {
+    userNickname: string;
+    profileImgUrl?: string;
+  };
+}
+
+const ShortEssayHeader: React.FC<ShortEssayHeaderProps> = ({ hostInfo }) => {
   return (
     <div
       style={{
@@ -13,7 +20,7 @@ const ShortEssayHeader = ({ hostInfo }) => {
     >
       <img
         src={hostInfo.profileImgUrl || moonggeul} // 기본 이미지 제공
-        alt={hostInfo.nickname}
+        alt={hostInfo.userNickname}
         style={{
           width: "40px",
           height: "40px",
