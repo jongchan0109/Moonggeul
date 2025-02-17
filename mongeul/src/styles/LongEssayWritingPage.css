@@ -1,7 +1,14 @@
 .long-essay-container {
   background: #faf6ed;
+  color: #333;
   min-height: 100vh;
   display: flex;
+}
+
+/* 다크 모드 스타일 */
+.long-essay-container.dark-mode {
+  background: #1e1e1e;
+  color: #f0f0f0;
 }
 
 .layout {
@@ -11,7 +18,11 @@
   gap: 1rem;
 }
 
+/* 사이드 패널 고정: 스크롤과 상관없이 위치가 고정되도록 수정 */
 .sidebar-controls {
+  position: fixed; /* 고정 위치 지정 */
+  top: 1rem; /* 상단에서 1rem 간격 */
+  left: 1rem; /* 좌측에서 1rem 간격 */
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -21,7 +32,6 @@
   width: 40px;
   height: 40px;
   border: none;
-  border-radius: 50%;
   background-color: transparent;
   cursor: pointer;
   display: flex;
@@ -32,60 +42,146 @@
 .sidebar-controls button img {
   width: 24px;
   height: 24px;
+  filter: none; /* 기본 이미지 필터 제거 */
 }
 
+.long-essay-container.dark-mode .sidebar-controls button img {
+  filter: invert(1); /* 다크 모드에서 이미지 색상 반전 */
+}
+
+/* 콘텐츠 영역: 사이드 패널이 고정되므로 좌측에 여백 추가 */
 .content-wrapper {
   flex-grow: 1;
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center; /* 중앙 정렬 추가 */
+  align-items: center;
+  margin-left: 80px; /* 고정된 사이드 패널 너비와 여백을 고려하여 추가 */
 }
 
 .topic-popup {
   position: absolute;
-  top: 20%;
+  top: 15%; /* 팝업 위치를 약간 아래로 조정 */
   left: 50%;
   transform: translateX(-50%);
   background-color: #4f9682;
-  color: white;
-  padding: 1.5rem;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  color: white; /* 텍스트 색상 */
+  padding: 2rem; /* 여백 추가 */
+  border-radius: 12px; /* 모서리를 더 둥글게 */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* 그림자 강화 */
   z-index: 10;
-  min-width: 300px;
+  min-width: 600px; /* 최소 너비 증가 */
+  text-align: center; /* 텍스트 중앙 정렬 */
+}
+
+.long-essay-container.dark-mode .topic-popup {
+  background-color: #2a5d4b;
+}
+
+/* 추천 주제 제목 스타일 */
+.topic-popup h2 {
+  font-size: 2rem; /* 제목 크기 증가 */
+  font-weight: bold; /* 굵은 글씨체 */
+  margin-bottom: 1rem; /* 제목과 본문 간격 추가 */
+}
+
+/* 추천 주제 본문 스타일 */
+.topic-popup p {
+  font-size: 1.6rem; /* 본문 글씨 크기 증가 */
+  line-height: 1.8; /* 줄 간격 추가로 가독성 향상 */
 }
 
 .writing-area {
   display: flex;
   flex-direction: column;
-  width: 80%;
+  width: 100%; /* 부모 요소의 너비를 기준으로 */
+  max-width: 800px; /* 최대 너비 제한 */
+  min-width: 800px; /* 최소 너비 제한 */
   margin: 0 auto;
+  margin-bottom: -20px;
   border: 2px solid #4f9682;
-  border-radius: 8px;
-  overflow: hidden; /* 내부 요소들이 border-radius를 침범하지 않도록 */
+  border-bottom: none;
+  border-radius: 8px 8px 0px 0px;
+  overflow: hidden; /* 내부 요소들이 테두리 침범하지 않도록 */
+  align-items: center;
 }
 
 .title-input {
-  width: 100%;
-  padding: 1rem;
-  font-size: 1.2rem;
-  border: none; /* 테두리 제거 */
-  border-bottom: 2px solid #4f9682; /* 하단 구분선만 추가 */
+  width: calc(100% - 5rem);
+  padding: 2rem;
+  font-size: 1.7rem;
+  border: none; /* 개별 테두리 제거 */
+  border-bottom: 2px solid #4f9682; /* 제목과 본문 구분선 */
   background-color: #faf6ed;
 }
 
+.long-essay-container.dark-mode .title-input,
+.long-essay-container.dark-mode .content-input {
+  background-color: #1e1e1e;
+  color: #f0f0f0;
+}
+
 .content-input {
-  width: 100%;
+  width: calc(100% - 5em);
   min-height: calc(100vh - 200px);
-  padding: 1rem;
-  font-size: 1.1rem;
-  border: none; /* 테두리 제거 */
+  padding: 2.5rem;
+  font-size: 1.4rem;
+  border: none;
   background-color: #faf6ed;
-  resize: none; /* 크기 조절 비활성화 */
+  resize: none;
+  overflow-anchor: none; /* 브라우저 기본 스크롤 방지 */
+}
+
+.content-input::placeholder {
+  color: #aaa; /* 플레이스홀더 색상 */
 }
 
 .title-input:focus,
 .content-input:focus {
   outline: none;
+}
+
+/* 저장 옵션 팝오버 스타일 */
+.save-options {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0px; /* 버튼 중앙 정렬을 위해 조정 */
+  background: #faf6ed; /* 기존 배경색과 통일 */
+  border: 2px solid #4f9682; /* 메인 테마 컬러와 동일한 테두리 */
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(79, 150, 130, 0.2); /* 테마 컬러의 그림자 */
+  min-width: 120px;
+  overflow: hidden;
+}
+
+.save-options button {
+  width: 100%;
+  padding: 0.8rem 1.2rem;
+  background: transparent;
+  border: none;
+  color: #333;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.save-options button:hover {
+  background-color: #4f9682;
+  color: #faf6ed;
+}
+
+/* 다크모드 대응 */
+.dark-mode .save-options {
+  background: #2a2a2a;
+  border-color: #2a5d4b;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.dark-mode .save-options button {
+  color: #f0f0f0;
+}
+
+.dark-mode .save-options button:hover {
+  background-color: #2a5d4b;
 }
