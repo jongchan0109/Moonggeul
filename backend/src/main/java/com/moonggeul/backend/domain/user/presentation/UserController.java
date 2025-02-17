@@ -3,6 +3,7 @@ package com.moonggeul.backend.domain.user.presentation;
 import com.moonggeul.backend.domain.user.presentation.dto.request.UpdateUserRequest;
 import com.moonggeul.backend.domain.user.presentation.dto.response.UserSimpleResponse;
 
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
 import org.springframework.data.web.PageableDefault;
@@ -50,7 +51,7 @@ public class UserController {
 	}
 
 	@GetMapping
-	public Slice<UserSimpleResponse> getUsers(
+	public Page<UserSimpleResponse> getUsers(
 		@PageableDefault Pageable pageable,
 		@RequestParam(value = "nickname", required = false) String nickname) {
 		User user = userUtils.getUserFromSecurityContext();
@@ -70,13 +71,13 @@ public class UserController {
 	}
 
 	@GetMapping("/{userId}/following")
-	public Slice<UserSimpleResponse> getFollowing(@PathVariable Long userId, @PageableDefault Pageable pageable,
+	public Page<UserSimpleResponse> getFollowing(@PathVariable Long userId, @PageableDefault Pageable pageable,
 		@RequestParam(defaultValue = "") String nickname) {
 		return userService.getFollowings(nickname, pageable, userId);
 	}
 
 	@GetMapping("/{userId}/follower")
-	public Slice<UserSimpleResponse> getFollowers(@PathVariable Long userId, @PageableDefault Pageable pageable,
+	public Page<UserSimpleResponse> getFollowers(@PathVariable Long userId, @PageableDefault Pageable pageable,
 		@RequestParam(defaultValue = "") String nickname) {
 		return userService.getFollowers(nickname, pageable, userId);
 	}

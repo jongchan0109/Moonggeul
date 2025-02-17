@@ -21,8 +21,8 @@ import com.moonggeul.backend.global.exception.UserNotFoundException;
 
 import lombok.RequiredArgsConstructor;
 
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Slice;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -57,8 +57,8 @@ public class UserServiceImpl implements UserService {
 
 	@Transactional(readOnly = true)
 	@Override
-	public Slice<UserSimpleResponse> findAll(String nickname, Pageable pageable, User currentUser) {
-		Slice<User> all;
+	public Page<UserSimpleResponse> findAll(String nickname, Pageable pageable, User currentUser) {
+		Page<User> all;
 
 		User user = getUser(currentUser.getId());
 
@@ -123,18 +123,18 @@ public class UserServiceImpl implements UserService {
 
 	@Transactional(readOnly = true)
 	@Override
-	public Slice<UserSimpleResponse> getFollowings(String nickname, Pageable pageable, Long userId) {
+	public Page<UserSimpleResponse> getFollowings(String nickname, Pageable pageable, Long userId) {
 		User user = getUser(userId);
-		Slice<Follow> followings = followRepository.findByFromUserIdWithUser(user.getId(),nickname, pageable);
+		Page<Follow> followings = followRepository.findByFromUserIdWithUser(user.getId(),nickname, pageable);
 		return followings.map(follow -> new UserSimpleResponse(follow.getToUser().getUserInfo()));
 
 	}
 
 	@Transactional(readOnly = true)
 	@Override
-	public Slice<UserSimpleResponse> getFollowers(String nickname, Pageable pageable, Long userId) {
+	public Page<UserSimpleResponse> getFollowers(String nickname, Pageable pageable, Long userId) {
 		User user = getUser(userId);
-		Slice<Follow> followers = followRepository.findByToUserIdWithUser(user.getId(), nickname, pageable);
+		Page<Follow> followers = followRepository.findByToUserIdWithUser(user.getId(), nickname, pageable);
 		return followers.map(follow -> new UserSimpleResponse(follow.getFromUser().getUserInfo()));
 	}
 
