@@ -47,7 +47,7 @@ public class SecurityConfig {
                                 .requestMatchers("/api/v1/credentials/test-login/**", "/api/v1/credentials/sign-up-test", "/api/v1/credentials",
                                         "/api/v1/credentials/oauth/link/kakao", "/api/v1/credentials/oauth/kakao",
                                         "/api/v1/credentials/oauth/link/google", "/api/v1/credentials/oauth/google",
-                                        "/api/v1/credentials/oauth/valid/register", "/api/v1/credentials/login",
+                                        "/api/v1/credentials/oauth/valid/register", "/api/v1/credentials/login","/stomp/chat","/**",
                                         "/api/v1/credentials/refresh", "/actuator/health", "/actuator/info", "/actuator/prometheus").permitAll()
                                 .anyRequest().permitAll()
                 );
@@ -68,14 +68,27 @@ public class SecurityConfig {
 //        return source;
 //    }
 
+//    @Bean
+//    public CorsConfigurationSource corsConfigurationSource() {
+//        CorsConfiguration configuration = new CorsConfiguration();
+//        configuration.setAllowedOrigins(Arrays.asList("https://i12b206.p.ssafy.io/", "http://localhost:3000"));
+//        configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"));
+//        configuration.setAllowedHeaders(Arrays.asList("*"));
+//        configuration.setAllowCredentials(true);
+//        configuration.setMaxAge(3600L);
+//
+//        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+//        source.registerCorsConfiguration("/**", configuration);
+//        return source;
+//    }
+
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(Arrays.asList("https://i12b206.p.ssafy.io/", "http://localhost:3000"));
-        configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"));
-        configuration.setAllowedHeaders(Arrays.asList("*"));
-        configuration.setAllowCredentials(true);
-        configuration.setMaxAge(3600L);
+        configuration.setAllowedOrigins(List.of("https://i12b206.p.ssafy.io/", "http://localhost:3000","*")); // ✅ 모든 도메인 허용 (테스트 용도)
+        configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        configuration.setAllowedHeaders(List.of("*"));
+        configuration.setAllowCredentials(false); // ✅ 모든 도메인을 허용할 때는 false 설정
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", configuration);

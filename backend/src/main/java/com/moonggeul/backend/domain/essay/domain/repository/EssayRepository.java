@@ -1,6 +1,7 @@
 package com.moonggeul.backend.domain.essay.domain.repository;
 
 import com.moonggeul.backend.domain.essay.domain.Essay;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -10,7 +11,7 @@ import java.util.Optional;
 
 public interface EssayRepository extends JpaRepository<Essay,Long> {
 
-    Slice<Essay> findByIsDraftFalseOrderByLastModifiedAtDesc(Pageable pageable);
+    Page<Essay> findByIsDraftFalseOrderByLastModifiedAtDesc(Pageable pageable);
 
     @Query("select e from Essay e" +
             " where e.user.id = :userId and e.isDraft = true")
@@ -19,15 +20,15 @@ public interface EssayRepository extends JpaRepository<Essay,Long> {
     @Query("SELECT e FROM Essay e " +
             "WHERE e.isDraft = false " +
             "ORDER BY SIZE(e.essayLikes) DESC, e.lastModifiedAt DESC")
-    Slice<Essay> findAllSortedByLikes(Pageable pageable);
+    Page<Essay> findAllSortedByLikes(Pageable pageable);
 
     @Query("select e from Essay e" +
             " where e.user.id = :userId and e.isDraft = false order by e.lastModifiedAt desc")
-    Slice<Essay> findAllUserEssay(@Param("userId") Long userId, Pageable pageable);
+    Page<Essay> findAllUserEssay(@Param("userId") Long userId, Pageable pageable);
 
     @Query("SELECT e FROM Essay e " +
            "WHERE LOWER(e.title) LIKE LOWER(CONCAT('%', :word, '%')) " +
            "AND e.isDraft = false")
-    Slice<Essay> searchEssays(@Param("word") String word, Pageable pageable);
+    Page<Essay> searchEssays(@Param("word") String word, Pageable pageable);
 
 }

@@ -27,14 +27,12 @@ public class JwtTokenFilter extends OncePerRequestFilter {
 
         String token = jwtTokenProvider.resolveToken(request);
 
-        log.info(": =======================");
-
         if (token != null) {
 
             Authentication authentication = jwtTokenProvider.getAuthentication(token);
             SecurityContextHolder.getContext().setAuthentication(authentication);
         }
-        log.info("여기================");
+
         filterChain.doFilter(request, response);
     }
 
@@ -63,6 +61,11 @@ public class JwtTokenFilter extends OncePerRequestFilter {
         // ✅ 특정 URL이 GET 요청일 때만 필터 제외
         if (path.startsWith("/api/v1/essays") && "GET".equalsIgnoreCase(method)) {
             return true; // GET 요청이면 필터 제외
+        }
+
+        // ✅ 웹소켓 엔드포인트 제외
+        if (path.startsWith("/stomp/chat")) {
+            return true; // 웹소켓 핸드셰이크 요청이면 필터 제외
         }
 
         return excludePaths.stream().anyMatch(path::startsWith); // ✅ 제외할 URL이면 필터 실행 안 함
