@@ -1,42 +1,46 @@
 package com.moonggeul.backend.domain.novel.presentation.dto.response;
 
-import java.time.LocalDateTime;
-
 import com.moonggeul.backend.domain.novel.domain.vo.NovelInfoVo;
-
+import com.moonggeul.backend.domain.paragraph.domain.Paragraph;
 import lombok.Getter;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Getter
 public class NovelDetailResponse {
 
-	private final Long novelId;
-	private final String content;
-	private final String imgUrl;
+    private Long novelId;
+    private String imgUrl;
 
-	private final Integer likeCount;
-	private final Integer commentCount;
+    private Integer likeCount;
+    private Integer commentCount;
 
-	private final String category;
-	private final Double rating;
-	private final String title;
+    private String category;
+    private String title;
 
-	private final LocalDateTime createdAt;
-	private final LocalDateTime lastModifiedAt;
+    private LocalDateTime createdAt;
+    private LocalDateTime lastModifiedAt;
 
-	public NovelDetailResponse(NovelInfoVo novelInfoVo) {
-		this.novelId = novelInfoVo.getNovelId();
-		this.content = novelInfoVo.getContent();
-		this.imgUrl = novelInfoVo.getImgUrl();
+    private Boolean isLiked;
 
-		this.likeCount = novelInfoVo.getLikeCount();
-		this.commentCount = novelInfoVo.getCommentCount();
+    private List<ParagraphInfoDto> paragraphInfoList;
 
-		this.category = novelInfoVo.getCategory();
-		this.rating = novelInfoVo.getRating();
-		this.title = novelInfoVo.getTitle();
+    public NovelDetailResponse(NovelInfoVo novelInfoVO, List<Paragraph> paragraphList, Boolean isLiked) {
 
-		this.createdAt = novelInfoVo.getCreatedAt();
-		this.lastModifiedAt = novelInfoVo.getLastModifiedAt();
-	}
+        novelId = novelInfoVO.getNovelId();
+        title = novelInfoVO.getTitle();
+        category = novelInfoVO.getCategory();
+        imgUrl = novelInfoVO.getImgUrl();
+        likeCount = novelInfoVO.getLikeCount();
+        commentCount = novelInfoVO.getCommentCount();
+        createdAt = novelInfoVO.getCreatedAt();
+        lastModifiedAt = novelInfoVO.getLastModifiedAt();
+        paragraphInfoList = paragraphList.stream()
+            .map(paragraph -> new ParagraphInfoDto(paragraph.getInfo()))
+            .collect(Collectors.toList());
+        this.isLiked = isLiked;
+
+    }
 
 }
