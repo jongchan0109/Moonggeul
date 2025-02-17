@@ -36,6 +36,7 @@ import com.moonggeul.backend.domain.paragraph.presentation.dto.response.Paragrap
 import com.moonggeul.backend.domain.user.domain.User;
 import lombok.RequiredArgsConstructor;
 
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -161,6 +162,13 @@ public class ParagraphServiceImpl implements ParagraphService {
         Slice<Paragraph> paragraphs = paragraphRepository.findByIsClosedFalse(pageable);
 
         return paragraphs.map((paragraph -> new ParagraphIdResponse(paragraph.getId())));
+    }
+
+    @Override
+    public Page<ParagraphDetailResponse> getParagraphs(Long userId, Pageable pageable, User currentUser) {
+        Page<Paragraph> paragraphs = paragraphRepository.findByUserIdAndIsAdoptedFalseAndIsVoteEndTrue(
+            userId, pageable);
+        return paragraphs.map((paragraph) -> createResponse(paragraph, currentUser));
     }
 
     @Scheduled(cron = "0 5,15,25,35,45,55 * * * *")

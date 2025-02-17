@@ -10,6 +10,7 @@ import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.global.utils.user.UserUtils;
 import lombok.RequiredArgsConstructor;
 
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
 import org.springframework.data.web.PageableDefault;
@@ -65,6 +66,12 @@ public class ParagraphController {
     public Slice<ParagraphIdResponse> getCurrentWritingParagraphs(@PageableDefault Pageable pageable) {
         User user = userUtils.getUserFromSecurityContext();
         return paragraphService.getCurrentWritingParagraphs(user, pageable);
+    }
+
+    @GetMapping("/users/my")
+    public Page<ParagraphDetailResponse> getMyParagraphs(@PageableDefault Pageable pageable) {
+        User user = userUtils.getUserFromSecurityContext();
+        return paragraphService.getParagraphs(user.getId(), pageable, user);
     }
 
 }

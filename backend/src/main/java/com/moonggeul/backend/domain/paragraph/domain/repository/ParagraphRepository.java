@@ -51,5 +51,7 @@ public interface ParagraphRepository extends JpaRepository<Paragraph, Long> {
     @Query("SELECT distinct p.novel.id FROM Paragraph p " +
             "WHERE p.isAdopted = true AND p.user.id = :userId")
     Page<Long> findMyAdoptedNovelIds(@Param("userId") Long userId, Pageable pageable);
+
+    Page<Paragraph> findByUserIdAndIsAdoptedFalseAndIsVoteEndTrue(Long userId, Pageable pageable);
 }
 

@@ -4,6 +4,7 @@ import com.moonggeul.backend.domain.paragraph.presentation.dto.response.Paragrap
 import com.moonggeul.backend.domain.paragraph.presentation.dto.response.ParagraphUnlikeDeleteNotification;
 import java.util.List;
 
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
 
@@ -25,4 +26,6 @@ public interface ParagraphService {
     List<ParagraphDetailResponse> getNovelParagraphs(Long novelId, User user);
 
     Slice<ParagraphIdResponse> getCurrentWritingParagraphs(User user, Pageable pageable);
+
+    Page<ParagraphDetailResponse> getParagraphs(Long userId, Pageable pageable, User currentUser);
 }
