@@ -102,8 +102,8 @@ public class EssayController {
     }
 
     @DeleteMapping("/{id}/like")
-    public EssayResponse unlikeEssay(@PathVariable("id") Long essayId) {
-        return essayService.unlikeEssay(essayId);
+    public void unlikeEssay(@PathVariable("id") Long essayId) {
+        essayService.unlikeEssay(essayId);
     }
 
     @PostMapping("comment/{essayId}")
