@@ -165,6 +165,8 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 		ShortEssay shortEssay = findById(shortEssayId);
 		shortEssay.deleteLike(shortEssayLike);
 
+		user = userRepository.findById(user.getId()).orElseThrow(() -> UserNotFoundException.EXCEPTION);
+
 		return ShortEssayLikeDeleteNotification
 			.builder()
 			.sender(new HostInfo(user.getUserInfo()))
