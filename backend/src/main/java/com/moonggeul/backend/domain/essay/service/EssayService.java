@@ -244,11 +244,13 @@ public class EssayService {
     }
 
     @Transactional
-    public Slice<EssayCommentInfoDto> findAllEssayComment(PageRequest pageRequest) {
+    public Slice<EssayCommentInfoDto> findAllEssayComment(Long essayId, PageRequest pageRequest) {
 
         Long currentUserId = securityUtils.getCurrentUserId();
 
-        Slice<EssayComment> sliceEssayComments = essayCommentRepository.findSliceByOrderByCreatedAtDesc(pageRequest);
+        Essay essay = queryEssay(essayId);
+
+        Slice<EssayComment> sliceEssayComments = essayCommentRepository.findSliceByEssayIdOrderByCreatedAtDesc(essay.getId(),pageRequest);
 
         return sliceEssayComments.map(essayComment ->
                 new EssayCommentInfoDto(essayComment.getEssayCommentInfoVo(),essayComment.checkUserIsHost(currentUserId)));

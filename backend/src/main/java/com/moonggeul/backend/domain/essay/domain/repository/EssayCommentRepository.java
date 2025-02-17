@@ -7,5 +7,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface EssayCommentRepository extends JpaRepository<EssayComment, Long> {
 
-    Slice<EssayComment> findSliceByOrderByCreatedAtDesc(Pageable pageable);
+    Slice<EssayComment> findSliceByEssayIdOrderByCreatedAtDesc(Long essayId, Pageable pageable);
 }

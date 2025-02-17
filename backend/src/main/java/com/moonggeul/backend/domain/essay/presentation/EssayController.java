@@ -121,11 +121,12 @@ public class EssayController {
 
     @GetMapping("/comment/{essayId}")
     public Slice<EssayCommentInfoDto> getEssayComment(
+            @PathVariable(name = "essayId") Long essayId,
             @RequestParam(value = "page", defaultValue = "0") Integer page,
             @RequestParam(value = "size", defaultValue = "10") Integer size) {
 
         PageRequest pageRequest = PageRequest.of(page,size, Sort.Direction.DESC,"createdAt");
-        return essayService.findAllEssayComment(pageRequest);
+        return essayService.findAllEssayComment(essayId,pageRequest);
     }
 
 }
