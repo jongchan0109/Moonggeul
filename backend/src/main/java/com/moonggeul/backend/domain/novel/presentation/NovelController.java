@@ -6,13 +6,16 @@ import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelComment
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelResponse;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
 
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelDetailResponse;
 import com.moonggeul.backend.domain.novel.presentation.dto.response.TodayKeywordResponse;
 import com.moonggeul.backend.domain.novel.service.NovelService;
+import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.global.utils.user.UserUtils;
 
 import lombok.RequiredArgsConstructor;
@@ -102,6 +105,13 @@ public class NovelController {
 
 		PageRequest pageRequest = PageRequest.of(page,size, Sort.Direction.DESC,"createdAt");
 		return novelService.findAllNovelComment(pageRequest);
+	}
+
+	@GetMapping("/category")
+	public Page<NovelDetailResponse> searchNovelCategory(@RequestParam(value = "category", defaultValue = "판타지") String category,
+		@PageableDefault Pageable pageable) {
+		User user = userUtils.getUserFromSecurityContext();
+		return novelService.findAllByCategory(pageable,category, user);
 	}
 
 
