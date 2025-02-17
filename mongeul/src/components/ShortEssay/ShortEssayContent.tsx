@@ -2,10 +2,28 @@ import React from "react";
 import Chip from "@mui/material/Chip";
 import Stack from "@mui/material/Stack";
 
-const ShortEssayContent = ({ imgUrl, currentKeywords = [], keywords = [] }) => {
+interface ShortEssayContentProps {
+  imgUrl?: string;
+  currentKeywords?: string[];
+  keywords?: string[];
+  content?: string; // ✅ 추가됨
+  parentWidth?: string;
+  parentHeight?: string;
+}
+
+const ShortEssayContent: React.FC<ShortEssayContentProps> = ({
+  imgUrl,
+  currentKeywords = [],
+  keywords = [],
+  content = "", // ✅ 기본값 추가
+  parentWidth = "400px",
+  parentHeight = "550px",
+}) => {
+  const imageHeight = parseInt(parentHeight) * 0.55; // 부모 높이의 55%로 이미지 크기 조정
+
   return (
     <div style={{ marginTop: "10px", width: "100%" }}>
-      {/* 🔹 키워드 (최대 3개, 선택된 키워드만 스타일 변경) */}
+      {/* 키워드 표시 */}
       {currentKeywords.length > 0 && (
         <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap" }}>
           {currentKeywords.slice(0, 3).map((tag, index) => (
@@ -23,18 +41,18 @@ const ShortEssayContent = ({ imgUrl, currentKeywords = [], keywords = [] }) => {
         </Stack>
       )}
 
-      {/* 🔹 이미지 컨테이너 (크기 고정 & 비율 유지) */}
+      {/* 이미지 영역 */}
       <div
         style={{
-          width: "100%", // 부모 컨테이너 너비 100%
-          height: "300px", // 고정된 높이
+          width: "100%",
+          height: `${imageHeight}px`,
           marginTop: "5px",
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          overflow: "hidden", // 넘치는 이미지 숨기기
+          overflow: "hidden",
           borderRadius: "10px",
-          backgroundColor: "#f0f0f0", // 이미지 없을 경우 대비
+          backgroundColor: "#f0f0f0",
         }}
       >
         {imgUrl ? (
@@ -42,9 +60,9 @@ const ShortEssayContent = ({ imgUrl, currentKeywords = [], keywords = [] }) => {
             src={imgUrl}
             alt="Post"
             style={{
-              width: "100%", // 컨테이너의 너비를 100%로 맞춤
-              height: "100%", // 높이를 컨테이너에 맞춤
-              objectFit: "cover", // 크롭 방식 적용 (이미지 넘치지 않도록)
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
             }}
           />
         ) : (
