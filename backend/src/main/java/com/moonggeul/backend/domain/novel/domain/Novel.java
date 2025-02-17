@@ -42,17 +42,14 @@ public class Novel extends BaseEntity {
 
     private String category;
 
-    private Double rating;
-
     private Boolean isEnd;
 
     @Builder
-    public Novel(String title, String content, String category, Double rating, Boolean isEnd,String imgUrl) {
+    public Novel(String title, String content, String category, Boolean isEnd,String imgUrl) {
         this.title = title;
         this.content = content;
         this.category = category;
         this.isEnd = isEnd;
-        this.rating = rating;
         this.imgUrl = imgUrl;
     }
 
@@ -65,7 +62,6 @@ public class Novel extends BaseEntity {
             .title(title)
             .likeCount(getLikeNum())
             .commentCount(getCommentNum())
-            .rating(rating)
             .createdAt(getCreatedAt())
             .lastModifiedAt(getLastModifiedAt())
             .imgUrl(imgUrl)
