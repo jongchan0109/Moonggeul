@@ -3,6 +3,7 @@ import IntroSection from "../components/IntroSection";
 import ShortEssayList from "../components/ShortEssay/ShortEssayList";
 import ScrollButton from "../components/ScrollButton";
 import axios from "axios";
+import "../styles/ShortEssay/ShortEssayPage.css";
 
 const API_URL = "https://i12b206.p.ssafy.io/api/v1/short-essays/shorts";
 
@@ -66,9 +67,9 @@ const ShortEssayPage = () => {
   }, []);
 
   return (
-    <div>
+    <div className="short">
       {/* 소개 섹션 */}
-      <IntroSection buttonColor="#1976d2" />
+      <IntroSection />
 
       {/* 스크롤 버튼 */}
       <div className="text-center">
@@ -76,8 +77,19 @@ const ShortEssayPage = () => {
       </div>
 
       {/* 단편 에세이 리스트 */}
-      <div ref={shortEssaySectionRef}>
-        <ShortEssayList posts={posts} fetchMore={fetchShortEssays} />
+      <div ref={shortEssaySectionRef} className="short-essay-section">
+        <ShortEssayList
+          posts={posts}
+          fetchMore={fetchShortEssays}
+          isFetching={isFetching}
+          maxItems={3}
+          slidesToShow={3}
+          infinite={false}
+          centerMode={true}
+          initialSlideIndex={1} // 두 번째 슬라이드부터 시작
+          width="350px"
+          height="500px"
+        />
       </div>
     </div>
   );
