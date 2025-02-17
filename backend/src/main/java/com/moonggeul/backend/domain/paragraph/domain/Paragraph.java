@@ -3,6 +3,7 @@ package com.moonggeul.backend.domain.paragraph.domain;
 
 import com.moonggeul.backend.domain.novel.domain.Novel;
 import com.moonggeul.backend.domain.paragraph.domain.vo.ParagraphInfoVo;
+import com.moonggeul.backend.domain.paragraphcomment.domain.ParagraphComment;
 import com.moonggeul.backend.domain.user.domain.User;
 import com.moonggeul.backend.global.database.BaseEntity;
 import jakarta.persistence.*;
@@ -44,6 +45,9 @@ public class Paragraph extends BaseEntity {
 
     @OneToMany(mappedBy = "paragraph", cascade = CascadeType.ALL)
     private final List<ParagraphLike> paragraphLikes = new ArrayList<>();
+
+    @OneToMany(mappedBy = "paragraph",cascade = CascadeType.ALL)
+    private List<ParagraphComment> paragraphComments = new ArrayList<>();
 
     @Builder
     public Paragraph(User user, Novel novel) {

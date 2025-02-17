@@ -6,10 +6,7 @@ import com.moonggeul.backend.global.exception.ExpiredTokenException;
 import com.moonggeul.backend.global.exception.InvalidTokenException;
 import com.moonggeul.backend.global.property.JwtProperties;
 import com.moonggeul.backend.global.security.auth.AuthDetails;
-import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.ExpiredJwtException;
-import io.jsonwebtoken.Jws;
-import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
@@ -57,6 +54,35 @@ public class JwtTokenProvider {
             return rawHeader.substring(jwtProperties.getPrefix().length() + 1);
         }
         return null;
+    }
+
+    public String resolveTokenWeb(String token) {
+
+        if (token != null
+                && token.length() > jwtProperties.getPrefix().length()
+                && token.startsWith(jwtProperties.getPrefix())) {
+            return token.substring(jwtProperties.getPrefix().length() + 1);
+        }
+        return null;
+    }
+
+    //웹소켓에서
+    public void validateToken(final String token) {
+        try {
+            Jwts.parserBuilder().setSigningKey(getSecretKey()).build().parseClaimsJws(token);
+        } catch (io.jsonwebtoken.security.SecurityException | MalformedJwtException e) {
+            throw InvalidTokenException.EXCEPTION;
+        } catch (ExpiredJwtException e) {
+            throw ExpiredTokenException.EXCEPTION;
+        } catch (UnsupportedJwtException e) {
+            throw InvalidTokenException.EXCEPTION;
+        } catch (IllegalArgumentException e) {
+            throw InvalidTokenException.EXCEPTION;
+        }
+    }
+
+    public Long getUserId(String token){
+        return Long.valueOf(getJws(token).getBody().getSubject());
     }
 
     public Authentication getAuthentication(String token) {
