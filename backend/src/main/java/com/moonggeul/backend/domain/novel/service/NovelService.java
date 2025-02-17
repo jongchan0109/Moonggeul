@@ -9,6 +9,7 @@ import com.moonggeul.backend.domain.novel.presentation.dto.response.TodayKeyword
 import com.moonggeul.backend.domain.user.domain.User;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
 
 public interface NovelService {
@@ -35,4 +36,6 @@ public interface NovelService {
     Slice<NovelCommentInfoDto> findAllNovelComment(PageRequest pageRequest);
 
     TodayKeywordResponse getTodayKeyword();
+
+    Page<NovelDetailResponse> findAllByCategory(Pageable pageable, String category, User user);
 }
