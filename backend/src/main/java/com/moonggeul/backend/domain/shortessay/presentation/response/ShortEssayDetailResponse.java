@@ -23,8 +23,8 @@ public class ShortEssayDetailResponse {
 	private final List<String> keywords;
 	private final List<String> currentKeywords;
 
-	private boolean isOwner;
-	private boolean isLiked;
+	private Boolean isOwner;
+	private Boolean isLiked;
 
 	private final LocalDateTime createdAt;
 	private final LocalDateTime lastModifiedAt;
