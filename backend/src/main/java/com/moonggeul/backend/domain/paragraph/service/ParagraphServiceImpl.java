@@ -4,6 +4,7 @@ import com.moonggeul.backend.domain.notification.domain.NotificationType;
 import com.moonggeul.backend.domain.notification.domain.TargetType;
 import com.moonggeul.backend.domain.paragraph.presentation.dto.response.ParagraphLikeNotification;
 import com.moonggeul.backend.domain.paragraph.presentation.dto.response.ParagraphUnlikeDeleteNotification;
+import com.moonggeul.backend.domain.paragraphcomment.service.ChatWriteBackScheduling;
 import com.moonggeul.backend.domain.user.domain.HostInfo;
 import com.moonggeul.backend.global.aop.DeleteNotification;
 import com.moonggeul.backend.global.aop.Notify;
@@ -46,6 +47,7 @@ public class ParagraphServiceImpl implements ParagraphService {
     private final NovelRepository novelRepository;
     private final ParagraphLikeRepository paragraphLikeRepository;
     private final UserUtils userUtils;
+    private final ChatWriteBackScheduling chatWriteBackScheduling;
 
     @Override
     public ParagraphDetailResponse startParagraph(Long novelId, User user) {
@@ -150,6 +152,7 @@ public class ParagraphServiceImpl implements ParagraphService {
     @Scheduled(cron = "0 5,15,25,35,45,55 * * * *")
     public void timeout() {
         paragraphRepository.deleteAllByIsFinalizedFalse();
+        chatWriteBackScheduling.writeBack();
         paragraphRepository.updateAllParagraphsToClosed();
     }
 
