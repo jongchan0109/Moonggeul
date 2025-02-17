@@ -1,4 +1,4 @@
-package com.moonggeul.backend.global.config;
+package com.moonggeul.backend.global.redis;
 
 import org.springframework.cache.CacheManager;
 import org.springframework.cache.annotation.EnableCaching;
