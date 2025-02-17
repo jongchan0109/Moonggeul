@@ -43,6 +43,8 @@ public class EssayComment extends BaseEntity {
                 .essayCommentId(id)
                 .content(content)
                 .hostInfoVO(user.getUserInfo())
+                .createdAt(getCreatedAt())
+                .lastModifiedAt(getLastModifiedAt())
                 .build();
     }
 

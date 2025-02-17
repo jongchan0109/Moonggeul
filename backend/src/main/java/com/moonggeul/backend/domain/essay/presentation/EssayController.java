@@ -124,7 +124,7 @@ public class EssayController {
             @RequestParam(value = "page", defaultValue = "0") Integer page,
             @RequestParam(value = "size", defaultValue = "10") Integer size) {
 
-        PageRequest pageRequest = PageRequest.of(page,size, Sort.Direction.DESC,"createdDate");
+        PageRequest pageRequest = PageRequest.of(page,size, Sort.Direction.DESC,"createdAt");
         return essayService.findAllEssayComment(pageRequest);
     }
 
