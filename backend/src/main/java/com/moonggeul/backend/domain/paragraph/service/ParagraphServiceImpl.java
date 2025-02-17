@@ -2,6 +2,7 @@ package com.moonggeul.backend.domain.paragraph.service;
 
 import com.moonggeul.backend.domain.notification.domain.NotificationType;
 import com.moonggeul.backend.domain.notification.domain.TargetType;
+import com.moonggeul.backend.domain.paragraph.exception.ParagraphTimeEndException;
 import com.moonggeul.backend.domain.paragraph.presentation.dto.response.ParagraphLikeNotification;
 import com.moonggeul.backend.domain.paragraph.presentation.dto.response.ParagraphUnlikeDeleteNotification;
 import com.moonggeul.backend.domain.paragraphcomment.service.ChatWriteBackScheduling;
@@ -9,6 +10,7 @@ import com.moonggeul.backend.domain.user.domain.HostInfo;
 import com.moonggeul.backend.global.aop.DeleteNotification;
 import com.moonggeul.backend.global.aop.Notify;
 import com.moonggeul.backend.global.utils.user.UserUtils;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -57,6 +59,13 @@ public class ParagraphServiceImpl implements ParagraphService {
         if (novel.getIsEnd()) {
             throw NovelIsEndException.EXCEPTION;
         }
+
+        int currentMinute = LocalTime.now().getMinute();
+
+        if (currentMinute % 10 >= 5) {
+            throw ParagraphTimeEndException.EXCEPTION;
+        }
+
         user = userUtils.getUserById(user.getId());
         Paragraph paragraph = Paragraph.builder()
             .user(user)
