@@ -3,7 +3,7 @@ package com.moonggeul.backend.domain.novel.presentation;
 import com.moonggeul.backend.domain.novel.presentation.dto.request.CreateNovelCommentRequest;
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelBriefResponse;
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelCommentInfoDto;
-import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelResponse;
+import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelDetailResponse;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -12,7 +12,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
 
-import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelDetailResponse;
+import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelListResponse;
 import com.moonggeul.backend.domain.novel.presentation.dto.response.TodayKeywordResponse;
 import com.moonggeul.backend.domain.novel.service.NovelService;
 import com.moonggeul.backend.domain.user.domain.User;
@@ -46,7 +46,7 @@ public class NovelController {
 	}
 
 	@GetMapping
-	public Page<NovelDetailResponse> getNovels(
+	public Page<NovelListResponse> getNovels(
 			@RequestParam(value = "page", defaultValue = "0") Integer page,
 			@RequestParam(value = "size", defaultValue = "10") Integer size,
 			@RequestParam(value = "sort", defaultValue = "latest") String sort) {
@@ -57,13 +57,15 @@ public class NovelController {
 
 	// 여기서부터
 	@GetMapping("/{novelId}")
-	public NovelResponse getNovelDetail(@PathVariable("novelId") Long novelId) {
-		return novelService.getNovelDetail(novelId);
+	public NovelDetailResponse getNovelDetail(@PathVariable("novelId") Long novelId) {
+		User user = userUtils.getUserFromSecurityContext();
+		return novelService.getNovelDetail(novelId, user);
 	}
 
 	@GetMapping("/current")
-	public NovelResponse getCurrentNovel() {
-		return novelService.getCurrentNovel();
+	public NovelDetailResponse getCurrentNovel() {
+		User user = userUtils.getUserFromSecurityContext();
+		return novelService.getCurrentNovel(user);
 	}
 
 	@PostMapping("/{novelId}/like")
@@ -85,7 +87,7 @@ public class NovelController {
 	}
 
 	@GetMapping("/my")
-	public Page<NovelDetailResponse> getAdoptedNovels(
+	public Page<NovelListResponse> getAdoptedNovels(
 			@RequestParam(value = "page", defaultValue = "0") Integer page,
 			@RequestParam(value = "size", defaultValue = "10") Integer size) {
 
@@ -108,7 +110,7 @@ public class NovelController {
 	}
 
 	@GetMapping("/category")
-	public Page<NovelDetailResponse> searchNovelCategory(@RequestParam(value = "category", defaultValue = "판타지") String category,
+	public Page<NovelListResponse> searchNovelCategory(@RequestParam(value = "category", defaultValue = "판타지") String category,
 		@PageableDefault Pageable pageable) {
 		User user = userUtils.getUserFromSecurityContext();
 		return novelService.findAllByCategory(pageable,category, user);
