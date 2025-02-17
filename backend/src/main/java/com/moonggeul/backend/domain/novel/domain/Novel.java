@@ -64,6 +64,7 @@ public class Novel extends BaseEntity {
             .category(category)
             .title(title)
             .likeCount(getLikeNum())
+            .commentCount(getCommentNum())
             .rating(rating)
             .createdAt(getCreatedAt())
             .lastModifiedAt(getLastModifiedAt())
