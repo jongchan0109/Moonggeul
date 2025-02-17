@@ -66,7 +66,7 @@ public class EssayController {
         return essayService.findAllEssay(pageRequest, sort);
     }
 
-    @GetMapping("users/{userId}")
+    @GetMapping("/users/{userId}")
     public Slice<EssayResponse> getUserEssays(
             @PathVariable Long userId,
             @RequestParam(value = "page", defaultValue = "0") Integer page,
@@ -76,7 +76,7 @@ public class EssayController {
         return essayService.findAllUsersEssay(userId, pageRequest);
     }
 
-    @GetMapping("users/my")
+    @GetMapping("/users/my")
     public Slice<EssayResponse> getMyEssays(
             @RequestParam(value = "page", defaultValue = "0") Integer page,
             @RequestParam(value = "size", defaultValue = "10") Integer size) {
@@ -106,7 +106,7 @@ public class EssayController {
          essayService.unlikeEssay(essayId);
     }
 
-    @PostMapping("comment/{essayId}")
+    @PostMapping("/comment/{essayId}")
     public void createEssayComment(
             @PathVariable("essayId") Long essayId,
             @RequestBody CreateEssayCommentRequest createEssayCommentRequest) {
@@ -114,12 +114,12 @@ public class EssayController {
         essayService.createEssayComment(essayId, createEssayCommentRequest);
     }
 
-    @DeleteMapping("comment/{commentId}")
+    @DeleteMapping("/comment/{commentId}")
     public void deleteEssayComment(@PathVariable("commentId") Long commentId) {
         essayService.deleteEssayComment(commentId);
     }
 
-    @GetMapping("comment/{essayId}")
+    @GetMapping("/comment/{essayId}")
     public Slice<EssayCommentInfoDto> getEssayComment(
             @RequestParam(value = "page", defaultValue = "0") Integer page,
             @RequestParam(value = "size", defaultValue = "10") Integer size) {
