@@ -23,6 +23,7 @@ import com.moonggeul.backend.global.utils.security.SecurityUtils;
 import com.moonggeul.backend.global.utils.user.UserUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -216,6 +217,13 @@ public class NovelServiceImpl implements NovelService {
 	public TodayKeywordResponse getTodayKeyword() {
 		NovelCategory category = getCategory();
 		return new TodayKeywordResponse(category.getValue());
+	}
+
+	@Override
+	public Page<NovelDetailResponse> findAllByCategory(Pageable pageable, String category, User user) {
+		Page<Novel> novels = novelRepository.findByCategory(category, pageable);
+		return novels.map(novel -> new NovelDetailResponse(novel.getNovelInfo()));
+
 	}
 
 	private boolean checkLike(Novel novel, Long currentUserId) {
