@@ -11,6 +11,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.*;
 
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelDetailResponse;
+import com.moonggeul.backend.domain.novel.presentation.dto.response.TodayKeywordResponse;
 import com.moonggeul.backend.domain.novel.service.NovelService;
 import com.moonggeul.backend.global.utils.user.UserUtils;
 
@@ -35,6 +36,11 @@ public class NovelController {
 //		User user = userUtils.getUserFromSecurityContext();
 //		return novelService.getNovel(novelId, user);
 //	}
+
+	@GetMapping("/keywords")
+	public TodayKeywordResponse getTodayKeyword() {
+		return novelService.getTodayKeyword();
+	}
 
 	@GetMapping
 	public Page<NovelDetailResponse> getNovels(
