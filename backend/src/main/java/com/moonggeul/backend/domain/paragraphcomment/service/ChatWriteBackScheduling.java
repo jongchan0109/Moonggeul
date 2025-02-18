@@ -36,14 +36,9 @@ public class ChatWriteBackScheduling {
                 ZSetOperations.TypedTuple<ChatMessageSaveDto> chatMessageDto = cursor.next();
                 ChatMessageSaveDto chatMessage = chatMessageDto.getValue();
 
-//                if (paragraphRepository.existsById(Long.valueOf(chatMessage.getParagraphId()))) {
-//                    chatList.add(chatMessage);
-//                }
-
                 if (chatMessage.getParagraphId() != null && paragraphRepository.existsById(Long.valueOf(chatMessage.getParagraphId()))) {
                     chatList.add(chatMessage);
                 }
-
 
             }
 

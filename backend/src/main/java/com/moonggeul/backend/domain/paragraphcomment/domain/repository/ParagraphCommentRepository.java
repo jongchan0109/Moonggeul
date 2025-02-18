@@ -7,6 +7,6 @@ import java.util.List;
 
 public interface ParagraphCommentRepository extends JpaRepository<ParagraphComment, Long> {
 
-    List<ParagraphComment> findByParagraphIdOrderByCreatedAtDesc(Long paragraphId);
+    List<ParagraphComment> findByParagraphIdOrderByCreatedAtAsc(Long paragraphId);
 
 }

@@ -3,6 +3,7 @@ package com.moonggeul.backend.domain.paragraphcomment.service;
 import com.moonggeul.backend.domain.essay.exception.EssayNotFoundException;
 import com.moonggeul.backend.domain.essay.presentation.dto.request.CreateEssayCommentRequest;
 import com.moonggeul.backend.domain.paragraph.domain.Paragraph;
+import com.moonggeul.backend.domain.paragraph.domain.repository.ParagraphLikeRepository;
 import com.moonggeul.backend.domain.paragraph.domain.repository.ParagraphRepository;
 import com.moonggeul.backend.domain.paragraphcomment.domain.MessageType;
 import com.moonggeul.backend.domain.paragraphcomment.domain.ParagraphComment;
@@ -49,6 +50,7 @@ public class ChatRedisCacheService {
     private final ParagraphCommentRepository paragraphCommentRepository;
     private final UserUtils userUtils;
     private final SecurityUtils securityUtils;
+    private final ParagraphLikeRepository paragraphLikeRepository;
 
     @PostConstruct
     private void init() {
@@ -94,33 +96,36 @@ public class ChatRedisCacheService {
         return ((Long) localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()).doubleValue();
     }
 
+    @Transactional
     public ChatResponse getChatsFromRedis(Long paragraphId) {
-        // 1️⃣ 해당 paragraph의 isFinalized 상태 조회
-        boolean isFinalized = paragraphRepository.findById(paragraphId)
-                .map(Paragraph::getIsFinalized)  // isFinalized 필드 가져오기
+        Long userId = securityUtils.getCurrentUserId();
+
+        Paragraph paragraph = paragraphRepository.findById(paragraphId)
                 .orElseThrow(() -> new IllegalArgumentException("해당 paragraphId가 존재하지 않습니다: " + paragraphId));
 
-        // 2️⃣ 만약 isFinalized가 true라면, DB에서 데이터를 조회
+        boolean isFinalized = paragraph.getIsFinalized();
+        boolean isLiked = paragraphLikeRepository.existsByParagraphAndUser(paragraph, userUtils.getUserById(userId));
+        int likeCount = paragraph.getLikeNum();
+
         if (isFinalized) {
-            List<ChatMessageSaveDto> dbChatMessages = paragraphCommentRepository.findByParagraphIdOrderByCreatedAtDesc(paragraphId)
+            List<ChatMessageSaveDto> dbChatMessages = paragraphCommentRepository.findByParagraphIdOrderByCreatedAtAsc(paragraphId)
                     .stream()
                     .map(this::convert) // Entity -> DTO 변환
                     .toList();
 
-            return new ChatResponse("", dbChatMessages);
+            return new ChatResponse(paragraph.getContent(), paragraph.getUser().getId(), isLiked, likeCount, dbChatMessages);
         }
 
-        // 3️⃣ isFinalized가 false면 Redis에서 데이터 조회 (기존 로직 유지)
-        Set<ChatMessageSaveDto> chatMessageSaveDtoSet = zSetOperations.reverseRange(CHAT_SORTED_SET_ + paragraphId, 0, -1);
+        Set<ChatMessageSaveDto> chatMessageSaveDtoSet = zSetOperations.range(CHAT_SORTED_SET_ + paragraphId, 0, -1);
         Set<ChatMessageSaveDto> s = zSetOperations.reverseRange(WRITE_SORTED_SET_ + paragraphId, 0, 0);
         List<ChatMessageSaveDto> chatMessageSaveDtos = new ArrayList<>(chatMessageSaveDtoSet);
 
         if (s.isEmpty()) {
-            return new ChatResponse("", chatMessageSaveDtos);
+            return new ChatResponse("", paragraph.getUser().getId(), isLiked, likeCount, chatMessageSaveDtos);
         }
 
         ChatMessageSaveDto next = s.iterator().next();
-        return new ChatResponse(next.getMessage(), chatMessageSaveDtos);
+        return new ChatResponse(next.getMessage(), next.getUserId(), isLiked, likeCount, chatMessageSaveDtos);
     }
 
     @Transactional
@@ -154,7 +159,6 @@ public class ChatRedisCacheService {
                 .type(chatMessageRequest.getMessageType())
                 .message(chatMessageRequest.getMessage())
                 .userId(userId)
-                //.createdAt(String.valueOf(LocalDateTime.now()))
                 .createdAt(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss.SSS")))
                 .build();
     }
@@ -163,6 +167,7 @@ public class ChatRedisCacheService {
         return ChatMessageSaveDto.builder()
                 .paragraphId(String.valueOf(paragraphComment.getParagraph().getId()))
                 .message(paragraphComment.getMessage())
+                .type(MessageType.CHAT)
                 .userId(paragraphComment.getUser().getId())
                 .createdAt(paragraphComment.getCreatedAt())
                 .build();
@@ -189,10 +194,5 @@ public class ChatRedisCacheService {
                 .createdAt(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss.SSS")))
                 .build();
     }
-
-
-
-
-
 
 }
