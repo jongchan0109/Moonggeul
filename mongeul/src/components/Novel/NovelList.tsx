@@ -1,7 +1,9 @@
+// src/components/Novel/NovelList.tsx
 import React from "react";
 import { Box, Typography } from "@mui/material";
 import NovelCard from "./NovelCard";
 
+// Novel 타입을 export합니다.
 export interface Novel {
   novelId: number;
   content: string;
@@ -28,6 +30,26 @@ const NovelList: React.FC<NovelListProps> = ({
   currentPage = 0,
   columns,
 }) => {
+  const renderCards = () => {
+    if (novels.length === 0) {
+      return (
+        <Typography variant="body1" color="text.secondary">
+          등록된 글이 없습니다.
+        </Typography>
+      );
+    }
+    return novels.map((novel, idx) => (
+      <NovelCard
+        key={novel.novelId}
+        category={novel.category}
+        title={novel.title}
+        imgUrl={novel.imgUrl}
+        likeCount={novel.likeCount}
+        isNew={currentPage === 0 && idx < 6}
+      />
+    ));
+  };
+
   return (
     <Box sx={{ p: 2 }}>
       {columns ? (
@@ -40,22 +62,7 @@ const NovelList: React.FC<NovelListProps> = ({
             textAlign: "left",
           }}
         >
-          {novels.length > 0 ? (
-            novels.map((novel, idx) => (
-              <NovelCard
-                key={novel.novelId}
-                category={novel.category}
-                title={novel.title}
-                imgUrl={novel.imgUrl}
-                likeCount={novel.likeCount}
-                isNew={currentPage === 0 && idx < 6}
-              />
-            ))
-          ) : (
-            <Typography variant="body1" color="text.secondary">
-              등록된 글이 없습니다.
-            </Typography>
-          )}
+          {renderCards()}
         </Box>
       ) : (
         <Box
@@ -66,22 +73,7 @@ const NovelList: React.FC<NovelListProps> = ({
             justifyContent: "center",
           }}
         >
-          {novels.length > 0 ? (
-            novels.map((novel, idx) => (
-              <NovelCard
-                key={novel.novelId}
-                category={novel.category}
-                title={novel.title}
-                imgUrl={novel.imgUrl}
-                likeCount={novel.likeCount}
-                isNew={currentPage === 0 && idx < 6}
-              />
-            ))
-          ) : (
-            <Typography variant="body1" color="text.secondary">
-              등록된 글이 없습니다.
-            </Typography>
-          )}
+          {renderCards()}
         </Box>
       )}
     </Box>

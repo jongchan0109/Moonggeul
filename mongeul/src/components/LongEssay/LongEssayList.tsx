@@ -15,7 +15,7 @@ interface HostInfo {
   profilePath?: string;
 }
 
-interface Essay {
+export interface Essay {
   essayId: number;
   title: string;
   sentence: string;
@@ -126,7 +126,6 @@ const LongEssayList: React.FC<LongEssayListProps> = ({
           count={totalPages}
           page={page + 1}
           onChange={(event, value) => setPage(value - 1)}
-          shape="rounded"
           color="primary"
           sx={{ display: "flex", justifyContent: "center", mt: 3 }}
         />
