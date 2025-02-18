@@ -1,7 +1,6 @@
 package com.moonggeul.backend.domain.novel.domain.vo;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
 import lombok.Builder;
 import lombok.Getter;
@@ -11,7 +10,6 @@ import lombok.Getter;
 public class NovelInfoVo {
 
 	private final Long novelId;
-	private final String content;
 	private final String imgUrl;
 
 	private final Integer likeCount;

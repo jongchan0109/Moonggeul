@@ -15,7 +15,6 @@ public class NovelBriefResponse {
     private Integer commentCount;
     private boolean isLiked;
 
-    private  String category;
     private  String title;
 
     private LocalDateTime createdAt;
@@ -26,7 +25,6 @@ public class NovelBriefResponse {
         novelId = novelInfoVo.getNovelId();
         imgUrl = novelInfoVo.getImgUrl();
         title = novelInfoVo.getTitle();
-        category = novelInfoVo.getContent();
         createdAt = novelInfoVo.getCreatedAt();
         lastModifiedAt = novelInfoVo.getLastModifiedAt();
         likeCount = likeCnt;
