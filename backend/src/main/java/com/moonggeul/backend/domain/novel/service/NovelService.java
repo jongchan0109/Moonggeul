@@ -36,4 +36,6 @@ public interface NovelService {
     TodayKeywordResponse getTodayKeyword();
 
     Page<NovelListResponse> findAllByCategory(Pageable pageable, String category, User user);
+
+    Page<NovelListResponse> findAllByWord(Pageable pageable, String word, User user);
 }
