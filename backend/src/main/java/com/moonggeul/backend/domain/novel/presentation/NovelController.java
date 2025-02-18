@@ -120,7 +120,7 @@ public class NovelController {
 	public Page<NovelListResponse> searchNovel(@RequestParam(value = "word", defaultValue = "판타지") String word,
 													   @PageableDefault Pageable pageable) {
 		User user = userUtils.getUserFromSecurityContext();
-		return novelService.findAllByCategory(pageable,word, user);
+		return novelService.findAllByWord(pageable,word, user);
 	}
 
 
