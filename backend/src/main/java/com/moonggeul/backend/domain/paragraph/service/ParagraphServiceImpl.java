@@ -1,5 +1,6 @@
 package com.moonggeul.backend.domain.paragraph.service;
 
+import com.moonggeul.backend.domain.essay.domain.Essay;
 import com.moonggeul.backend.domain.notification.domain.NotificationType;
 import com.moonggeul.backend.domain.notification.domain.TargetType;
 import com.moonggeul.backend.domain.paragraph.exception.ParagraphTimeEndException;
@@ -171,7 +172,7 @@ public class ParagraphServiceImpl implements ParagraphService {
         return paragraphs.map((paragraph) -> createResponse(paragraph, currentUser));
     }
 
-    @Scheduled(cron = "0 5,15,25,35,45,55 * * * *")
+   @Scheduled(cron = "0 5,15,25,35,45,55 * * * *")
     public void timeout() {
         paragraphRepository.deleteAllByIsFinalizedFalse();
         chatWriteBackScheduling.writeBack();

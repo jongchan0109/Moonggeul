@@ -101,4 +101,8 @@ public class Paragraph extends BaseEntity {
     public void voteEnd() {
         this.isVoteEnd = true;
     }
+
+    public int getLikeNum() {
+        return paragraphLikes.size();
+    }
 }
