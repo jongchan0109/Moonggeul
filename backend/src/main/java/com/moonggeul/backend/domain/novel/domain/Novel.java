@@ -74,4 +74,8 @@ public class Novel extends BaseEntity {
     public int getCommentNum() {
         return novelComments.size();
     }
+
+    public void writeNovelCover(String imgUrl) {
+        this.imgUrl = imgUrl;
+    }
 }
