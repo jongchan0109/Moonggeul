@@ -83,3 +83,37 @@
   color: gray;
   margin-top: 5px;
 }
+
+/* 슬라이더 전체 컨테이너를 가운데로 */
+.banner-carousel {
+  max-width: 1200px; /* 원하는 너비 */
+  margin: 0 auto;
+  /* 배경색, 패딩 등 원하면 추가 */
+}
+
+/* 배너 이미지/비디오의 고정 크기 설정 */
+.banner-img {
+  border-radius: 7px;
+  display: block;
+  margin: 0 auto;
+  width: 550px; /* 원하는 고정 폭 */
+  height: 275px; /* 원하는 고정 높이 */
+  object-fit: cover; /* 이미지를 프레임에 맞춰 자를지 조정 (cover/contain 등) */
+}
+
+/* 배너 영역 정렬, 텍스트 스타일 등 다른 스타일도 여기에 추가 가능 */
+.banner-slide {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+"
+" .banner-text {
+  position: absolute;
+  color: #fff;
+  left: 20px;
+  /* 배너 텍스트 위치나 스타일을 원하시는 대로 조정하세요 */
+  bottom: 20px;
+  left: 20px;
+}
