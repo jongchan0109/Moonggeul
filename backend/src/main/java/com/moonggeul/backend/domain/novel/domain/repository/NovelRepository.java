@@ -28,4 +28,8 @@ public interface NovelRepository extends JpaRepository<Novel, Long> {
 	@Query("SELECT n FROM Novel n WHERE n.category = :category ORDER BY n.createdAt DESC")
 	Page<Novel> findByCategory(@Param("category") String category, Pageable pageable);
 
+	@Query("SELECT n FROM Novel n WHERE n.category LIKE %:word% OR n.title LIKE %:word% ORDER BY n.createdAt DESC")
+	Page<Novel> findByWord(@Param("word") String word, Pageable pageable);
+
+
 }

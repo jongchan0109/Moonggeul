@@ -109,11 +109,11 @@ public class NovelController {
 		return novelService.findAllNovelComment(pageRequest);
 	}
 
-	@GetMapping("/category")
-	public Page<NovelListResponse> searchNovelCategory(@RequestParam(value = "category", defaultValue = "판타지") String category,
+	@GetMapping("/search")
+	public Page<NovelListResponse> searchNovelCategory(@RequestParam(value = "word", defaultValue = "판타지") String word,
 		@PageableDefault Pageable pageable) {
 		User user = userUtils.getUserFromSecurityContext();
-		return novelService.findAllByCategory(pageable,category, user);
+		return novelService.findAllByCategory(pageable,word, user);
 	}
 
 

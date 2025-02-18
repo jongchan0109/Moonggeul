@@ -212,8 +212,8 @@ public class NovelServiceImpl implements NovelService {
 	}
 
 	@Override
-	public Page<NovelListResponse> findAllByCategory(Pageable pageable, String category, User user) {
-		Page<Novel> novels = novelRepository.findByCategory(category, pageable);
+	public Page<NovelListResponse> findAllByCategory(Pageable pageable, String word, User user) {
+		Page<Novel> novels = novelRepository.findByWord(word, pageable);
 		return novels.map(novel -> new NovelListResponse(novel.getNovelInfo()));
 
 	}
