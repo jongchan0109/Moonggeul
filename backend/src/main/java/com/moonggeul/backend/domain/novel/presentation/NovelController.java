@@ -95,7 +95,7 @@ public class NovelController {
 		return novelService.findMyAdoptedNovel(pageRequest);
 	}
 
-	@GetMapping("/{userId}")
+	@GetMapping("/users/{userId}")
 	public Page<NovelListResponse> getAdoptedNovels(@PathVariable(name = "userId") Long userId,
 		@PageableDefault Pageable pageable) {
 		return novelService.findByUserId(pageable, userId);
