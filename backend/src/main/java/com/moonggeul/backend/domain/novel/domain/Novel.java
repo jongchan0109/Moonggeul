@@ -78,4 +78,8 @@ public class Novel extends BaseEntity {
     public void writeNovelCover(String imgUrl) {
         this.imgUrl = imgUrl;
     }
+
+    public void writeNovelTitle(String title) {
+        this.title = title;
+    }
 }

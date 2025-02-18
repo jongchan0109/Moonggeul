@@ -68,9 +68,10 @@ public class NovelServiceImpl implements NovelService {
 		Novel beforeNovel = novelRepository.findLatestNovel().orElseThrow(() -> NovelNotFoundException.EXCEPTION);
 		beforeNovel.endTime();
 
-		// createTitle()
+		String title = createTitle(beforeNovel);
 		String imgUrl = createCover(beforeNovel, aiUser);
 		beforeNovel.writeNovelCover(imgUrl);
+		beforeNovel.writeNovelTitle(title);
 
 		NovelCategory category = getCategory();
 		Map<String, Object> request = new HashMap<>();
@@ -96,6 +97,23 @@ public class NovelServiceImpl implements NovelService {
 		paragraph.voteEnd();
 
 		paragraphRepository.save(paragraph);
+	}
+
+	private String createTitle(Novel novel) {
+		List<Paragraph> paragraphs = paragraphRepository.findAdoptedParagraphsByNovelOrderByOldest(novel.getId());
+
+		StringBuilder sb = new StringBuilder();
+
+		for (Paragraph paragraph : paragraphs) {
+			sb.append(paragraph.getContent());
+			sb.append("\n");
+		}
+
+		Map<String, Object> request = new HashMap<>();
+		request.put("category", novel.getCategory());
+		request.put("content", sb.toString());
+		Map<String, Object> response = novelClient.createNovelContent(request);
+		return (String)response.get("title");
 	}
 
 	private String createCover(Novel novel, User aiUser) {
