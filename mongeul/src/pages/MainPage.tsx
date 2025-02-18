@@ -16,6 +16,7 @@ import CustomButton from "../components/CustomButton";
 import "../styles/MainPage.css";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import "../declare.d";
 
 const SHORT_ESSAY_API =
   "https://i12b206.p.ssafy.io/api/v1/short-essays/not-login";
