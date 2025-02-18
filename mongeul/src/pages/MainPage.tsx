@@ -16,39 +16,41 @@ import CustomButton from "../components/CustomButton";
 import "../styles/MainPage.css";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import IntroNovel from "../components/Novel/IntroNovel";
+
+// assets 폴더의 파일들
+import banner1 from "../assets/banners/banner1.jpg";
+import banner2 from "../assets/banners/banner2.jpg";
+import banner3 from "../assets/banners/banner3.jpg";
+import previewVideo from "../assets/banners/preview.mp4";
 
 const SHORT_ESSAY_API =
   "https://i12b206.p.ssafy.io/api/v1/short-essays/not-login";
 const LONG_ESSAY_API = "https://i12b206.p.ssafy.io/api/v1/essays";
 const NOVEL_API = "https://i12b206.p.ssafy.io/api/v1/novels";
 
+// 배너 데이터의 타입 정의
+interface BannerItem {
+  type: "image" | "video";
+  src: string;
+  title: string;
+  description: string;
+}
+
 const MainPage: React.FC = () => {
-  const navigate = useNavigate();
-
-  // 메인페이지 전반에 사용되는 카테고리 (단필/장필은 기존, 연필은 아래 novelCategories 사용)
-  const categories = [
-    "마감임박",
-    "패키지",
-    "국내숙소",
-    "해외숙소",
-    "투어·티켓",
-  ];
-
   // 단필 데이터
   const [shortEssays, setShortEssays] = useState<any[]>([]);
   const shortEssaySize = 4;
 
-  // 장필 데이터 (4개만 보여주기)
+  // 장필 데이터
   const [longEssays, setLongEssays] = useState<any[]>([]);
   const longEssaySize = 4;
 
-  // 연필(소설) 데이터 및 필터/페이지 상태 (메인페이지용 Novel 섹션)
+  // 연필(소설) 데이터 및 필터/페이지 상태
   const [novels, setNovels] = useState<Novel[]>([]);
-  // novelPage 추가 – 0-based index (페이지네이션은 제거할 것이므로 고정값으로 0 사용해도 됨)
   const [novelPage, setNovelPage] = useState<number>(0);
   const [novelTotalPages, setNovelTotalPages] = useState<number>(0);
   const [novelLoading, setNovelLoading] = useState<boolean>(false);
-  // 연필 카테고리 목록
   const novelCategories = [
     "전체",
     "판타지",
@@ -60,7 +62,7 @@ const MainPage: React.FC = () => {
   ];
   const [selectedNovelCategory, setSelectedNovelCategory] =
     useState<string>("전체");
-  const novelSize = 4; // 메인페이지에서는 4개씩 표시
+  const novelSize = 4;
 
   // 단필 API 호출
   useEffect(() => {
@@ -165,30 +167,31 @@ const MainPage: React.FC = () => {
     arrows: true,
   };
 
-  const bannerImages = [
+  // 배너 데이터 배열 (로컬 파일 사용, type: "image" 또는 "video")
+  const bannerItems: BannerItem[] = [
     {
-      imgUrl:
-        "https://lh4.googleusercontent.com/proxy/ge-W0qefgtQ_IJHa5leZqC6R9T9IfMDlY47Nl92B87N8xcoeG9QUc0oh9NCsCUxsed85vWZhYdazbRfvaNzRIqUcCTZgqlnyL7V_syHSk3VjbKFZjD7v",
+      type: "image",
+      src: banner1,
       title: "장필 - 미션을 통한 나만의 글",
       description: "당신의 인생 이야기를 장필로 완성하세요",
     },
     {
-      imgUrl:
-        "https://lh4.googleusercontent.com/proxy/ge-W0qefgtQ_IJHa5leZqC6R9T9IfMDlY47Nl92B87N8xcoeG9QUc0oh9NCsCUxsed85vWZhYdazbRfvaNzRIqUcCTZgqlnyL7V_syHSk3VjbKFZjD7v",
+      type: "image",
+      src: banner2,
       title: "단필 - 키워드로 시작하는 짧은 글",
       description: "간결하지만 강렬한 단필로 소통하세요",
     },
     {
-      imgUrl:
-        "https://lh4.googleusercontent.com/proxy/ge-W0qefgtQ_IJHa5leZqC6R9T9IfMDlY47Nl92B87N8xcoeG9QUc0oh9NCsCUxsed85vWZhYdazbRfvaNzRIqUcCTZgqlnyL7V_syHSk3VjbKFZjD7v",
+      type: "image",
+      src: banner3,
       title: "연필 - 쉽게 만드는 릴레이 소설",
       description: "여러 사람이 함께하는 창작의 즐거움, 연필에서 시작됩니다",
     },
     {
-      imgUrl:
-        "https://lh4.googleusercontent.com/proxy/ge-W0qefgtQ_IJHa5leZqC6R9T9IfMDlY47Nl92B87N8xcoeG9QUc0oh9NCsCUxsed85vWZhYdazbRfvaNzRIqUcCTZgqlnyL7V_syHSk3VjbKFZjD7v",
-      title: "마이페이지 - 친구들과 연결하는 나만의 공간",
-      description: "친구들과 소통하며 당신의 이야기를 공유하세요",
+      type: "video",
+      src: banner3,
+      title: "미리보기 영상",
+      description: "이곳에서 서비스를 미리 체험해보세요",
     },
   ];
 
@@ -197,13 +200,23 @@ const MainPage: React.FC = () => {
       {/* 배너 캐러셀 */}
       <Box className="banner-carousel">
         <Slider {...carouselSettings}>
-          {bannerImages.map((banner, index) => (
+          {bannerItems.map((banner, index) => (
             <Box key={index} className="banner-slide">
-              <img
-                src={banner.imgUrl}
-                alt={banner.title}
-                className="banner-img"
-              />
+              {banner.type === "image" ? (
+                <img
+                  src={banner.src}
+                  alt={banner.title}
+                  className="banner-img"
+                />
+              ) : (
+                <video
+                  src={banner.src}
+                  autoPlay
+                  loop
+                  muted
+                  className="banner-img"
+                />
+              )}
               <Box className="banner-text">
                 <Typography variant="h6" fontWeight="bold">
                   {banner.title}
@@ -216,7 +229,7 @@ const MainPage: React.FC = () => {
       </Box>
 
       {/* 단필 섹션 */}
-      <section className="section-short">
+      <section>
         <Box textAlign="center" mt={20} mb={3}>
           <Typography variant="h5" fontWeight="bold">
             단필
@@ -242,7 +255,7 @@ const MainPage: React.FC = () => {
         </Box>
       </section>
 
-      {/* 장필 섹션 (4개만, 페이지네이션 없음) */}
+      {/* 장필 섹션 */}
       <section className="section">
         <Typography variant="h5" fontWeight="bold" mb={2}>
           장필
@@ -262,7 +275,7 @@ const MainPage: React.FC = () => {
         </Box>
       </section>
 
-      {/* 연필 섹션 (NovelPage와 유사, size=4, 페이지네이션 없음) */}
+      {/* 연필 섹션 */}
       <section className="section">
         <Typography variant="h5" fontWeight="bold" mb={2}>
           연필 랭킹
