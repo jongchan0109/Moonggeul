@@ -95,6 +95,13 @@ public class NovelController {
 		return novelService.findMyAdoptedNovel(pageRequest);
 	}
 
+	@GetMapping("/{userId}")
+	public Page<NovelListResponse> getAdoptedNovels(@PathVariable(name = "userId") Long userId,
+		@PageableDefault Pageable pageable) {
+		return novelService.findByUserId(pageable, userId);
+	}
+
+
 	@DeleteMapping("comment/{commentId}")
 	public void deleteNovelComment(@PathVariable("commentId") Long commentId) {
 		novelService.deleteNovelComment(commentId);

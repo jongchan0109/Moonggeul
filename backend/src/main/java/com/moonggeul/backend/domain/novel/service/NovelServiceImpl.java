@@ -225,6 +225,14 @@ public class NovelServiceImpl implements NovelService {
 		return novels.map(novel -> new NovelListResponse(novel.getNovelInfo()));
 	}
 
+	@Override
+	public Page<NovelListResponse> findByUserId(Pageable pageable, Long userId) {
+		Page<Long> novelIdPage = paragraphRepository.findMyAdoptedNovelIds(userId, pageable);
+
+		Page<Novel> pageNovel = novelRepository.findNovelsByIds(novelIdPage.getContent(), pageable);
+
+		return pageNovel.map(novel -> new NovelListResponse(novel.getNovelInfo()));
+	}
 
 	private boolean checkLike(Novel novel, Long currentUserId) {
 		User user = userUtils.getUserById(currentUserId);

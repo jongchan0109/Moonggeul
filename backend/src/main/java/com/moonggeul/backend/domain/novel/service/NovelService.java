@@ -38,4 +38,6 @@ public interface NovelService {
     Page<NovelListResponse> findAllByCategory(Pageable pageable, String category, User user);
 
     Page<NovelListResponse> findAllByWord(Pageable pageable, String word, User user);
+
+    Page<NovelListResponse> findByUserId(Pageable pageable, Long userId);
 }
