@@ -16,7 +16,6 @@ import CustomButton from "../components/CustomButton";
 import "../styles/MainPage.css";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-<<<<<<< HEAD
 import IntroNovel from "../components/Novel/IntroNovel";
 
 // assets 폴더의 파일들
@@ -24,9 +23,7 @@ import banner1 from "../assets/banners/banner1.jpg";
 import banner2 from "../assets/banners/banner2.jpg";
 import banner3 from "../assets/banners/banner3.jpg";
 import previewVideo from "../assets/banners/preview.mp4";
-=======
 import "../declare.d";
->>>>>>> front
 
 const SHORT_ESSAY_API =
   "https://i12b206.p.ssafy.io/api/v1/short-essays/not-login";
