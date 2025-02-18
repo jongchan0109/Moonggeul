@@ -14,4 +14,7 @@ public interface NovelClient {
 
 	@PostMapping("/ai/create-novel-cover")
 	Map<String, Object> createNovelCover(@RequestBody Map<String, Object> request);
+
+	@PostMapping("/ai/create-novel-title")
+	Map<String, Object> createNovelTitle(@RequestBody Map<String, Object> request);
 }
