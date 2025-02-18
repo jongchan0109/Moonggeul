@@ -4,11 +4,6 @@ import ShortEssayHeader from "../ShortEssay/ShortEssayHeader";
 import KeywordList from "../KeywordList";
 import "../../styles/LongEssay/LongEssayList.css";
 
-/**
- * LongEssayList.css: 리스트(그리드) 전체 스타일
- */
-import "../../styles/LongEssay/LongEssayList.css";
-
 interface HostInfo {
   userId: number;
   userNickname: string;
@@ -18,7 +13,7 @@ interface HostInfo {
 export interface Essay {
   essayId: number;
   title: string;
-  sentence: string;
+  sentence: string | null; // Allow null
   content: string;
   likeCount: number;
   commentCount: number;
@@ -31,7 +26,10 @@ interface LongEssayListProps {
   setPage: (page: number) => void;
   page: number;
   totalPages: number;
-  columns?: number; // 한 줄에 몇 개씩 보일지 결정
+  columns?: number; // Number of columns per row
+  showShortHeader?: boolean; // 헤더 표시 여부 (기본 true)
+  showTitle?: boolean; // 제목 표시 여부 (기본 true)
+  showChip?: boolean; // Chip 표시 여부 (기본 true)
 }
 
 const LongEssayList: React.FC<LongEssayListProps> = ({
@@ -39,7 +37,10 @@ const LongEssayList: React.FC<LongEssayListProps> = ({
   setPage,
   page,
   totalPages,
-  columns = 1, // 기본 2열
+  columns = 1,
+  showShortHeader = true,
+  showTitle = true,
+  showChip = true,
 }) => {
   return (
     <Box className="essay-list-container">
@@ -55,24 +56,30 @@ const LongEssayList: React.FC<LongEssayListProps> = ({
         >
           {essays.map((essay) => (
             <Box key={essay.essayId} className="essay-item">
-              {/* 작성자 정보 */}
-              <ShortEssayHeader hostInfo={essay.hostInfo} />
+              {/* 헤더 렌더링 여부 */}
+              {showShortHeader && (
+                <ShortEssayHeader hostInfo={essay.hostInfo} />
+              )}
 
-              {/* 제목 */}
-              <Typography variant="h6" fontWeight="bold" mt={1} align="left">
-                {essay.title}
-              </Typography>
+              {/* 제목 렌더링 여부 */}
+              {showTitle && (
+                <Typography variant="h6" fontWeight="bold" mt={1} align="left">
+                  {essay.title}
+                </Typography>
+              )}
 
-              {/* 한 문장 (sentence) */}
-              <Stack direction="row" spacing={1} mt={1}>
-                <Chip
-                  label={essay.sentence}
-                  color="primary"
-                  variant="outlined"
-                />
-              </Stack>
+              {/* Sentence 및 Chip 렌더링 (showChip가 true일 경우) */}
+              {showChip && essay.sentence && (
+                <Stack direction="row" spacing={1} mt={1}>
+                  <Chip
+                    label={essay.sentence}
+                    color="primary"
+                    variant="outlined"
+                  />
+                </Stack>
+              )}
 
-              {/* 본문 내용 (최대 3줄 높이 유지) */}
+              {/* Content (최대 3줄) */}
               <Typography
                 variant="body2"
                 mt={1}
@@ -91,12 +98,12 @@ const LongEssayList: React.FC<LongEssayListProps> = ({
                 {essay.content}
               </Typography>
 
-              {/* 키워드 */}
+              {/* Keywords */}
               <Box className="essay-keywords" sx={{ mt: 1 }}>
                 {essay.keywords && <KeywordList keywords={essay.keywords} />}
               </Box>
 
-              {/* 하단 정보 */}
+              {/* Footer (좋아요, 댓글 등) */}
               <Box
                 className="essay-footer"
                 sx={{
@@ -120,7 +127,7 @@ const LongEssayList: React.FC<LongEssayListProps> = ({
         </Typography>
       )}
 
-      {/* 페이지네이션 (totalPages > 1일 때만 렌더링) */}
+      {/* Pagination (totalPages > 1인 경우 렌더링) */}
       {totalPages > 1 && (
         <Pagination
           count={totalPages}
