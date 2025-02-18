@@ -10,7 +10,7 @@ import com.moonggeul.backend.domain.image.exception.FileEmptyException;
 import com.moonggeul.backend.domain.image.exception.FileOversizeException;
 import com.moonggeul.backend.domain.image.exception.FileUploadFailException;
 import com.moonggeul.backend.domain.image.presentation.dto.UploadImageResponse;
-import com.moonggeul.backend.global.utils.security.SecurityUtils;
+import com.moonggeul.backend.domain.user.domain.User;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -24,8 +24,6 @@ import java.util.UUID;
 @Slf4j
 public class ImageUtilsImpl implements ImageUtils{
 
-    private final SecurityUtils securityUtils;
-
     @Value("${aws.s3.bucket}")
     private String bucket;
 
@@ -35,12 +33,12 @@ public class ImageUtilsImpl implements ImageUtils{
     private final AmazonS3 amazonS3;
 
     @Override
-    public UploadImageResponse uploadImage(MultipartFile file) {
-        String url = upload(file);
+    public UploadImageResponse uploadImage(MultipartFile file, User user) {
+        String url = upload(file, user);
         return new UploadImageResponse(url);
     }
 
-    private String upload(MultipartFile file) {
+    private String upload(MultipartFile file, User user) {
 
         if (file.isEmpty() && file.getOriginalFilename() != null){
             throw FileEmptyException.EXCEPTION;
@@ -67,7 +65,7 @@ public class ImageUtilsImpl implements ImageUtils{
         }
 
         String randomName = UUID.randomUUID().toString();
-        String fileName = securityUtils.getCurrentUserId() + "|" + randomName + "." + ext;
+        String fileName = user.getId()+ "|" + randomName + "." + ext;
 
         try {
             ObjectMetadata objMeta = new ObjectMetadata();

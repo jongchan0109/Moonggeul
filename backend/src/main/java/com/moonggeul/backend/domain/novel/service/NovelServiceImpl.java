@@ -1,5 +1,6 @@
 package com.moonggeul.backend.domain.novel.service;
 
+import com.moonggeul.backend.domain.image.service.ImageUtils;
 import com.moonggeul.backend.domain.novel.domain.NovelComment;
 import com.moonggeul.backend.domain.novel.domain.NovelLike;
 import com.moonggeul.backend.domain.novel.domain.repository.NovelCommentRepository;
@@ -22,7 +23,7 @@ import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelDetailR
 import com.moonggeul.backend.domain.novel.presentation.dto.response.TodayKeywordResponse;
 import com.moonggeul.backend.domain.paragraph.domain.Paragraph;
 import com.moonggeul.backend.domain.paragraph.domain.repository.ParagraphRepository;
-import com.moonggeul.backend.global.api.client.NovelContentClient;
+import com.moonggeul.backend.global.api.client.NovelClient;
 import com.moonggeul.backend.global.utils.security.SecurityUtils;
 import com.moonggeul.backend.global.utils.user.UserUtils;
 
@@ -33,6 +34,7 @@ import org.springframework.data.domain.Slice;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.moonggeul.backend.domain.novel.domain.Novel;
 import com.moonggeul.backend.domain.novel.domain.NovelCategory;
@@ -55,26 +57,28 @@ public class NovelServiceImpl implements NovelService {
 	private final UserUtils userUtils;
 	private final NovelLikeRepository novelLikeRepository;
 	private final NovelCommentRepository novelCommentRepository;
-	private final NovelContentClient novelContentClient;
+	private final NovelClient novelClient;
+	private final ImageUtils imageUtils;
 
 	//@Scheduled(cron = "0 0 0,4,8,12,16,20 * * *")
 	@Scheduled(cron = "0 0,30 * * * *")
 	public void createNovel() {
+		User aiUser = userUtils.getUserById(securityUtils.getCurrentUserId()); // AI 유저
 
 		Novel beforeNovel = novelRepository.findLatestNovel().orElseThrow(() -> NovelNotFoundException.EXCEPTION);
 		beforeNovel.endTime();
 
 		// createTitle()
-		// createImgUrl()
+		String imgUrl = createCover(beforeNovel, aiUser);
+		beforeNovel.writeNovelCover(imgUrl);
 
 		NovelCategory category = getCategory();
 		Map<String, Object> request = new HashMap<>();
 		request.put("category", category.getValue());
 
-		Map<String, Object> response = novelContentClient.createNovelContent(request);
+		Map<String, Object> response = novelClient.createNovelContent(request);
 
 		String content = (String)response.get("content");
-		User aiUser = userUtils.getUserById(securityUtils.getCurrentUserId()); // AI 유저
 
 		Novel novel = Novel.builder()
 			.category(category.getValue())
@@ -92,6 +96,28 @@ public class NovelServiceImpl implements NovelService {
 		paragraph.voteEnd();
 
 		paragraphRepository.save(paragraph);
+	}
+
+	private String createCover(Novel novel, User aiUser) {
+
+		List<Paragraph> paragraphs = paragraphRepository.findAdoptedParagraphsByNovelOrderByOldest(novel.getId());
+
+		StringBuilder sb = new StringBuilder();
+
+		for (Paragraph paragraph : paragraphs) {
+			sb.append(paragraph.getContent());
+			sb.append("\n");
+		}
+
+		Map<String, Object> request = new HashMap<>();
+		request.put("category", novel.getCategory());
+		request.put("title", novel.getTitle());
+		request.put("content", sb.toString());
+
+		Map<String, Object> response = novelClient.createNovelCover(request);
+
+		MultipartFile file = (MultipartFile)response.get("file");
+		return imageUtils.uploadImage(file, aiUser).getImageUrl();
 	}
 
 	private static NovelCategory getCategory() {
