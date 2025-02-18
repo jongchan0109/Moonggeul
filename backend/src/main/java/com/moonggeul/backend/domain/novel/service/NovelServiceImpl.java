@@ -8,9 +8,12 @@ import com.moonggeul.backend.domain.novel.exception.NovelCommentNotFoundExceptio
 import com.moonggeul.backend.domain.novel.exception.NovelLikeAlreadyExistsException;
 import com.moonggeul.backend.domain.novel.exception.NovelLikeNotFoundException;
 import com.moonggeul.backend.domain.novel.exception.NovelNotFoundException;
+
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import com.moonggeul.backend.domain.novel.presentation.dto.request.CreateNovelCommentRequest;
 import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelBriefResponse;
@@ -19,8 +22,10 @@ import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelDetailR
 import com.moonggeul.backend.domain.novel.presentation.dto.response.TodayKeywordResponse;
 import com.moonggeul.backend.domain.paragraph.domain.Paragraph;
 import com.moonggeul.backend.domain.paragraph.domain.repository.ParagraphRepository;
+import com.moonggeul.backend.global.api.client.NovelContentClient;
 import com.moonggeul.backend.global.utils.security.SecurityUtils;
 import com.moonggeul.backend.global.utils.user.UserUtils;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -36,7 +41,9 @@ import com.moonggeul.backend.domain.novel.presentation.dto.response.NovelListRes
 import com.moonggeul.backend.domain.user.domain.User;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 @Transactional
 @Service
 @RequiredArgsConstructor
@@ -48,6 +55,7 @@ public class NovelServiceImpl implements NovelService {
 	private final UserUtils userUtils;
 	private final NovelLikeRepository novelLikeRepository;
 	private final NovelCommentRepository novelCommentRepository;
+	private final NovelContentClient novelContentClient;
 
 	//@Scheduled(cron = "0 0 0,4,8,12,16,20 * * *")
 	@Scheduled(cron = "0 0,30 * * * *")
@@ -56,24 +64,39 @@ public class NovelServiceImpl implements NovelService {
 		Novel beforeNovel = novelRepository.findLatestNovel().orElseThrow(() -> NovelNotFoundException.EXCEPTION);
 		beforeNovel.endTime();
 
-		NovelCategory category = getCategory();
+		// createTitle()
+		// createImgUrl()
 
-		// String content = (String) response.get("content");
-		String content = "Temp Content";
+		NovelCategory category = getCategory();
+		Map<String, Object> request = new HashMap<>();
+		request.put("category", category.getValue());
+
+		Map<String, Object> response = novelContentClient.createNovelContent(request);
+
+		String content = (String)response.get("content");
+		User aiUser = userUtils.getUserById(securityUtils.getCurrentUserId()); // AI 유저
 
 		Novel novel = Novel.builder()
-			.content(content)
 			.category(category.getValue())
 			.isEnd(false)
 			.title("소설이 만들어지면 자동으로 제목이 생성됩니다")
 			.build();
-
 		novelRepository.save(novel);
+
+		Paragraph paragraph = Paragraph.builder()
+			.novel(novel)
+			.user(aiUser).build();
+		paragraph.write(content);
+		paragraph.adapt();
+		paragraph.timeAnd();
+		paragraph.voteEnd();
+
+		paragraphRepository.save(paragraph);
 	}
 
 	private static NovelCategory getCategory() {
 		DayOfWeek today = LocalDate.now().getDayOfWeek();
-        return switch (today) {
+		return switch (today) {
 			case MONDAY -> NovelCategory.MON;
 			case TUESDAY -> NovelCategory.TUE;
 			case WEDNESDAY -> NovelCategory.WED;
@@ -123,7 +146,7 @@ public class NovelServiceImpl implements NovelService {
 
 		List<Paragraph> paragraphs = paragraphRepository.findAdoptedParagraphs(novelId);
 
-		return getNovelResponse(novel,paragraphs, user);
+		return getNovelResponse(novel, paragraphs, user);
 	}
 
 	@Override
@@ -131,7 +154,7 @@ public class NovelServiceImpl implements NovelService {
 
 		Novel novel = novelRepository.findLatestNovel().orElseThrow(() -> NovelNotFoundException.EXCEPTION);
 		List<Paragraph> paragraphs = paragraphRepository.findAdoptedParagraphs(novel.getId());
-		return getNovelResponse(novel,paragraphs, user);
+		return getNovelResponse(novel, paragraphs, user);
 	}
 
 	@Override
@@ -202,7 +225,7 @@ public class NovelServiceImpl implements NovelService {
 		Slice<NovelComment> sliceNovelComments = novelCommentRepository.findSliceByOrderByCreatedAtDesc(pageRequest);
 
 		return sliceNovelComments.map(novelComment ->
-				new NovelCommentInfoDto(novelComment.getNovelCommentInfoVo(),novelComment.checkUserIsHost(currentUserId)));
+			new NovelCommentInfoDto(novelComment.getNovelCommentInfoVo(), novelComment.checkUserIsHost(currentUserId)));
 	}
 
 	@Override
@@ -217,7 +240,6 @@ public class NovelServiceImpl implements NovelService {
 		return novels.map(novel -> new NovelListResponse(novel.getNovelInfo()));
 
 	}
-
 
 	@Override
 	public Page<NovelListResponse> findAllByWord(Pageable pageable, String word, User user) {
@@ -236,7 +258,7 @@ public class NovelServiceImpl implements NovelService {
 
 	private boolean checkLike(Novel novel, Long currentUserId) {
 		User user = userUtils.getUserById(currentUserId);
-		return novelLikeRepository.existsByNovelAndUser(novel,user);
+		return novelLikeRepository.existsByNovelAndUser(novel, user);
 	}
 
 	private Novel findById(Long novelId) {
@@ -245,40 +267,40 @@ public class NovelServiceImpl implements NovelService {
 
 	private NovelDetailResponse getNovelResponse(Novel novel, List<Paragraph> paragraphs, User user) {
 		return new NovelDetailResponse(
-				novel.getNovelInfo(),
-				paragraphs,
+			novel.getNovelInfo(),
+			paragraphs,
 			checkLike(novel, user.getId()));
 	}
 
-	private NovelLike makeNovelLike(Novel novel, User user){
+	private NovelLike makeNovelLike(Novel novel, User user) {
 
 		return NovelLike.builder()
-				.novel(novel)
-				.user(user)
-				.build();
+			.novel(novel)
+			.user(user)
+			.build();
 	}
 
 	private NovelComment makeNovelComment(User user, Novel novel, String content) {
 
 		return NovelComment.builder()
-				.novel(novel)
-				.user(user)
-				.content(content)
-				.build();
+			.novel(novel)
+			.user(user)
+			.content(content)
+			.build();
 	}
 
 	private NovelBriefResponse getNovelBriefResponse(Novel novel, Long currentUserId) {
 		return new NovelBriefResponse(
-				novel.getNovelInfo(),
-				novel.getLikeNum(),
-				novel.getCommentNum(),
-				checkLike(novel,currentUserId));
+			novel.getNovelInfo(),
+			novel.getLikeNum(),
+			novel.getCommentNum(),
+			checkLike(novel, currentUserId));
 	}
 
 	private NovelComment queryNovelComment(Long id) {
 		return novelCommentRepository
-				.findById(id)
-				.orElseThrow(()-> NovelCommentNotFoundException.EXCEPTION);
+			.findById(id)
+			.orElseThrow(() -> NovelCommentNotFoundException.EXCEPTION);
 	}
 
 }

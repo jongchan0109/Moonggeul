@@ -10,7 +10,6 @@ import lombok.Getter;
 public class NovelListResponse {
 
 	private final Long novelId;
-	private final String content;
 	private final String imgUrl;
 
 	private final Integer likeCount;
@@ -24,7 +23,6 @@ public class NovelListResponse {
 
 	public NovelListResponse(NovelInfoVo novelInfoVo) {
 		this.novelId = novelInfoVo.getNovelId();
-		this.content = novelInfoVo.getContent();
 		this.imgUrl = novelInfoVo.getImgUrl();
 
 		this.likeCount = novelInfoVo.getLikeCount();

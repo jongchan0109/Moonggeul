@@ -28,9 +28,6 @@ public class Novel extends BaseEntity {
 
     private String imgUrl;
 
-    @Lob
-    private String content;
-
     @OneToMany(fetch = FetchType.LAZY)
     private final List<Paragraph> paragraphs = new ArrayList<>();
 
@@ -45,9 +42,8 @@ public class Novel extends BaseEntity {
     private Boolean isEnd;
 
     @Builder
-    public Novel(String title, String content, String category, Boolean isEnd,String imgUrl) {
+    public Novel(String title, String category, Boolean isEnd,String imgUrl) {
         this.title = title;
-        this.content = content;
         this.category = category;
         this.isEnd = isEnd;
         this.imgUrl = imgUrl;
@@ -56,7 +52,6 @@ public class Novel extends BaseEntity {
     public NovelInfoVo getNovelInfo() {
         return NovelInfoVo.builder()
             .novelId(id)
-            .content(content)
             .isEnd(isEnd)
             .category(category)
             .title(title)

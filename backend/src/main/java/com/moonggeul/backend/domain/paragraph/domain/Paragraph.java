@@ -93,4 +93,12 @@ public class Paragraph extends BaseEntity {
     public void adapt() {
         this.isAdopted = true;
     }
+
+    public void timeAnd() {
+        this.isClosed = true;
+    }
+
+    public void voteEnd() {
+        this.isVoteEnd = true;
+    }
 }
