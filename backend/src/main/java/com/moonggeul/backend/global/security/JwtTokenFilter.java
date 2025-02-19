@@ -69,6 +69,10 @@ public class JwtTokenFilter extends OncePerRequestFilter {
             return true; // 웹소켓 핸드셰이크 요청이면 필터 제외
         }
 
+        if (path.equals("/api/v1/keywords")) {
+            return true; // 웹소켓 핸드셰이크 요청이면 필터 제외
+        }
+
         return excludePaths.stream().anyMatch(path::startsWith); // ✅ 제외할 URL이면 필터 실행 안 함
     }
 }
