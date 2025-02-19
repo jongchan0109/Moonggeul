@@ -9,12 +9,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 @FeignClient(name = "NovelClient", url = "http://ai-server.com")
 public interface NovelClient {
 
-	@PostMapping("/ai/create-novel-content")
-	Map<String, Object> createNovelContent(@RequestBody Map<String, Object> request);
-
-	@PostMapping("/ai/create-novel-cover")
+	@PostMapping("/thumbnails")
 	Map<String, Object> createNovelCover(@RequestBody Map<String, Object> request);
 
-	@PostMapping("/ai/create-novel-title")
-	Map<String, Object> createNovelTitle(@RequestBody Map<String, Object> request);
 }
