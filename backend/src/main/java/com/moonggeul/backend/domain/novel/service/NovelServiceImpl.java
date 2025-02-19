@@ -71,22 +71,20 @@ public class NovelServiceImpl implements NovelService {
 	private Long aiId;
 
 
-	@Scheduled(cron = "0 40 0,4,8,12,15,20 * * *")
+	@Scheduled(cron = "0 0 0,4,8,12,16,20 * * *")
 	public void createNovel() {
 		User aiUser = userUtils.getUserById(aiId); // AI 유저
 
 		Novel beforeNovel = novelRepository.findLatestNovel().orElseThrow(() -> NovelNotFoundException.EXCEPTION);
 		beforeNovel.endTime();
 
-		String title = createTitle(beforeNovel);
-		// String imgUrl = createCover(beforeNovel, aiUser);
-		// beforeNovel.writeNovelCover(imgUrl);
-		beforeNovel.writeNovelTitle(title);
-
+		NovelCategory category = getCategory();
 
 		Novel novel = Novel.builder()
 			.isEnd(false)
-			.title("소설이 만들어지면 자동으로 제목이 생성됩니다")
+			.category(category.getValue())
+			.title(null)
+			.imgUrl(null)
 			.build();
 		novelRepository.save(novel);
 
@@ -103,6 +101,20 @@ public class NovelServiceImpl implements NovelService {
 		paragraphRepository.save(paragraph);
 	}
 
+	@Scheduled(cron = "0 1 0,4,8,12,16,20 * * *")
+	public void createNovelTitle() {
+
+		List<Novel> novels = novelRepository.findByTitleIsNullAndIsEndTrue();
+		for (Novel novel : novels) {
+			String title = createTitle(novel);
+			novel.writeNovelTitle(title);
+		}
+	}
+
+	@Scheduled(cron = "0 5 0,4,8,12,16,20 * * *")
+	public void createNovelCover() {
+		//TODO 연필 커버 생성
+	}
 
 	private String chatWithSolarPro(String category) {
 		Map<String, Object> request = new HashMap<>();
@@ -147,7 +159,7 @@ public class NovelServiceImpl implements NovelService {
 
 		StringBuffer sb = new StringBuffer();
 		sb.append("아래 내용을 참고 소설의 제목을 작성해줘").append("\n");
-		sb.append("출력 형식은 그냥 제목만 작성하면 되").append("\n");
+		sb.append("출력 형식은 그냥 제목만 작성하면 되 따옴표 없이 제목만 출력해줘").append("\n");
 		sb.append("[주제]: ").append(novel.getCategory()).append("\n");
 		sb.append("[내용]: ").append(contents).append("\n");
 
