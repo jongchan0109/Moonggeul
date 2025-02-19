@@ -1,6 +1,8 @@
 package com.moonggeul.backend.domain.shortessay.service;
 
+import com.moonggeul.backend.domain.shortessay.presentation.request.CheckShortEssayRequest;
 import com.moonggeul.backend.domain.shortessay.presentation.request.CreateShortEssayCoverRequest;
+import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayCheckResponse;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayCommentResponse;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayCoverResponse;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayLikeDeleteNotification;
@@ -46,4 +48,6 @@ public interface ShortEssayService {
 	List<ShortEssayDetailResponse> getShortEssays(Pageable pageable);
 
 	ShortEssayCoverResponse createShortEssayCover(CreateShortEssayCoverRequest createShortEssayCoverRequest, User user);
+
+	ShortEssayCheckResponse checkValid(CheckShortEssayRequest checkShortEssayRequest);
 }

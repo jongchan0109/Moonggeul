@@ -1,9 +1,12 @@
 package com.moonggeul.backend.domain.shortessay.service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.moonggeul.backend.domain.notification.domain.NotificationType;
 import com.moonggeul.backend.domain.notification.domain.TargetType;
 import com.moonggeul.backend.domain.shortessay.exception.ShortEssayNotLikedException;
+import com.moonggeul.backend.domain.shortessay.presentation.request.CheckShortEssayRequest;
 import com.moonggeul.backend.domain.shortessay.presentation.request.CreateShortEssayCoverRequest;
+import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayCheckResponse;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayCommentResponse;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayCoverResponse;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayLikeDeleteNotification;
@@ -16,6 +19,7 @@ import com.moonggeul.backend.global.aop.Notify;
 import com.moonggeul.backend.global.api.client.ShortEssayClient;
 import com.moonggeul.backend.global.api.client.SolarProClient;
 import com.moonggeul.backend.global.exception.UserNotFoundException;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -69,7 +73,6 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 	@Value("${solar.pro.api.key}")
 	private String API_KEY;
 
-
 	@Override
 	public ShortEssayDetailResponse write(WriteShortEssayRequest writeShortEssayRequest,
 		User user) {
@@ -101,7 +104,6 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 		}
 		shortEssayRepository.delete(shortEssay);
 	}
-
 
 	@Transactional(readOnly = true)
 	@Override
@@ -168,7 +170,8 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 
 		User toUser = shortEssay.getUser();
 
-		return new ShortEssayLikeNotification(new HostInfo(toUser.getId(), toUser.getNickname(), toUser.getProfileImgUrl()),
+		return new ShortEssayLikeNotification(
+			new HostInfo(toUser.getId(), toUser.getNickname(), toUser.getProfileImgUrl()),
 			new HostInfo(user.getId(), user.getNickname(),
 				user.getProfileImgUrl()), NotificationType.LIKE, TargetType.SHORT_ESSAY, shortEssay.getId());
 	}
@@ -230,7 +233,7 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 		// 데이터 반환
 		return shortEssays.stream()
 			.map(shortEssay -> createShortEssayDetailResponse(
-                shortEssay, user))
+				shortEssay, user))
 			.collect(Collectors.toList());
 	}
 
@@ -263,11 +266,11 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 
 	@Override
 	public List<ShortEssayDetailResponse> getShortEssays(Pageable pageable) {
-			return shortEssayRepository.findAllByOrderByCreatedAtDesc(pageable)
-				.stream()
-				.map(shortEssay -> createShortEssayDetailResponse(shortEssay, null))
-				.collect(Collectors.toList());
-		}
+		return shortEssayRepository.findAllByOrderByCreatedAtDesc(pageable)
+			.stream()
+			.map(shortEssay -> createShortEssayDetailResponse(shortEssay, null))
+			.collect(Collectors.toList());
+	}
 
 	@Override
 	public ShortEssayCoverResponse createShortEssayCover(CreateShortEssayCoverRequest createShortEssayCoverRequest,
@@ -295,7 +298,7 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 			// 각 choice에서 'message' 부분을 추출하고, 그 안의 'content'를 String으로 반환
 			Map<String, Object> firstChoice = choices.get(0);
 			Map<String, Object> messageObj = (Map<String, Object>)firstChoice.get("message");
-			translateMessage =  (String)messageObj.get("content");  // 올바른 키로 'content'를 가져옴
+			translateMessage = (String)messageObj.get("content");  // 올바른 키로 'content'를 가져옴
 		}
 
 		String prompt = translateMessage == null ? createShortEssayCoverRequest.getPrompt() : translateMessage;
@@ -308,8 +311,66 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 
 		response = shortEssayClient.createCover(map);
 
-		Map<String, Object> data = (Map<String, Object>) response.get("data");
+		Map<String, Object> data = (Map<String, Object>)response.get("data");
 		return new ShortEssayCoverResponse((String)data.get("imageUrl"));
+	}
+
+	@Override
+	public ShortEssayCheckResponse checkValid(CheckShortEssayRequest checkShortEssayRequest) {
+
+		String prompt = String.format(
+			"주어진 텍스트에서 각 키워드가 어떻게 표현되었는지 분석하고 정확히 아래 JSON 형식으로만 응답하세요:\n" +
+				"{\"direct\": [], \"metaphorical\": []}\n\n" +
+				"텍스트: \"%s\"\n" +
+				"키워드: %s\n\n" +
+				"- direct: 키워드가 그대로 또는 활용형으로 사용된 경우\n" +
+				"- metaphorical: 키워드의 의미가 다른 표현으로 간접 표현된 경우",
+			checkShortEssayRequest.getContent(), String.join(", ", checkShortEssayRequest.getCurrentKeywords())
+		);
+
+		Map<String, Object> request = new HashMap<>();
+		request.put("model", "solar-pro");
+		request.put("messages", List.of(
+			Map.of("role", "system", "content", "정확한 JSON 형식으로만 응답하세요."),
+			Map.of("role", "user", "content", prompt)
+		));
+
+		Map<String, Object> chat = solarProClient.chat("Bearer " + API_KEY, request);
+
+		List<String> validKeywords = new ArrayList<>();
+
+		ObjectMapper objectMapper = new ObjectMapper();
+
+		// choices에서 응답 메시지 추출
+		if (chat.containsKey("choices") && chat.get("choices") instanceof List) {
+			List<Map<String, Object>> choices = (List<Map<String, Object>>) chat.get("choices");
+			if (!choices.isEmpty()) {
+				Map<String, Object> message = (Map<String, Object>) choices.get(0).get("message");
+				if (message != null && message.containsKey("content")) {
+					try {
+						// content가 String이므로 JSON으로 파싱
+						String contentJson = (String) message.get("content");
+						Map<String, Object> content = objectMapper.readValue(contentJson, Map.class);
+
+						// "direct"와 "metaphorical" 키의 값을 추출하여 리스트에 추가
+						if (content.containsKey("direct") && content.get("direct") instanceof List) {
+							validKeywords.addAll((List<String>) content.get("direct"));
+						}
+						if (content.containsKey("metaphorical") && content.get("metaphorical") instanceof List) {
+							validKeywords.addAll((List<String>) content.get("metaphorical"));
+						}
+					} catch (Exception e) {
+						e.printStackTrace();
+					}
+				}
+			}
+		}
+
+
+		// 결과 확인
+		System.out.println("Valid Keywords: " + validKeywords);
+
+		return new ShortEssayCheckResponse(validKeywords);
 	}
 
 	private ShortEssay findById(Long shortEssayId) {
@@ -320,7 +381,8 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 		ShortEssayDetailResponse shortEssayDetailResponse = new ShortEssayDetailResponse(
 			savedShortEssay.getShortEssayInfo());
 		if (user != null) {
-			shortEssayDetailResponse.checkIsOwner(user.getId().equals(shortEssayDetailResponse.getHostInfo().getUserId()));
+			shortEssayDetailResponse.checkIsOwner(
+				user.getId().equals(shortEssayDetailResponse.getHostInfo().getUserId()));
 			shortEssayDetailResponse.checkIsLiked(
 				shortEssayLikeRepository.existsByShortEssayIdAndUserId(savedShortEssay.getId(),
 					user.getId()));

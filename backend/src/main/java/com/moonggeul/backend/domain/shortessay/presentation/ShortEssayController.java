@@ -1,6 +1,8 @@
 package com.moonggeul.backend.domain.shortessay.presentation;
 
+import com.moonggeul.backend.domain.shortessay.presentation.request.CheckShortEssayRequest;
 import com.moonggeul.backend.domain.shortessay.presentation.request.CreateShortEssayCoverRequest;
+import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayCheckResponse;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayCommentResponse;
 import java.util.List;
 
@@ -150,6 +152,11 @@ public class ShortEssayController {
     public ShortEssayCoverResponse createShortEssayCover(@RequestBody CreateShortEssayCoverRequest createShortEssayCoverRequest) {
         User user = userUtils.getUserFromSecurityContext();
         return shortEssayService.createShortEssayCover(createShortEssayCoverRequest, user);
+    }
+
+    @PostMapping("/check")
+    public ShortEssayCheckResponse checkValid(@RequestBody CheckShortEssayRequest checkShortEssayRequest) {
+        return shortEssayService.checkValid(checkShortEssayRequest);
     }
 
 }
