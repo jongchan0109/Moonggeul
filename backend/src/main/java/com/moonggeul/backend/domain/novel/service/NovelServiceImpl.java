@@ -12,6 +12,7 @@ import com.moonggeul.backend.domain.novel.exception.NovelNotFoundException;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -24,9 +25,11 @@ import com.moonggeul.backend.domain.novel.presentation.dto.response.TodayKeyword
 import com.moonggeul.backend.domain.paragraph.domain.Paragraph;
 import com.moonggeul.backend.domain.paragraph.domain.repository.ParagraphRepository;
 import com.moonggeul.backend.global.api.client.NovelClient;
+import com.moonggeul.backend.global.api.client.SolarProClient;
 import com.moonggeul.backend.global.utils.security.SecurityUtils;
 import com.moonggeul.backend.global.utils.user.UserUtils;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -59,34 +62,35 @@ public class NovelServiceImpl implements NovelService {
 	private final NovelCommentRepository novelCommentRepository;
 	private final NovelClient novelClient;
 	private final ImageUtils imageUtils;
+	private final SolarProClient solarProClient;
 
-	//@Scheduled(cron = "0 0 0,4,8,12,16,20 * * *")
-	@Scheduled(cron = "0 0,30 * * * *")
+	@Value("${solar.pro.api.key}")
+	private String API_KEY;
+
+	@Value("${moonggeul.ai.id}")
+	private Long aiId;
+
+
+	@Scheduled(cron = "0 40 0,4,8,12,15,20 * * *")
 	public void createNovel() {
-		User aiUser = userUtils.getUserById(securityUtils.getCurrentUserId()); // AI 유저
+		User aiUser = userUtils.getUserById(aiId); // AI 유저
 
 		Novel beforeNovel = novelRepository.findLatestNovel().orElseThrow(() -> NovelNotFoundException.EXCEPTION);
 		beforeNovel.endTime();
 
 		String title = createTitle(beforeNovel);
-		String imgUrl = createCover(beforeNovel, aiUser);
-		beforeNovel.writeNovelCover(imgUrl);
+		// String imgUrl = createCover(beforeNovel, aiUser);
+		// beforeNovel.writeNovelCover(imgUrl);
 		beforeNovel.writeNovelTitle(title);
 
-		NovelCategory category = getCategory();
-		Map<String, Object> request = new HashMap<>();
-		request.put("category", category.getValue());
-
-		Map<String, Object> response = novelClient.createNovelContent(request);
-
-		String content = (String)response.get("content");
 
 		Novel novel = Novel.builder()
-			.category(category.getValue())
 			.isEnd(false)
 			.title("소설이 만들어지면 자동으로 제목이 생성됩니다")
 			.build();
 		novelRepository.save(novel);
+
+		String content = chatWithSolarPro(novel.getCategory());
 
 		Paragraph paragraph = Paragraph.builder()
 			.novel(novel)
@@ -99,21 +103,74 @@ public class NovelServiceImpl implements NovelService {
 		paragraphRepository.save(paragraph);
 	}
 
+
+	private String chatWithSolarPro(String category) {
+		Map<String, Object> request = new HashMap<>();
+
+		StringBuffer sb = new StringBuffer();
+		sb.append("아래 주제의 어울리는 소설의 시작 부 200자 작성해줘").append("\n");
+		sb.append("[주제]: ").append(category).append("\n");
+
+		// 요청 데이터 설정
+		request.put("model", "solar-1-mini-chat");  // 필수 값
+		List<Map<String, String>> messages = new ArrayList<>();
+		messages.add(Map.of("role", "system", "content", "You are a helpful assistant."));
+		messages.add(Map.of("role", "user", "content", sb.toString()));
+		request.put("messages", messages);
+
+		// API 호출
+		Map<String, Object> response = solarProClient.chat("Bearer " + API_KEY, request);
+
+		// 응답 데이터 추출
+		List<Map<String, Object>> choices = (List<Map<String, Object>>)response.get("choices");
+		if (choices != null && !choices.isEmpty()) {
+			// 각 choice에서 'message' 부분을 추출하고, 그 안의 'content'를 String으로 반환
+			Map<String, Object> firstChoice = choices.get(0);
+			Map<String, Object> messageObj = (Map<String, Object>)firstChoice.get("message");
+			return (String)messageObj.get("content");  // 올바른 키로 'content'를 가져옴
+		}
+
+		return "응답을 가져오지 못했습니다.";
+	}
+
 	private String createTitle(Novel novel) {
 		List<Paragraph> paragraphs = paragraphRepository.findAdoptedParagraphsByNovelOrderByOldest(novel.getId());
 
-		StringBuilder sb = new StringBuilder();
+		StringBuilder contents = new StringBuilder();
 
 		for (Paragraph paragraph : paragraphs) {
-			sb.append(paragraph.getContent());
-			sb.append("\n");
+			contents.append(paragraph.getContent());
+			contents.append("\n");
 		}
 
 		Map<String, Object> request = new HashMap<>();
-		request.put("category", novel.getCategory());
-		request.put("content", sb.toString());
-		Map<String, Object> response = novelClient.createNovelContent(request);
-		return (String)response.get("title");
+
+		StringBuffer sb = new StringBuffer();
+		sb.append("아래 내용을 참고 소설의 제목을 작성해줘").append("\n");
+		sb.append("출력 형식은 그냥 제목만 작성하면 되").append("\n");
+		sb.append("[주제]: ").append(novel.getCategory()).append("\n");
+		sb.append("[내용]: ").append(contents).append("\n");
+
+		// 요청 데이터 설정
+		request.put("model", "solar-1-mini-chat");  // 필수 값
+		List<Map<String, String>> messages = new ArrayList<>();
+		messages.add(Map.of("role", "system", "content", "You are a helpful assistant."));
+		messages.add(Map.of("role", "user", "content", sb.toString()));
+		request.put("messages", messages);
+
+		// API 호출
+		Map<String, Object> response = solarProClient.chat("Bearer " + API_KEY, request);
+
+		// 응답 데이터 추출
+		List<Map<String, Object>> choices = (List<Map<String, Object>>)response.get("choices");
+		if (choices != null && !choices.isEmpty()) {
+			// 각 choice에서 'message' 부분을 추출하고, 그 안의 'content'를 String으로 반환
+			Map<String, Object> firstChoice = choices.get(0);
+			Map<String, Object> messageObj = (Map<String, Object>)firstChoice.get("message");
+			return (String)messageObj.get("content");  // 올바른 키로 'content'를 가져옴
+		}
+
+		return "응답을 가져오지 못했습니다.";
 	}
 
 	private String createCover(Novel novel, User aiUser) {
