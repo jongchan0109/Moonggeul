@@ -11,6 +11,7 @@ import Login from "./pages/Login";
 import AuthCallback from "./hooks/AuthCallback";
 import SearchPage from "./pages/SearchPage";
 import { Search } from "lucide-react";
+import ShortEssayWritingPage from "./pages/ShortEssayWritingPage"
 import NovelPage from "./pages/NovelPage";
 
 const App = () => {
@@ -30,6 +31,7 @@ const App = () => {
         <Route path="/login" element={<Login />} />
         <Route path="/authCallback" element={<AuthCallback />} />
         <Route path="/search" element={<SearchPage />} />
+        <Route path="/short-essay/writing" element={<ShortEssayWritingPage />} />
       </Routes>
     </div>
   );
