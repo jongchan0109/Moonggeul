@@ -275,6 +275,12 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 		map.put("workflow", workflow);
 
 		Map<String, Object> response = shortEssayClient.createCover(map);
+
+		System.out.println("===========출력=============");
+		response.forEach((key, value) -> {
+			System.out.println("key: " + key + " value: " + value);
+		});
+
 		Map<String, Object> data = (Map<String, Object>) response.get("data");
 		return new ShortEssayCoverResponse((String)data.get("imageUrl"));
 	}
