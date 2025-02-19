@@ -295,7 +295,7 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 
 		String prompt = translateMessage == null ? createShortEssayCoverRequest.getPrompt() : translateMessage;
 
-		workflow.put("prompt", createShortEssayCoverRequest.getPrompt());
+		workflow.put("prompt", prompt);
 		String token = jwtTokenProvider.generateAccessToken(user.getId(), AccountRole.USER);
 		workflow.put("accessToken", token);
 
