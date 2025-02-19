@@ -60,3 +60,12 @@ management:
     web:
       exposure:
         include: "health,info,prometheus"
+
+solar:
+  pro:
+    api:
+      key: ${SOLAR_PRO_API_KEY}
+
+moonggeul:
+  ai:
+    id: ${MOONGGEUL_AI_ID}

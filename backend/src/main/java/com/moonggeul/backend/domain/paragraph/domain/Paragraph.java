@@ -25,6 +25,7 @@ public class Paragraph extends BaseEntity {
     @Column(name = "paragraph_id")
     private Long id;
 
+    @Lob
     private String content;
 
     @ManyToOne
