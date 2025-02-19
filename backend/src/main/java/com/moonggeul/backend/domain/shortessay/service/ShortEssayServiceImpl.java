@@ -276,11 +276,15 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 		Map<String, Object> map = new ConcurrentHashMap<>();
 		Map<String, Object> workflow = new HashMap<>();
 
-		Map<String, Object> translate = new HashMap<>();
-		String messages = createShortEssayCoverRequest.getPrompt() + "\n 위의 문장을 영어로 번역해줘";
-		translate.put("messages", messages);
+		Map<String, Object> request = new HashMap<>();
 
-		Map<String, Object> response = solarProClient.chat("Bearer " + API_KEY, translate);
+		request.put("model", "solar-1-mini-chat");  // 필수 값
+		List<Map<String, String>> messages = new ArrayList<>();
+		messages.add(Map.of("role", "system", "content", "You are a helpful assistant."));
+		String message = createShortEssayCoverRequest.getPrompt() + "\n 위의 문장을 영어로 번역해줘";
+		messages.add(Map.of("role", "user", "content", message));
+
+		Map<String, Object> response = solarProClient.chat("Bearer " + API_KEY, request);
 
 		// 응답 데이터 추출
 		List<Map<String, Object>> choices = (List<Map<String, Object>>)response.get("choices");
