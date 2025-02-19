@@ -22,6 +22,8 @@ public class ChatController {
             @Header("Authorization") String token,
             @Payload ChatMessageRequest chatMessageRequest){
 
+        log.info("=============================================메시지를 보냅니다===========================================");
+
         log.info("token {}", token);
         log.info("chatMessageRequest {}", chatMessageRequest.getMessage());
         log.info("chatMessageRequest {}", chatMessageRequest.getMessage());
