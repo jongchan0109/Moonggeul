@@ -2,10 +2,17 @@
 import React from "react";
 
 // 작성 시간을 받아 "n초 전", "n분 전", "n시간 전" 등으로 변환해 주는 함수
+// 작성 시간을 받아 "n초 전", "n분 전", "n시간 전" 등으로 변환해 주는 함수
 function getTimeAgo(createdAt) {
   const now = new Date();
   const createdDate = new Date(createdAt);
-  const diffMs = now - createdDate;
+
+  // UTC 시간을 로컬 시간대로 변환
+  const localCreatedDate = new Date(
+    createdDate.getTime() - createdDate.getTimezoneOffset() * 60000
+  );
+
+  const diffMs = now - localCreatedDate;
   const diffSec = Math.floor(diffMs / 1000);
 
   if (diffSec < 60) {
@@ -27,8 +34,8 @@ function getTimeAgo(createdAt) {
     return `${diffDay}일 전`;
   }
 
-  // 7일 이상이면 날짜 포맷으로 표시 (필요 시 더 세분화 가능)
-  return createdDate.toLocaleDateString();
+  // 7일 이상이면 날짜 포맷으로 표시
+  return localCreatedDate.toLocaleDateString();
 }
 
 const Comment = ({
@@ -104,6 +111,11 @@ const Comment = ({
               fontSize: "13px",
               lineHeight: 1.4,
               wordBreak: "break-all", // 긴 단어를 줄바꿈
+              paddingBottom: 10,
+              minHeight: "30px",
+              textAlign: "left",
+              display: "flex",
+              alignItems: "center",
             }}
           >
             {text}

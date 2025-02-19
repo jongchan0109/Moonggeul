@@ -1,19 +1,19 @@
 import React from "react";
-import KeywordList from "../KeywordList";
-import { Pagination, Typography, Chip, Stack, Divider } from "@mui/material";
+import { Pagination, Typography, Chip, Stack, Box } from "@mui/material";
 import ShortEssayHeader from "../ShortEssay/ShortEssayHeader";
-import "../../styles/LongEssayList.css";
+import KeywordList from "../KeywordList";
+import "../../styles/LongEssay/LongEssayList.css";
 
 interface HostInfo {
   userId: number;
-  nickname: string;
+  userNickname: string;
   profilePath?: string;
 }
 
-interface Essay {
+export interface Essay {
   essayId: number;
   title: string;
-  sentence: string;
+  sentence: string | null; // Allow null
   content: string;
   likeCount: number;
   commentCount: number;
@@ -26,6 +26,10 @@ interface LongEssayListProps {
   setPage: (page: number) => void;
   page: number;
   totalPages: number;
+  columns?: number; // Number of columns per row
+  showShortHeader?: boolean; // 헤더 표시 여부 (기본 true)
+  showTitle?: boolean; // 제목 표시 여부 (기본 true)
+  showChip?: boolean; // Chip 표시 여부 (기본 true)
 }
 
 const LongEssayList: React.FC<LongEssayListProps> = ({
@@ -33,27 +37,39 @@ const LongEssayList: React.FC<LongEssayListProps> = ({
   setPage,
   page,
   totalPages,
+  columns = 1,
+  showShortHeader = true,
+  showTitle = true,
+  showChip = true,
 }) => {
   return (
-    <>
-      <div className="essay-list-container">
-        <div className="essay-list">
-          {essays.length > 0 ? (
-            essays.map((essay, index) => (
-              <div
-                key={essay.essayId}
-                className="essay-line"
-                style={{ padding: "10px 0" }}
-              >
-                {/* 작성자 정보 */}
+    <Box className="essay-list-container">
+      {essays.length > 0 ? (
+        <Box
+          className="essay-list-grid"
+          sx={{
+            display: "grid",
+            gridTemplateColumns: `repeat(${columns}, 1fr)`,
+            gap: 3,
+            textAlign: "left",
+          }}
+        >
+          {essays.map((essay) => (
+            <Box key={essay.essayId} className="essay-item">
+              {/* 헤더 렌더링 여부 */}
+              {showShortHeader && (
                 <ShortEssayHeader hostInfo={essay.hostInfo} />
+              )}
 
-                {/* 제목 */}
-                <Typography variant="h6" fontWeight="bold" mt={1}>
+              {/* 제목 렌더링 여부 */}
+              {showTitle && (
+                <Typography variant="h6" fontWeight="bold" mt={1} align="left">
                   {essay.title}
                 </Typography>
+              )}
 
-                {/* 한 문장 (sentence) 키워드 스타일 적용 */}
+              {/* Sentence 및 Chip 렌더링 (showChip가 true일 경우) */}
+              {showChip && essay.sentence && (
                 <Stack direction="row" spacing={1} mt={1}>
                   <Chip
                     label={essay.sentence}
@@ -61,64 +77,67 @@ const LongEssayList: React.FC<LongEssayListProps> = ({
                     variant="outlined"
                   />
                 </Stack>
+              )}
 
-                {/* 본문 내용 (최대 3줄 높이 유지) */}
-                <Typography
-                  variant="body2"
-                  mt={1}
-                  sx={{
-                    display: "-webkit-box",
-                    WebkitLineClamp: 3,
-                    WebkitBoxOrient: "vertical",
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    height: "4.2em", // 3줄 높이 유지 (기준 폰트 크기 14px, line-height: 1.4em)
-                    lineHeight: "1.4em",
-                    fontSize: "14px",
-                  }}
-                >
-                  {essay.content}
-                </Typography>
+              {/* Content (최대 3줄) */}
+              <Typography
+                variant="body2"
+                mt={1}
+                align="left"
+                sx={{
+                  display: "-webkit-box",
+                  WebkitLineClamp: 3,
+                  WebkitBoxOrient: "vertical",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  height: "4.2em",
+                  lineHeight: "1.4em",
+                  fontSize: "14px",
+                }}
+              >
+                {essay.content}
+              </Typography>
 
-                {/* 키워드 */}
-                <div className="essay-keywords" style={{ marginTop: "10px" }}>
-                  {essay.keywords && <KeywordList keywords={essay.keywords} />}
-                </div>
+              {/* Keywords */}
+              <Box className="essay-keywords" sx={{ mt: 1 }}>
+                {essay.keywords && <KeywordList keywords={essay.keywords} />}
+              </Box>
 
-                {/* 하단 정보 */}
-                <div className="essay-footer" style={{ marginTop: "10px" }}>
-                  <span className="essay-likes">공감 {essay.likeCount}</span>
-                  <span className="essay-comments">
-                    댓글 {essay.commentCount}
-                  </span>
-                </div>
+              {/* Footer (좋아요, 댓글 등) */}
+              <Box
+                className="essay-footer"
+                sx={{
+                  mt: 1,
+                  display: "flex",
+                  gap: 2,
+                  fontSize: "13px",
+                  color: "#999",
+                  textAlign: "left",
+                }}
+              >
+                <span>좋아요 {essay.likeCount}</span>
+                <span>댓글 {essay.commentCount}</span>
+              </Box>
+            </Box>
+          ))}
+        </Box>
+      ) : (
+        <Typography variant="body1" color="text.secondary" align="left">
+          등록된 글이 없습니다.
+        </Typography>
+      )}
 
-                {/* 구분선 */}
-                {index < essays.length - 1 && <Divider sx={{ my: 2 }} />}
-              </div>
-            ))
-          ) : (
-            <Typography
-              className="no-essays"
-              variant="body1"
-              color="textSecondary"
-            >
-              등록된 글이 없습니다.
-            </Typography>
-          )}
-        </div>
-
-        {/* MUI 페이지네이션 컴포넌트 */}
+      {/* Pagination (totalPages > 1인 경우 렌더링) */}
+      {totalPages > 1 && (
         <Pagination
           count={totalPages}
           page={page + 1}
           onChange={(event, value) => setPage(value - 1)}
-          shape="rounded"
           color="primary"
           sx={{ display: "flex", justifyContent: "center", mt: 3 }}
         />
-      </div>
-    </>
+      )}
+    </Box>
   );
 };
 

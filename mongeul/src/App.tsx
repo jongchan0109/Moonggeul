@@ -12,6 +12,8 @@ import AuthCallback from "./hooks/AuthCallback";
 import SearchPage from "./pages/SearchPage";
 import { Search } from "lucide-react";
 import ShortEssayWritingPage from "./pages/ShortEssayWritingPage"
+import NovelPage from "./pages/NovelPage";
+
 const App = () => {
   const location = useLocation();
   const hideNavbarPaths = ["/long-essay/writing"];
@@ -25,6 +27,7 @@ const App = () => {
         <Route path="/short-essay/" element={<ShortEssayPage />} />
         <Route path="/long-essay/" element={<LongEssayPage />} />
         <Route path="/long-essay/writing" element={<LongEssayWritingPage />} />
+        <Route path="/novel/" element={<NovelPage />} />
         <Route path="/login" element={<Login />} />
         <Route path="/authCallback" element={<AuthCallback />} />
         <Route path="/search" element={<SearchPage />} />

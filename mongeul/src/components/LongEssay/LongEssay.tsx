@@ -1,7 +1,6 @@
-// src/components/LongEssay/LongEssay.js
 import React from "react";
-import "../../styles/LongEssay.css"; // LongEssay 전용 스타일
-import KeywordList from "../KeywordList"; // 키워드 리스트 컴포넌트
+// import "../../styles/LongEssay/LongEssay.css"; // LongEssay 전용 스타일
+import KeywordList from "../KeywordList";
 
 interface LongEssayProps {
   title: string;
@@ -26,10 +25,10 @@ const LongEssay: React.FC<LongEssayProps> = ({
 }) => {
   const fontSize = 13; // px
   const lineHeight = 1.4; // 줄 간격 비율
-  const minHeight = `${fontSize * lineHeight * linesToShow}px`; // 최소 높이 계산
+  const minHeight = `${fontSize * lineHeight * linesToShow}px`;
 
   return (
-    <div className="article-card" style={{ width }}>
+    <div className="article-card" style={{ width, textAlign: "left" }}>
       {/* 제목 영역 */}
       <h2 className="article-title">{title}</h2>
 

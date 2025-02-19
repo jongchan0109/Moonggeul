@@ -1,0 +1,11 @@
+.short {
+  background-color: #fff;
+  padding-bottom: 20px;
+}
+
+.short-essay-section {
+  height: 90vh;
+  display: flex;
+  justify-content: center; /* 가로 중앙 정렬 */
+  align-items: center; /* 세로 중앙 정렬 */
+}
