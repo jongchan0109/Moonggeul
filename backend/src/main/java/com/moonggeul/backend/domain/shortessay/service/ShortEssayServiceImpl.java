@@ -14,6 +14,7 @@ import com.moonggeul.backend.domain.user.domain.repository.UserRepository;
 import com.moonggeul.backend.global.aop.DeleteNotification;
 import com.moonggeul.backend.global.aop.Notify;
 import com.moonggeul.backend.global.api.client.ShortEssayClient;
+import com.moonggeul.backend.global.api.client.SolarProClient;
 import com.moonggeul.backend.global.exception.UserNotFoundException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -22,6 +23,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
+
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -61,6 +64,10 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 	private final UserRepository userRepository;
 	private final JwtTokenProvider jwtTokenProvider;
 	private final ShortEssayClient shortEssayClient;
+	private final SolarProClient solarProClient;
+
+	@Value("${solar.pro.api.key}")
+	private String API_KEY;
 
 
 	@Override
@@ -268,18 +275,33 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 
 		Map<String, Object> map = new ConcurrentHashMap<>();
 		Map<String, Object> workflow = new HashMap<>();
+
+		Map<String, Object> translate = new HashMap<>();
+		String messages = createShortEssayCoverRequest.getPrompt() + "\n 위의 문장을 영어로 번역해줘";
+		translate.put("messages", messages);
+
+		Map<String, Object> response = solarProClient.chat("Bearer " + API_KEY, translate);
+
+		// 응답 데이터 추출
+		List<Map<String, Object>> choices = (List<Map<String, Object>>)response.get("choices");
+
+		String translateMessage = null;
+		if (choices != null && !choices.isEmpty()) {
+			// 각 choice에서 'message' 부분을 추출하고, 그 안의 'content'를 String으로 반환
+			Map<String, Object> firstChoice = choices.get(0);
+			Map<String, Object> messageObj = (Map<String, Object>)firstChoice.get("message");
+			translateMessage =  (String)messageObj.get("content");  // 올바른 키로 'content'를 가져옴
+		}
+
+		String prompt = translateMessage == null ? createShortEssayCoverRequest.getPrompt() : translateMessage;
+
 		workflow.put("prompt", createShortEssayCoverRequest.getPrompt());
 		String token = jwtTokenProvider.generateAccessToken(user.getId(), AccountRole.USER);
 		workflow.put("accessToken", token);
 
 		map.put("workflow", workflow);
 
-		Map<String, Object> response = shortEssayClient.createCover(map);
-
-		System.out.println("===========출력=============");
-		response.forEach((key, value) -> {
-			System.out.println("key: " + key + " value: " + value);
-		});
+		response = shortEssayClient.createCover(map);
 
 		Map<String, Object> data = (Map<String, Object>) response.get("data");
 		return new ShortEssayCoverResponse((String)data.get("imageUrl"));
