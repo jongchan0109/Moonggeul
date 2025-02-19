@@ -23,12 +23,15 @@ interface NovelListProps {
   currentPage?: number;
   /** 한 줄에 보여줄 소설 카드 수. 이 prop이 전달되면 그리드 레이아웃으로 표시 */
   columns?: number;
+  /** true이면 그리드 아이템을 가운데 정렬 */
+  center?: boolean;
 }
 
 const NovelList: React.FC<NovelListProps> = ({
   novels,
   currentPage = 0,
   columns,
+  center = false,
 }) => {
   const renderCards = () => {
     if (novels.length === 0) {
@@ -58,7 +61,7 @@ const NovelList: React.FC<NovelListProps> = ({
             display: "grid",
             gridTemplateColumns: `repeat(${columns}, 1fr)`,
             gap: 2,
-            justifyContent: "center",
+            justifyItems: center ? "center" : "start", // center prop에 따라 정렬
             textAlign: "left",
           }}
         >
@@ -70,7 +73,7 @@ const NovelList: React.FC<NovelListProps> = ({
             display: "flex",
             flexWrap: "wrap",
             gap: 2,
-            justifyContent: "center",
+            justifyContent: center ? "center" : "flex-start", // center prop에 따라 정렬
           }}
         >
           {renderCards()}

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import { Box, CircularProgress, Pagination, Typography } from "@mui/material";
+import { Box, CircularProgress, Typography, Pagination } from "@mui/material";
 import NovelList, { Novel } from "../../components/Novel/NovelList";
 
 interface NovelApiResponse {
@@ -11,26 +11,22 @@ interface NovelApiResponse {
     pageable: {
       pageNumber: number;
       pageSize: number;
-      // 기타 필드
     };
     totalPages: number;
     totalElements: number;
     size: number;
     number: number;
-    // 기타 필드
   };
   timeStamp: string;
 }
 
 interface NovelSearchResultsProps {
-  category: string; // 선택된 카테고리 (예: "전체", "판타지", "무협", 등)
+  word: string; //
 }
 
 const NOVEL_API = "https://i12b206.p.ssafy.io/api/v1/novels";
 
-const NovelSearchResults: React.FC<NovelSearchResultsProps> = ({
-  category,
-}) => {
+const NovelEssayResults: React.FC<NovelSearchResultsProps> = ({ word }) => {
   const [novels, setNovels] = useState<Novel[]>([]);
   const [page, setPage] = useState<number>(0); // 0-based index
   const [totalPages, setTotalPages] = useState<number>(0);
@@ -39,23 +35,24 @@ const NovelSearchResults: React.FC<NovelSearchResultsProps> = ({
 
   const size = 10; // 페이지당 10개씩 표시
 
-  // 검색 카테고리가 바뀌면 기존 데이터를 초기화
+  // 검색어가 바뀌면 상태 초기화
   useEffect(() => {
     setNovels([]);
     setPage(0);
     setTotalPages(0);
-  }, [category]);
+  }, [word]);
 
   useEffect(() => {
     const fetchNovels = async () => {
       setLoading(true);
       setError(null);
       try {
-        const apiUrl =
-          category === "전체" ? NOVEL_API : `${NOVEL_API}/category`;
+        // 전체인 경우 기본 URL, 그 외에는 /search 엔드포인트 사용
+        const apiUrl = word === "전체" ? NOVEL_API : `${NOVEL_API}/search`;
         const params: any = { page, size };
-        if (category !== "전체") {
-          params.category = category;
+        // word "전체"가 아니라면 검색 단어로 전달
+        if (word !== "전체") {
+          params.word = word;
         }
         const response = await axios.get<NovelApiResponse>(apiUrl, {
           headers: {
@@ -65,6 +62,7 @@ const NovelSearchResults: React.FC<NovelSearchResultsProps> = ({
           },
           params,
         });
+        console.log(apiUrl);
         if (response.status === 200 && response.data.success) {
           const data = response.data.data;
           setNovels(data.content);
@@ -80,13 +78,13 @@ const NovelSearchResults: React.FC<NovelSearchResultsProps> = ({
     };
 
     fetchNovels();
-  }, [category, page]);
+  }, [word, page]);
 
   const handlePageChange = (
     event: React.ChangeEvent<unknown>,
     value: number
   ) => {
-    setPage(value - 1);
+    setPage(value - 1); // Pagination은 1부터 시작하므로 내부 상태는 0부터
   };
 
   if (loading) {
@@ -106,7 +104,7 @@ const NovelSearchResults: React.FC<NovelSearchResultsProps> = ({
   }
 
   return (
-    <Box>
+    <Box mt={4}>
       <NovelList novels={novels} currentPage={page} />
       {totalPages > 1 && (
         <Box display="flex" justifyContent="center" mt={2}>
@@ -122,4 +120,4 @@ const NovelSearchResults: React.FC<NovelSearchResultsProps> = ({
   );
 };
 
-export default NovelSearchResults;
+export default NovelEssayResults;

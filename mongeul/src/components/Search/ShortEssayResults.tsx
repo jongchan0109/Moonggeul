@@ -68,7 +68,7 @@ const ShortEssayResults: React.FC<ShortEssayResultsProps> = ({
       setLoading(true);
       try {
         const response = await axios.get<ShortEssayApiResponse>(
-          "https://i12b206.p.ssafy.io/api/v1/short-essays/keyword",
+          "https://i12b206.p.ssafy.io/api/v1/short-essays",
           {
             headers: {
               Accept: "application/json",
@@ -107,7 +107,7 @@ const ShortEssayResults: React.FC<ShortEssayResultsProps> = ({
   };
 
   return (
-    <Box>
+    <Box mt={4}>
       {loading ? (
         <Box display="flex" justifyContent="center" mt={4}>
           <CircularProgress />
@@ -126,8 +126,8 @@ const ShortEssayResults: React.FC<ShortEssayResultsProps> = ({
               infinite={false}
               centerMode={false}
               initialSlideIndex={0}
-              width="300px"
-              height="450px"
+              width="280px"
+              height="370x"
             />
           )}
           {totalPages > 1 && (
