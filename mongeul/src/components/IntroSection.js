@@ -1,7 +1,7 @@
 import React from "react";
 import { Button } from "@mui/material";
 import moonggeul from "../assets/moonggeul.png";
-
+import { Link } from "react-router-dom";
 const IntroSection = ({ buttonColor = "#1976d2" }) => {
   return (
     <div
@@ -64,26 +64,30 @@ const IntroSection = ({ buttonColor = "#1976d2" }) => {
         </p>
 
         {/* 버튼 스타일 조정 */}
-        <Button
-          variant="contained"
-          sx={{
-            backgroundColor: "#fff",
-            color: "#5092c1",
-            marginTop: "10px",
-            padding: "12px 20px",
-            fontWeight: "bold",
-            fontSize: "16px",
-            borderRadius: "30px",
-            boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.2)",
-            "&:hover": {
-              backgroundColor: "#5092c1",
-              color: "#fff",
-            },
-          }}
-          onClick={() => alert("단필 만들러 가기!")}
-        >
-          단필 참여하기 →
-        </Button>
+        <Link to="/short-essay/writing" style={{ textDecoration: "none" }}>
+              <Button
+                variant="contained"
+                sx={{
+                  backgroundColor: "#fff",
+                  color: "#5092c1",
+                  mt: 1.5, // marginTop 최적화
+                  px: 3,
+                  py: 1.5,
+                  fontWeight: "bold",
+                  fontSize: "16px",
+                  borderRadius: "30px",
+                  boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.2)",
+                  transition: "all 0.2s ease-in-out",
+                  "&:hover": {
+                    backgroundColor: "#5092c1",
+                    color: "#fff",
+                    boxShadow: "0px 6px 12px rgba(0, 0, 0, 0.25)",
+                  },
+                }}
+              >
+                단필 참여하기 →
+              </Button>
+            </Link>
       </div>
 
       {/* 오른쪽 이미지 영역 */}
