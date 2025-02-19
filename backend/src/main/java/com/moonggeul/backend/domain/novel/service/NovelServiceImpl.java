@@ -118,47 +118,52 @@ public class NovelServiceImpl implements NovelService {
 		}
 	}
 
-	@Scheduled(cron = "0 5 0,4,8,12,16,20 * * *")
-	public void createNovelCover (Novel novel) {
+	@Scheduled(cron = "0 0 0,4,8,12,16,20 * * *")
+	public void createNovelCover () {
 
 		User aiUser = userUtils.getUserById(aiId);
 
-		Map<String, Object> map = new ConcurrentHashMap<>();
-		Map<String, Object> workflow = new HashMap<>();
+		List<Novel> novels = novelRepository.findByTitleIsNullAndIsEndTrue();
+		for (Novel novel : novels) {
+			Map<String, Object> map = new ConcurrentHashMap<>();
+			Map<String, Object> workflow = new HashMap<>();
 
-		Map<String, Object> request = new HashMap<>();
+			Map<String, Object> request = new HashMap<>();
 
-		request.put("model", "solar-1-mini-chat");  // 필수 값
-		List<Map<String, String>> messages = new ArrayList<>();
-		messages.add(Map.of("role", "system", "content", "You are a helpful assistant."));
-		String message = novel.getTitle() + "\n 위의 문장을 영어로 번역해줘";
-		messages.add(Map.of("role", "user", "content", message));
-		request.put("messages", messages);
+			request.put("model", "solar-1-mini-chat");  // 필수 값
+			List<Map<String, String>> messages = new ArrayList<>();
+			messages.add(Map.of("role", "system", "content", "You are a helpful assistant."));
+			String message = novel.getTitle() + "\n 위의 문장을 영어로 번역해줘";
+			messages.add(Map.of("role", "user", "content", message));
+			request.put("messages", messages);
 
-		Map<String, Object> response = solarProClient.chat("Bearer " + API_KEY, request);
+			Map<String, Object> response = solarProClient.chat("Bearer " + API_KEY, request);
 
-		// 응답 데이터 추출
-		List<Map<String, Object>> choices = (List<Map<String, Object>>)response.get("choices");
+			// 응답 데이터 추출
+			List<Map<String, Object>> choices = (List<Map<String, Object>>)response.get("choices");
 
-		String translateMessage = null;
-		if (choices != null && !choices.isEmpty()) {
-			// 각 choice에서 'message' 부분을 추출하고, 그 안의 'content'를 String으로 반환
-			Map<String, Object> firstChoice = choices.get(0);
-			Map<String, Object> messageObj = (Map<String, Object>)firstChoice.get("message");
-			translateMessage = (String)messageObj.get("content");  // 올바른 키로 'content'를 가져옴
+			String translateMessage = null;
+			if (choices != null && !choices.isEmpty()) {
+				// 각 choice에서 'message' 부분을 추출하고, 그 안의 'content'를 String으로 반환
+				Map<String, Object> firstChoice = choices.get(0);
+				Map<String, Object> messageObj = (Map<String, Object>)firstChoice.get("message");
+				translateMessage = (String)messageObj.get("content");  // 올바른 키로 'content'를 가져옴
+			}
+
+			String prompt = translateMessage == null ? novel.getTitle() : translateMessage;
+
+			workflow.put("prompt", prompt);
+			String token = jwtTokenProvider.generateAccessToken(aiUser.getId(), AccountRole.USER);
+			workflow.put("accessToken", token);
+
+			map.put("workflow", workflow);
+
+			Map<String, Object> data = (Map<String, Object>)response.get("data");
+			novel.writeNovelCover((String)data.get("imageUrl"));
 		}
 
-		String prompt = translateMessage == null ? novel.getTitle() : translateMessage;
-
-		workflow.put("prompt", prompt);
-		String token = jwtTokenProvider.generateAccessToken(aiUser.getId(), AccountRole.USER);
-		workflow.put("accessToken", token);
-
-		map.put("workflow", workflow);
 
 
-		Map<String, Object> data = (Map<String, Object>)response.get("data");
-		novel.writeNovelCover((String)data.get("imageUrl"));
 	}
 
 
