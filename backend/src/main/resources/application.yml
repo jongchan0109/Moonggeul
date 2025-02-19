@@ -81,4 +81,4 @@ feign:
     config:
       default:
         connectTimeout: 20000
-        readTimeout: 30000
+        readTimeout: 60000
