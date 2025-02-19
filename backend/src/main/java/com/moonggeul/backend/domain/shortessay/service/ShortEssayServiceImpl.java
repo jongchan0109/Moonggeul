@@ -283,6 +283,7 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 		messages.add(Map.of("role", "system", "content", "You are a helpful assistant."));
 		String message = createShortEssayCoverRequest.getPrompt() + "\n 위의 문장을 영어로 번역해줘";
 		messages.add(Map.of("role", "user", "content", message));
+		request.put("messages", messages);
 
 		Map<String, Object> response = solarProClient.chat("Bearer " + API_KEY, request);
 
