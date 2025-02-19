@@ -3,17 +3,24 @@ package com.moonggeul.backend.domain.shortessay.service;
 import com.moonggeul.backend.domain.notification.domain.NotificationType;
 import com.moonggeul.backend.domain.notification.domain.TargetType;
 import com.moonggeul.backend.domain.shortessay.exception.ShortEssayNotLikedException;
+import com.moonggeul.backend.domain.shortessay.presentation.request.CreateShortEssayCoverRequest;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayCommentResponse;
+import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayCoverResponse;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayLikeDeleteNotification;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayLikeNotification;
+import com.moonggeul.backend.domain.user.domain.AccountRole;
 import com.moonggeul.backend.domain.user.domain.HostInfo;
 import com.moonggeul.backend.domain.user.domain.repository.UserRepository;
 import com.moonggeul.backend.global.aop.DeleteNotification;
 import com.moonggeul.backend.global.aop.Notify;
+import com.moonggeul.backend.global.api.client.ShortEssayClient;
 import com.moonggeul.backend.global.exception.UserNotFoundException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -39,6 +46,7 @@ import com.moonggeul.backend.domain.shortessay.presentation.request.WriteShortEs
 import com.moonggeul.backend.domain.shortessay.presentation.request.WriteShortEssayRequest;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayDetailResponse;
 import com.moonggeul.backend.domain.user.domain.User;
+import com.moonggeul.backend.global.security.JwtTokenProvider;
 
 import lombok.RequiredArgsConstructor;
 
@@ -51,6 +59,8 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 	private final ShortEssayCommentRepository shortEssayCommentRepository;
 	private final ShortEssayLikeRepository shortEssayLikeRepository;
 	private final UserRepository userRepository;
+	private final JwtTokenProvider jwtTokenProvider;
+	private final ShortEssayClient shortEssayClient;
 
 
 	@Override
@@ -251,6 +261,22 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 				.map(shortEssay -> createShortEssayDetailResponse(shortEssay, null))
 				.collect(Collectors.toList());
 		}
+
+	@Override
+	public ShortEssayCoverResponse createShortEssayCover(CreateShortEssayCoverRequest createShortEssayCoverRequest,
+		User user) {
+
+		Map<String, Object> map = new ConcurrentHashMap<>();
+		Map<String, Object> workflow = new HashMap<>();
+		workflow.put("prompt", createShortEssayCoverRequest.getPrompt());
+		String token = jwtTokenProvider.generateAccessToken(user.getId(), AccountRole.USER);
+		workflow.put("accessToken", token);
+
+		map.put("workflow", workflow);
+
+		Map<String, Object> response = shortEssayClient.createCover(map);
+		return new ShortEssayCoverResponse((String)response.get("upload_url"));
+	}
 
 	private ShortEssay findById(Long shortEssayId) {
 		return shortEssayRepository.findById(shortEssayId).orElseThrow(() -> ShortEssayNotFoundException.EXCEPTION);

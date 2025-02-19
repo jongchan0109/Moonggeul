@@ -69,3 +69,8 @@ solar:
 moonggeul:
   ai:
     id: ${MOONGGEUL_AI_ID}
+
+
+ai:
+  image:
+    server: ${AI_IMAGE_SERVER}

@@ -1,5 +1,6 @@
 package com.moonggeul.backend.domain.shortessay.presentation;
 
+import com.moonggeul.backend.domain.shortessay.presentation.request.CreateShortEssayCoverRequest;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayCommentResponse;
 import java.util.List;
 
@@ -21,6 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.moonggeul.backend.domain.shortessay.presentation.request.WriteShortEssayCommentRequest;
 import com.moonggeul.backend.domain.shortessay.presentation.request.WriteShortEssayRequest;
+import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayCoverResponse;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayDetailResponse;
 import com.moonggeul.backend.domain.shortessay.service.ShortEssayService;
 import com.moonggeul.backend.domain.user.domain.User;
@@ -142,6 +144,12 @@ public class ShortEssayController {
     @GetMapping("/not-login")
     public List<ShortEssayDetailResponse> getNotLoginShortEssays(@PageableDefault Pageable pageable) {
         return shortEssayService.getShortEssays(pageable);
+    }
+
+    @PostMapping("/create-cover")
+    public ShortEssayCoverResponse createShortEssayCover(@RequestBody CreateShortEssayCoverRequest createShortEssayCoverRequest) {
+        User user = userUtils.getUserFromSecurityContext();
+        return shortEssayService.createShortEssayCover(createShortEssayCoverRequest, user);
     }
 
 }

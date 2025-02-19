@@ -1,6 +1,8 @@
 package com.moonggeul.backend.domain.shortessay.service;
 
+import com.moonggeul.backend.domain.shortessay.presentation.request.CreateShortEssayCoverRequest;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayCommentResponse;
+import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayCoverResponse;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayLikeDeleteNotification;
 import com.moonggeul.backend.domain.shortessay.presentation.response.ShortEssayLikeNotification;
 import java.util.List;
@@ -42,4 +44,6 @@ public interface ShortEssayService {
 	Page<ShortEssayDetailResponse> getShortEssaysKeyword(String sortRule, String keyword, Pageable pageable, User user);
 
 	List<ShortEssayDetailResponse> getShortEssays(Pageable pageable);
+
+	ShortEssayCoverResponse createShortEssayCover(CreateShortEssayCoverRequest createShortEssayCoverRequest, User user);
 }
