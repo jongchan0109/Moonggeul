@@ -1,3 +1,4 @@
+// src/pages/NovelPage.tsx
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import {
@@ -81,7 +82,6 @@ const NovelPage: React.FC = () => {
   return (
     <Box>
       <IntroNovel />
-      {/* MainPage와 동일한 스타일의 카테고리 버튼 */}
       <Stack direction="row" spacing={1} justifyContent="center" mb={4}>
         {categories.map((category) => (
           <Button
@@ -109,7 +109,10 @@ const NovelPage: React.FC = () => {
         </Box>
       ) : (
         <>
-          <NovelList novels={novels} currentPage={page} />
+          <Box sx={{ width: "90%", margin: "0 auto" }}>
+            <NovelList novels={novels} currentPage={page} center={true} />
+          </Box>
+
           {totalPages > 1 && (
             <Box display="flex" justifyContent="center" mt={2}>
               <Pagination

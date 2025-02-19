@@ -60,7 +60,7 @@ const SearchPage: React.FC = () => {
         {activeTab === "long" && (
           <LongEssayResults searchWord={queryNickname} />
         )}
-        {activeTab === "pen" && <NovelEssayResults category={queryNickname} />}
+        {activeTab === "pen" && <NovelEssayResults word={queryNickname} />}
       </Box>
     </Box>
   );

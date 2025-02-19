@@ -96,7 +96,7 @@ const UserSearchResults: React.FC<UserSearchResultsProps> = ({
     return <Typography>찾는 데이터가 없습니다.</Typography>;
 
   return (
-    <Box>
+    <Box mt={4}>
       <Box
         sx={{
           display: "grid",

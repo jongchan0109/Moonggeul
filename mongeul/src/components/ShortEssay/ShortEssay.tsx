@@ -7,7 +7,8 @@ interface ShortEssayProps {
   post: any;
   width?: string;
   height?: string;
-  hideAction?: boolean; // hideAction 프로퍼티 추가
+  hideAction?: boolean; // 좋아요/댓글 액션 숨김 여부
+  hideHeader?: boolean; // 헤더 숨김 여부
 }
 
 const ShortEssay: React.FC<ShortEssayProps> = ({
@@ -15,6 +16,7 @@ const ShortEssay: React.FC<ShortEssayProps> = ({
   width = "400px",
   height = "550px",
   hideAction = false,
+  hideHeader = false,
 }) => {
   return (
     <div
@@ -32,8 +34,8 @@ const ShortEssay: React.FC<ShortEssayProps> = ({
         margin: "0 auto",
       }}
     >
-      {/* 헤더 */}
-      <ShortEssayHeader hostInfo={post.hostInfo} />
+      {/* 헤더: hideHeader가 false일 때만 렌더링 */}
+      {!hideHeader && <ShortEssayHeader hostInfo={post.hostInfo} />}
 
       {/* 콘텐츠 (키워드, 이미지 등) */}
       <div style={{ flexGrow: 1, width: "100%" }}>
@@ -45,7 +47,7 @@ const ShortEssay: React.FC<ShortEssayProps> = ({
         />
       </div>
 
-      {/* 액션 (좋아요, 댓글 등): hideAction이 true이면 렌더링하지 않음 */}
+      {/* 액션 (좋아요, 댓글 등): hideAction이 false일 때만 렌더링 */}
       {!hideAction && (
         <div style={{ width: "100%", marginTop: "auto" }}>
           <ShortEssayAction

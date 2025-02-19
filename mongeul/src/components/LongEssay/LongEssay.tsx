@@ -1,5 +1,5 @@
 import React from "react";
-import "../../styles/LongEssay/LongEssay.css"; // LongEssay 전용 스타일
+// import "../../styles/LongEssay/LongEssay.css"; // LongEssay 전용 스타일
 import KeywordList from "../KeywordList";
 
 interface LongEssayProps {

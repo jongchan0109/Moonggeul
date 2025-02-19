@@ -24,7 +24,7 @@ const NovelCard: React.FC<NovelCardProps> = ({
       sx={{
         width: "220px",
         borderRadius: "12px",
-        backgroundColor: "#fff",
+        backgroundColor: "#f7f7f7",
         boxShadow: "0 4px 6px rgba(0,0,0,0.1)",
         overflow: "hidden",
       }}

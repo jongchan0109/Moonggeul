@@ -1,9 +1,15 @@
 import React, { useEffect, useState } from "react";
+import { Tabs, Tab, Box } from "@mui/material";
+
 import axios from "axios";
 import "../styles/MyPage.css";
 import defaultProfile from "../assets/default-profile.png"; // 기본 프로필 이미지
 import EditModal from "./EditModal"; // 수정 모달 컴포넌트 추가
 import Loading from "../components/Loading"; // 로딩 컴포넌트 추가
+import MyShortEssayList from "../components/MyPage/MyShortEssayList";
+import MyLongEssayList from "../components/MyPage/MyLongEssayList";
+import MyNotNoveList from "../components/MyPage/MyNotNovelList";
+import MyNovelList from "../components/MyPage/MyNovelList";
 
 interface UserProfile {
   userId: number;
@@ -45,6 +51,17 @@ const MyPage = () => {
     fetchUserProfile();
   }, []);
 
+  const [activeTab, setActiveTab] = React.useState<"short" | "long" | "pen">(
+    "short"
+  );
+
+  const handleTabChange = (
+    event: React.SyntheticEvent,
+    newValue: "short" | "long" | "pen"
+  ) => {
+    setActiveTab(newValue);
+  };
+
   if (isLoading) {
     return <Loading />; // 로딩 중일 때 로딩 컴포넌트 표시
   }
@@ -83,7 +100,40 @@ const MyPage = () => {
         </button>
       </div>
 
-      {/* 수정 모달 */}
+      {userProfile && (
+        <>
+          <Box sx={{ mt: 3 }}>
+            <Tabs
+              value={activeTab}
+              onChange={handleTabChange}
+              textColor="inherit"
+              indicatorColor="primary"
+              variant="fullWidth"
+              sx={{ borderBottom: 1, borderColor: "divider" }}
+            >
+              <Tab label="단필" value="short" />
+              <Tab label="장필" value="long" />
+              <Tab label="연필" value="pen" />
+            </Tabs>
+          </Box>
+
+          <Box sx={{ mt: 3 }}>
+            {activeTab === "short" && (
+              <MyShortEssayList userId={userProfile.userId} />
+            )}
+            {activeTab === "long" && (
+              <MyLongEssayList userId={userProfile.userId} />
+            )}
+            {activeTab === "pen" && (
+              <>
+                <MyNovelList userId={userProfile.userId} />
+                <MyNotNoveList userId={userProfile.userId} />
+              </>
+            )}
+          </Box>
+        </>
+      )}
+
       {isModalOpen && (
         <EditModal
           userProfile={userProfile}
