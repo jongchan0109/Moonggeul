@@ -1,3 +1,4 @@
+// src/pages/MainPage.tsx
 import React, { useState, useEffect } from "react";
 import {
   Box,
@@ -23,18 +24,17 @@ import banner1 from "../assets/banners/banner1.jpg";
 import banner2 from "../assets/banners/banner2.jpg";
 import banner3 from "../assets/banners/banner3.jpg";
 import previewVideo from "../assets/banners/preview.mp4";
-import "../declare.d";
 
 const SHORT_ESSAY_API =
   "https://i12b206.p.ssafy.io/api/v1/short-essays/not-login";
 const LONG_ESSAY_API = "https://i12b206.p.ssafy.io/api/v1/essays";
 const NOVEL_API = "https://i12b206.p.ssafy.io/api/v1/novels";
 
-// 배너 데이터의 타입 정의
 interface BannerItem {
   type: "image" | "video";
   src: string;
   title: string;
+  section: string;
   description: string;
 }
 
@@ -47,7 +47,7 @@ const MainPage: React.FC = () => {
   const [longEssays, setLongEssays] = useState<any[]>([]);
   const longEssaySize = 4;
 
-  // 연필(소설) 데이터 및 필터/페이지 상태
+  // 연필(소설) 데이터
   const [novels, setNovels] = useState<Novel[]>([]);
   const [novelPage, setNovelPage] = useState<number>(0);
   const [novelTotalPages, setNovelTotalPages] = useState<number>(0);
@@ -65,7 +65,7 @@ const MainPage: React.FC = () => {
     useState<string>("전체");
   const novelSize = 4;
 
-  // 단필 API 호출
+  // 단필 API
   useEffect(() => {
     const fetchShortEssays = async () => {
       try {
@@ -85,11 +85,10 @@ const MainPage: React.FC = () => {
         console.error("단필 에러:", error);
       }
     };
-
     fetchShortEssays();
   }, []);
 
-  // 장필 API 호출
+  // 장필 API
   useEffect(() => {
     const fetchLongEssays = async () => {
       try {
@@ -110,11 +109,10 @@ const MainPage: React.FC = () => {
         console.error("장필 에러:", error);
       }
     };
-
     fetchLongEssays();
   }, []);
 
-  // 연필(소설) API 호출
+  // 연필(소설) API
   useEffect(() => {
     const fetchNovels = async () => {
       setNovelLoading(true);
@@ -147,7 +145,6 @@ const MainPage: React.FC = () => {
         setNovelLoading(false);
       }
     };
-
     fetchNovels();
   }, [selectedNovelCategory]);
 
@@ -168,32 +165,35 @@ const MainPage: React.FC = () => {
     arrows: true,
   };
 
-  // 배너 데이터 배열 (로컬 파일 사용, type: "image" 또는 "video")
   const bannerItems: BannerItem[] = [
     {
       type: "image",
       src: banner1,
-      title: "장필 - 미션을 통한 나만의 글",
+      title: "미션을 통한 나만의 글",
+      section: "장필",
       description: "당신의 인생 이야기를 장필로 완성하세요",
     },
     {
       type: "image",
       src: banner2,
-      title: "단필 - 키워드로 시작하는 짧은 글",
+      title: "키워드로 시작하는 짧은 글",
+      section: "단필",
       description: "간결하지만 강렬한 단필로 소통하세요",
     },
     {
       type: "image",
       src: banner3,
-      title: "연필 - 쉽게 만드는 릴레이 소설",
+      title: "쉽게 만드는 릴레이 소설",
+      section: "연필",
       description: "여러 사람이 함께하는 창작의 즐거움, 연필에서 시작됩니다",
     },
-    {
-      type: "video",
-      src: banner3,
-      title: "미리보기 영상",
-      description: "이곳에서 서비스를 미리 체험해보세요",
-    },
+    // {
+    //   type: "video",
+    //   src: banner3,
+    //   section: "뭉글",
+    //   title: "미리보기 영상",
+    //   description: "이곳에서 서비스를 미리 체험해보세요",
+    // },
   ];
 
   return (
@@ -218,11 +218,48 @@ const MainPage: React.FC = () => {
                   className="banner-img"
                 />
               )}
-              <Box className="banner-text">
-                <Typography variant="h6" fontWeight="bold">
+              {/* 겹치는 텍스트 박스 */}
+              <Box
+                sx={{
+                  position: "absolute",
+                  top: "15%",
+                  left: "10%",
+                  color: "#fff",
+                  display: "flex",
+                  flexDirection: "column",
+                  textAlign: "left",
+                  gap: "8px",
+                }}
+              >
+                {/* 버튼 모양 텍스트 */}
+                <Box
+                  sx={{
+                    display: "inline-block",
+                    backgroundColor: "#e0d3ae", // 노란색 계열
+                    color: "#000",
+                    padding: "10px 18px",
+                    borderRadius: "20px",
+                    fontWeight: "bold",
+                    cursor: "pointer",
+                    width: "fit-content",
+                    "&:hover": {
+                      backgroundColor: "#fff",
+                    },
+                  }}
+                >
+                  <Typography variant="body1" sx={{ fontWeight: "bold" }}>
+                    {banner.section} 참여하기
+                  </Typography>
+                </Box>
+                {/* 큰 글씨 */}
+                <Typography variant="h4" sx={{ fontWeight: "bold" }}>
                   {banner.title}
                 </Typography>
-                <Typography variant="body2">{banner.description}</Typography>
+
+                {/* 조금 작은 글씨 */}
+                <Typography variant="body1" sx={{ fontSize: "16px" }}>
+                  {banner.description}
+                </Typography>
               </Box>
             </Box>
           ))}
@@ -231,7 +268,7 @@ const MainPage: React.FC = () => {
 
       {/* 단필 섹션 */}
       <section>
-        <Box textAlign="center" mt={20} mb={3}>
+        <Box textAlign="center" mt={10} mb={3}>
           <Typography variant="h5" fontWeight="bold">
             단필
           </Typography>
@@ -257,7 +294,7 @@ const MainPage: React.FC = () => {
       </section>
 
       {/* 장필 섹션 */}
-      <section className="section">
+      <section className="section-long">
         <Typography variant="h5" fontWeight="bold" mb={2}>
           장필
         </Typography>
