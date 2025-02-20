@@ -328,7 +328,7 @@ const MainPage: React.FC = () => {
           새로운 연필
         </Typography>
         <Typography variant="body2" color="textSecondary" mb={7}>
-          릴레이로 만드는 새로운 글, 함께께하다
+          릴레이로 만드는 새로운 글, 함께하다
         </Typography>
         <Stack direction="row" spacing={1} justifyContent="center" mb={4}>
           {novelCategories.map((category, index) => (
