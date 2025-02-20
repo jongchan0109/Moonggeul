@@ -60,6 +60,7 @@ const MainPage: React.FC = () => {
     "스릴러",
     "일상",
     "코믹",
+    "포스트 아포칼립스",
   ];
   const [selectedNovelCategory, setSelectedNovelCategory] =
     useState<string>("전체");
@@ -289,7 +290,7 @@ const MainPage: React.FC = () => {
           />
         </Box>
 
-        <Box textAlign="center" sx={{ fontWeight: "bold", mt: 4 }}>
+        <Box textAlign="center" sx={{ fontWeight: "bold", mt: 8 }}>
           <CustomButton
             text="단필 바로가기 →"
             to="/short-essay"
@@ -313,7 +314,7 @@ const MainPage: React.FC = () => {
           totalPages={1}
           columns={2}
         />
-        <Box textAlign="center" sx={{ fontWeight: "bold", mt: 4 }}>
+        <Box textAlign="center" sx={{ fontWeight: "bold", mt: 8 }}>
           <CustomButton
             text="장필 바로가기 →"
             to="/long-essay"
@@ -352,18 +353,20 @@ const MainPage: React.FC = () => {
           ))}
         </Stack>
         {novelLoading ? (
-          <Box display="flex" justifyContent="center" mt={4}>
+          <Box display="flex" justifyContent="center" mt={8}>
             <CircularProgress />
           </Box>
         ) : (
-          <NovelList novels={novels} currentPage={novelPage} columns={4} />
+          <Box display="flex" justifyContent="center" mt={8}>
+            <NovelList novels={novels} currentPage={novelPage} columns={4} />
+          </Box>
         )}
         {/* 연필 섹션 버튼 */}
         <Box>
           <CustomButton
             text="연필 바로가기 →"
             to="/novel"
-            sx={{ fontWeight: "bold" }}
+            sx={{ fontWeight: "bold", mt: 4 }}
           />
         </Box>
       </section>
