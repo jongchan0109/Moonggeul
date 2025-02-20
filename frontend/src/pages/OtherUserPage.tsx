@@ -218,41 +218,43 @@ const OtherUserPage = () => {
   return (
     <div className="my-page">
       {/* MyPage와 동일한 레이아웃 적용 */}
-      <h1 className="page-title">{userProfile.nickname}님의 페이지</h1>
-      <div className="profile-container">
-        <img
-          src={userProfile.profileImgUrl || defaultProfile}
-          alt="프로필 이미지"
-          className="profile-image"
-        />
-        <div className="profile-info">
-          <div className="nickname-container">
-            <h3 className="nickname">{userProfile.nickname}</h3>
-            {/* 본인 페이지가 아니라면 팔로우/언팔로우 버튼 표시 */}
-            {!userProfile.isOwner && (
-              <button
-                className={`follow-btn ${
-                  userProfile.isFollowed ? "following" : "not-following"
-                }`}
-                onClick={handleFollowToggle}
-              >
-                {userProfile.isFollowed ? "언팔로우" : "팔로우"}
-              </button>
-            )}
-          </div>
-          <div className="follow-stats">
-            <span onClick={() => openFollowModal("following")}>
-              팔로잉 {userProfile.followingCount}
-            </span>
-            <span onClick={() => openFollowModal("follower")}>
-              팔로워 {userProfile.followerCount}
-            </span>
+      <div className="user-information">
+        <h1 className="page-title">{userProfile.nickname}님의 페이지</h1>
+        <div className="profile-container">
+          <img
+            src={userProfile.profileImgUrl || defaultProfile}
+            alt="프로필 이미지"
+            className="profile-image"
+          />
+          <div className="profile-info">
+            <div className="nickname-container">
+              <h3 className="nickname">{userProfile.nickname}</h3>
+              {/* 본인 페이지가 아니라면 팔로우/언팔로우 버튼 표시 */}
+              {!userProfile.isOwner && (
+                <button
+                  className={`follow-btn ${
+                    userProfile.isFollowed ? "following" : "not-following"
+                  }`}
+                  onClick={handleFollowToggle}
+                >
+                  {userProfile.isFollowed ? "언팔로우" : "팔로우"}
+                </button>
+              )}
+            </div>
+            <div className="follow-stats">
+              <span onClick={() => openFollowModal("following")}>
+                팔로잉 {userProfile.followingCount}
+              </span>
+              <span onClick={() => openFollowModal("follower")}>
+                팔로워 {userProfile.followerCount}
+              </span>
+            </div>
           </div>
         </div>
-      </div>
-      <div className="biography-section">
-        <h3>소개</h3>
-        <p>{userProfile.biography || "소개가 없습니다."}</p>
+        <div className="biography-section">
+          <h3>소개</h3>
+          <p>{userProfile.biography || "소개가 없습니다."}</p>
+        </div>
       </div>
       {/* 에세이 탭 */}
       <Box sx={{ mt: 3 }}>

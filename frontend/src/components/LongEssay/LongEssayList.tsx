@@ -1,4 +1,6 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
 import { Pagination, Typography, Chip, Stack, Box } from "@mui/material";
 import ShortEssayHeader from "../ShortEssay/ShortEssayHeader";
 import KeywordList from "../KeywordList";
@@ -13,7 +15,7 @@ interface HostInfo {
 export interface Essay {
   essayId: number;
   title: string;
-  sentence: string | null; // Allow null
+  sentence: string | null;
   content: string;
   likeCount: number;
   commentCount: number;
@@ -26,10 +28,10 @@ interface LongEssayListProps {
   setPage: (page: number) => void;
   page: number;
   totalPages: number;
-  columns?: number; // Number of columns per row
-  showShortHeader?: boolean; // 헤더 표시 여부 (기본 true)
-  showTitle?: boolean; // 제목 표시 여부 (기본 true)
-  showChip?: boolean; // Chip 표시 여부 (기본 true)
+  columns?: number;
+  showShortHeader?: boolean;
+  showTitle?: boolean;
+  showChip?: boolean;
 }
 
 const LongEssayList: React.FC<LongEssayListProps> = ({
@@ -42,6 +44,27 @@ const LongEssayList: React.FC<LongEssayListProps> = ({
   showTitle = true,
   showChip = true,
 }) => {
+  const navigate = useNavigate();
+  const [myUser, setMyUser] = useState<{ userId: number } | null>(null);
+
+  useEffect(() => {
+    const token = localStorage.getItem("token"); // 토큰 가져오기
+    if (!token) return;
+
+    axios
+      .get("https://i12b206.p.ssafy.io/api/v1/users/my", {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      .then((res) => {
+        if (res.data.success) {
+          setMyUser(res.data.data);
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  }, []);
+
   return (
     <Box className="essay-list-container">
       {essays.length > 0 ? (
@@ -55,20 +78,36 @@ const LongEssayList: React.FC<LongEssayListProps> = ({
           }}
         >
           {essays.map((essay) => (
-            <Box key={essay.essayId} className="essay-item">
-              {/* 헤더 렌더링 여부 */}
+            <Box
+              key={essay.essayId}
+              className="essay-item"
+              onClick={() => navigate(`/long-Essay/reading/${essay.essayId}`)}
+              sx={{ cursor: "pointer" }}
+            >
+              {/* 작성자 헤더 (클릭 시 마이페이지 또는 다른 사용자 페이지 이동) */}
               {showShortHeader && (
-                <ShortEssayHeader hostInfo={essay.hostInfo} />
+                <Box
+                  onClick={(e) => {
+                    e.stopPropagation(); // 부모 클릭 이벤트 방지
+                    if (myUser && myUser.userId === essay.hostInfo.userId) {
+                      navigate("/mypage");
+                    } else {
+                      navigate(`/other-user/${essay.hostInfo.userId}`);
+                    }
+                  }}
+                >
+                  <ShortEssayHeader hostInfo={essay.hostInfo} />
+                </Box>
               )}
 
-              {/* 제목 렌더링 여부 */}
+              {/* 제목 */}
               {showTitle && (
                 <Typography variant="h6" fontWeight="bold" mt={1} align="left">
                   {essay.title}
                 </Typography>
               )}
 
-              {/* Sentence 및 Chip 렌더링 (showChip가 true일 경우) */}
+              {/* Sentence 및 Chip */}
               {showChip && essay.sentence && (
                 <Stack direction="row" spacing={1} mt={1}>
                   <Chip
@@ -79,7 +118,7 @@ const LongEssayList: React.FC<LongEssayListProps> = ({
                 </Stack>
               )}
 
-              {/* Content (최대 3줄) */}
+              {/* 본문 미리보기 */}
               <Typography
                 variant="body2"
                 mt={1}
@@ -127,7 +166,7 @@ const LongEssayList: React.FC<LongEssayListProps> = ({
         </Typography>
       )}
 
-      {/* Pagination (totalPages > 1인 경우 렌더링) */}
+      {/* Pagination */}
       {totalPages > 1 && (
         <Pagination
           count={totalPages}
