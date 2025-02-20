@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef,navigate  } from "react";
 import { TextField, Typography, Button, Box } from "@mui/material";
 import axios from "axios";
 import html2canvas from 'html2canvas';
@@ -107,7 +107,7 @@ const TodayDanpil = ({ text, setText, MAX_CHARS, previewRef }) => {
 
       // 성공 메시지 또는 리다이렉션 처리
       alert('성공적으로 저장되었습니다!');
-      
+       navigate('/short-essay');
     } catch (error) {
       console.error('Export failed:', error);
       alert('내보내기에 실패했습니다.');
