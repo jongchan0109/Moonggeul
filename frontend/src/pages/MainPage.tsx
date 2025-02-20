@@ -327,6 +327,9 @@ const MainPage: React.FC = () => {
         <Typography variant="h5" fontWeight="bold" mb={2}>
           새로운 연필
         </Typography>
+        <Typography variant="body2" color="textSecondary" mb={7}>
+          릴레이로 만드는 새로운 글, 함께께하다
+        </Typography>
         <Stack direction="row" spacing={1} justifyContent="center" mb={4}>
           {novelCategories.map((category, index) => (
             <Button
