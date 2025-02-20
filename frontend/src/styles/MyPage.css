@@ -5,6 +5,10 @@
   background-color: #faf6ed; /* 배경색 */
 }
 
+.user-information {
+  padding: 0px 50px;
+}
+
 .page-title {
   font-size: 32px;
   font-weight: bold;

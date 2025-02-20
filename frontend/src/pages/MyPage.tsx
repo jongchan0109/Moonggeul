@@ -156,37 +156,48 @@ const MyPage = () => {
 
   return (
     <div className="my-page">
-      {error && <p className="error">{error}</p>}
-      <h1 className="page-title">내 페이지</h1>
-      <div className="profile-container">
-        <img
-          src={userProfile?.profileImgUrl || defaultProfile}
-          alt="프로필 이미지"
-          className="profile-image"
-        />
-        <div className="profile-info">
-          <h3 className="nickname">{userProfile?.nickname || "닉네임 없음"}</h3>
-          <div className="follow-stats">
-            <span onClick={() => openFollowModal("following")}>
-              팔로잉 {userProfile?.followingCount || 0}
-            </span>
-            <span onClick={() => openFollowModal("follower")}>
-              팔로워 {userProfile?.followerCount || 0}
-            </span>
+      <div className="user-information">
+        {error && <p className="error">{error}</p>}
+        <h1 className="page-title">내 페이지</h1>
+        <div className="profile-container">
+          <img
+            src={userProfile?.profileImgUrl || defaultProfile}
+            alt="프로필 이미지"
+            className="profile-image"
+          />
+          <div className="profile-info">
+            <h3 className="nickname">
+              {userProfile?.nickname || "닉네임 없음"}
+            </h3>
+            <div className="follow-stats">
+              <span
+                onClick={() => openFollowModal("following")}
+                style={{ cursor: "pointer" }}
+              >
+                팔로잉 {userProfile?.followingCount || 0}
+              </span>
+              <span
+                onClick={() => openFollowModal("follower")}
+                style={{ cursor: "pointer" }}
+              >
+                팔로워 {userProfile?.followerCount || 0}
+              </span>
+            </div>
           </div>
         </div>
-      </div>
-      <div className="biography-section">
-        <h3>소개</h3>
-        <p>{userProfile?.biography || "소개가 없습니다."}</p>
-      </div>
-      <div className="button-container">
-        <button
-          className="edit-button"
-          onClick={() => setIsEditModalOpen(true)}
-        >
-          정보 수정
-        </button>
+        <div className="biography-section">
+          <h3>소개</h3>
+          <p>{userProfile?.biography || "소개가 없습니다."}</p>
+        </div>
+        <div className="button-container">
+          <button
+            className="edit-button"
+            onClick={() => setIsEditModalOpen(true)}
+            style={{ cursor: "pointer" }}
+          >
+            정보 수정
+          </button>
+        </div>
       </div>
       {userProfile && (
         <>
@@ -245,7 +256,10 @@ const MyPage = () => {
       <div className="button-container">
         {activeTab === "short" && (
           <Link to={`/short-essay/writing`}>
-            <Button variant="outlined" sx={{ mt: 2, fontWeight: "bold" }}>
+            <Button
+              variant="outlined"
+              sx={{ mt: 2, mr: 7, fontWeight: "bold" }}
+            >
               단필 참여하기 →
             </Button>
           </Link>
