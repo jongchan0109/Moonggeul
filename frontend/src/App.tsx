@@ -16,6 +16,7 @@ import ShortEssayWritingPage from "./pages/ShortEssayWritingPage";
 import NovelPage from "./pages/NovelPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { matchPath } from "react-router-dom";
+import ScrollToTopButton from "./components/ScrollToTopButton";
 
 import LongEssayReading from "./components/LongEssay/LongEssayReading";
 const App = () => {
@@ -62,5 +63,6 @@ const App = () => {
 export default () => (
   <BrowserRouter>
     <App />
+    <ScrollToTopButton />
   </BrowserRouter>
 );
