@@ -1,4 +1,5 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import Chip from "@mui/material/Chip";
 import Stack from "@mui/material/Stack";
 
@@ -6,7 +7,7 @@ interface ShortEssayContentProps {
   imgUrl?: string;
   currentKeywords?: string[];
   keywords?: string[];
-  content?: string; //  추가됨
+  content?: string;
   parentWidth?: string;
   parentHeight?: string;
 }
@@ -15,11 +16,20 @@ const ShortEssayContent: React.FC<ShortEssayContentProps> = ({
   imgUrl,
   currentKeywords = [],
   keywords = [],
-  content = "", //  기본값 추가
+  content = "",
   parentWidth = "400px",
   parentHeight = "550px",
 }) => {
-  const imageHeight = parseInt(parentHeight) * 0.55; // 부모 높이의 55%로 이미지 크기 조정
+  const navigate = useNavigate();
+
+  // 부모 높이의 55%만큼 이미지를 표시
+  const imageHeight = parseInt(parentHeight) * 0.55;
+
+  // 키워드 클릭 시 검색 페이지 이동 (nickname 파라미터 + tab=short)
+  const handleKeywordClick = (tag: string) => {
+    // 예: /search?nickname=여행&tab=short
+    navigate(`/search?nickname=${encodeURIComponent(tag)}&tab=short`);
+  };
 
   return (
     <div style={{ marginTop: "10px", width: "100%" }}>
@@ -31,10 +41,12 @@ const ShortEssayContent: React.FC<ShortEssayContentProps> = ({
               key={index}
               label={`# ${tag}`}
               variant="outlined"
+              onClick={() => handleKeywordClick(tag)} // 클릭 이벤트
               sx={{
                 backgroundColor: keywords.includes(tag) ? "#e0e0e0" : "#fff",
                 color: "#333",
                 fontWeight: keywords.includes(tag) ? "bold" : "normal",
+                cursor: "pointer", // 마우스 포인터 표시
               }}
             />
           ))}

@@ -1,8 +1,8 @@
-// src/components/UserSearchResults.tsx
 import React, { useEffect, useState } from "react";
 import { Box, CircularProgress, Typography, Pagination } from "@mui/material";
 import { Link } from "react-router-dom";
 import axios from "axios";
+import EmptyState from "../EmptyState";
 
 interface UserData {
   userId: number;
@@ -89,23 +89,23 @@ const UserSearchResults: React.FC<UserSearchResultsProps> = ({
     event: React.ChangeEvent<unknown>,
     value: number
   ) => {
-    setPage(value - 1); // Pagination은 1부터 시작하므로 내부 상태는 0부터
+    setPage(value - 1);
   };
 
   if (!searchTerm) return <Typography>검색어를 입력하세요.</Typography>;
   if (error) return <Typography color="error">에러: {error}</Typography>;
   if (!loading && users.length === 0)
-    return <Typography>찾는 데이터가 없습니다.</Typography>;
+    return <EmptyState message1="등록된 글이 없습니다." />;
 
   return (
     <Box mt={4}>
       <Box
         sx={{
           display: "grid",
-          gridTemplateColumns: "repeat(5, 1fr)", // 한 줄에 5개씩 배치
+          gridTemplateColumns: "repeat(5, 1fr)",
           gap: "16px",
           justifyContent: "center",
-          padding: "16px",
+          p: "16px",
         }}
       >
         {users.map((user, index) => (
@@ -113,10 +113,10 @@ const UserSearchResults: React.FC<UserSearchResultsProps> = ({
             key={`${user.userId}-${index}`}
             sx={{
               width: "160px",
-              height: "210px", // 고정 높이
+              height: "210px",
               border: "1px solid #ccc",
               borderRadius: "8px",
-              padding: "30px",
+              p: "30px",
               textAlign: "center",
               display: "flex",
               flexDirection: "column",

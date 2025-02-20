@@ -1,7 +1,26 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import { Box, CircularProgress, Pagination, Typography } from "@mui/material";
-import LongEssayList, { Essay } from "../LongEssay/LongEssayList";
+import { Box, CircularProgress, Typography, Pagination } from "@mui/material";
+import LongEssayList from "../LongEssay/LongEssayList";
+import EmptyState from "../EmptyState";
+
+interface Essay {
+  essayId: number;
+  title: string;
+  sentence: string;
+  content: string;
+  likeCount: number;
+  commentCount: number;
+  keywords?: string[];
+  hostInfo: {
+    userId: number;
+    userNickname: string;
+    profileImgUrl?: string;
+  };
+  createdAt: string;
+  lastModifiedAt: string;
+  isLiked: boolean;
+}
 
 interface EssayApiResponse {
   status: number;
@@ -13,7 +32,6 @@ interface EssayApiResponse {
     last: boolean;
     number: number;
     numberOfElements: number;
-    pageable: object;
     size: number;
     sort: any[];
     totalElements: number;
@@ -28,15 +46,13 @@ interface LongEssayResultsProps {
 
 const LongEssayResults: React.FC<LongEssayResultsProps> = ({ searchWord }) => {
   const [essays, setEssays] = useState<Essay[]>([]);
-  const [page, setPage] = useState<number>(0); // 0-based index
+  const [page, setPage] = useState<number>(0);
   const [totalPages, setTotalPages] = useState<number>(0);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
-
-  const size = 4; // 한 페이지에 4개씩 표시
+  const size = 4;
   const sortRule = "latest";
 
-  // 검색어 변경 시 데이터 초기화
   useEffect(() => {
     setEssays([]);
     setPage(0);
@@ -58,9 +74,9 @@ const LongEssayResults: React.FC<LongEssayResultsProps> = ({ searchWord }) => {
               Authorization: `Bearer ${localStorage.getItem("access_token")}`,
             },
             params: {
-              page: page,
-              size: size,
-              sortRule: sortRule,
+              page,
+              size,
+              sortRule,
               word: searchWord,
             },
           }
@@ -98,24 +114,30 @@ const LongEssayResults: React.FC<LongEssayResultsProps> = ({ searchWord }) => {
   }
 
   return (
-    <Box>
+    <Box mt={4}>
       {loading ? (
         <Box display="flex" justifyContent="center" mt={4}>
           <CircularProgress />
         </Box>
+      ) : essays.length === 0 ? (
+        <EmptyState message1="등록된 글이 없습니다." />
       ) : (
         <>
-          {essays.length === 0 ? (
-            <Typography variant="body1" color="text.secondary">
-              검색 결과가 없습니다.
-            </Typography>
-          ) : (
-            <LongEssayList
-              essays={essays}
-              setPage={setPage}
-              page={page}
-              totalPages={totalPages}
-            />
+          <LongEssayList
+            essays={essays}
+            setPage={setPage}
+            page={page}
+            totalPages={totalPages}
+          />
+          {totalPages > 1 && (
+            <Box display="flex" justifyContent="center" mt={2}>
+              <Pagination
+                count={totalPages}
+                page={page + 1}
+                onChange={handlePageChange}
+                color="primary"
+              />
+            </Box>
           )}
         </>
       )}

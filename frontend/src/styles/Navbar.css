@@ -57,3 +57,26 @@
   color: white; /* 아이콘 색상 */
   font-size: 1.2rem; /* 아이콘 크기 */
 }
+
+/* 아이콘 버튼 기본 스타일 */
+.icon-button {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: color 0.3s, background 0.3s;
+}
+
+/* 호버 시 색상 변경 및 배경 투명도 효과 */
+.icon-button:hover {
+  color: #007bff;
+  background: rgba(0, 123, 255, 0.1);
+  border-radius: 4px;
+}
+
+/* 버튼 텍스트 중앙 정렬 (필요 시) */
+.icon-button:focus {
+  outline: none;
+}
