@@ -1,0 +1,57 @@
+.intro-novel-container {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* background-color: #fdf6e3; */
+  padding: 0;
+  margin: 0;
+}
+
+.intro-novel-avatar {
+  width: 48px;
+  height: 48px;
+  border: 2px solid white;
+  box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out, transform 0.5s ease-in-out;
+}
+
+.intro-novel-avatar.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.intro-novel-content {
+  text-align: center;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.intro-novel-main-avatar {
+  width: 96px !important;
+  height: 96px !important;
+  margin-top: 16px;
+  border: 4px solid white;
+  box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.1);
+}
+
+.intro-novel-button {
+  background-color: #fff;
+  margin-top: 16px;
+  border-radius: 20px;
+  padding: 8px 32px;
+}
+
+.intro-novel-pagination {
+  position: absolute;
+  bottom: 32px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}

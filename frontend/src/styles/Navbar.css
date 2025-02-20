@@ -1,0 +1,59 @@
+/* 전체 Navbar 컨테이너 */
+.navbar-container {
+  width: 100%;
+}
+
+/* 베이지색 상단 줄 */
+.navbar-top-bar {
+  background-color: #e0d3ae; /* 베이지 색상 */
+  height: 30px; /* 높이 설정 */
+  width: 100%; /* 화면 전체 너비 */
+}
+
+/* 검정색 Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between; /* 좌우 정렬 */
+  align-items: center;
+  background-color: black; /* 검정 배경 */
+  padding: 0 100px; /* 좌우 여백 조정 */
+  height: 80px; /* 높이를 적절히 설정 */
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-logo {
+  background-image: url("../assets/icons/moonggeul-logo.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  width: 130px; /* 로고 크기 */
+  height: 40px;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 20px; /* 메뉴 간 간격 */
+  margin-left: 20px; /* 로고와 메뉴 간격 */
+}
+
+.navbar-links a {
+  color: white; /* 텍스트 색상 */
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* 아이콘 간 간격 */
+}
+
+.icon-button {
+  background: none;
+  border: none;
+  color: white; /* 아이콘 색상 */
+  font-size: 1.2rem; /* 아이콘 크기 */
+}

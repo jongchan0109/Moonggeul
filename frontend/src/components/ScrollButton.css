@@ -1,0 +1,51 @@
+/* 버튼 스타일 */
+.scroll-button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 20px auto;
+  animation: fadeIn 0.5s ease-in-out forwards; /*  애니메이션 적용 */
+}
+
+/* 설명 텍스트 */
+.scroll-text {
+  max-width: 400px;
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+/* 이미지 애니메이션 */
+.scroll-img {
+  width: 40px;
+  height: 40px;
+  opacity: 0.8;
+  animation: bounce 1.5s infinite; /*  애니메이션 추가 */
+}
+
+/* ✅ 페이드 인 효과 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/*  부드러운 위아래 이동 효과 */
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}

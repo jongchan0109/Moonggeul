@@ -1,0 +1,55 @@
+import React from "react";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import "./App.css";
+import Navbar from "./components/Navbar";
+import MyPage from "./pages/MyPage";
+import OtherUserPage from "./pages/OtherUserPage";
+import LongEssayWritingPage from "./pages/LongEssayWritingPage";
+import MainPage from "./pages/MainPage";
+import LongEssayPage from "./pages/LongEssayPage";
+import ShortEssayPage from "./pages/ShortEssayPage";
+import Login from "./pages/Login";
+import AuthCallback from "./hooks/AuthCallback";
+import SearchPage from "./pages/SearchPage";
+import { Search } from "lucide-react";
+import ShortEssayWritingPage from "./pages/ShortEssayWritingPage";
+import NovelPage from "./pages/NovelPage";
+import ProtectedRoute from "./components/ProtectedRoute";
+
+const App = () => {
+  const location = useLocation();
+  const hideNavbarPaths = ["/long-essay/writing"];
+
+  return (
+    <div className="App">
+      {!hideNavbarPaths.includes(location.pathname) && <Navbar />}
+      <Routes>
+        <Route path="/" element={<MainPage />} />
+        <Route path="/login" element={<Login />} />
+        <Route element={<ProtectedRoute />}>
+          <Route path="/mypage" element={<MyPage />} />
+          <Route path="/other-user/:userId" element={<OtherUserPage />} />
+          <Route path="/short-essay/" element={<ShortEssayPage />} />
+          <Route path="/long-essay/" element={<LongEssayPage />} />
+          <Route
+            path="/long-essay/writing"
+            element={<LongEssayWritingPage />}
+          />
+          <Route path="/novel/" element={<NovelPage />} />
+          <Route path="/authCallback" element={<AuthCallback />} />
+          <Route path="/search" element={<SearchPage />} />
+          <Route
+            path="/short-essay/writing"
+            element={<ShortEssayWritingPage />}
+          />
+        </Route>
+      </Routes>
+    </div>
+  );
+};
+
+export default () => (
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
+);

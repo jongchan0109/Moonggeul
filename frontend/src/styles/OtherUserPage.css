@@ -1,0 +1,26 @@
+.nickname-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.follow-btn {
+  padding: 6px 12px;
+  font-size: 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid #dbdbdb;
+  background-color: white;
+  color: black;
+}
+
+.follow-btn.not-following {
+  background-color: #0095f6;
+  color: white;
+  border: none;
+}
+
+.follow-btn.following {
+  background-color: white;
+  color: black;
+}
