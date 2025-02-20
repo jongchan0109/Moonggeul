@@ -236,7 +236,9 @@ public class NovelServiceImpl implements NovelService {
 		return "응답을 가져오지 못했습니다.";
 	}
 
-	private String createCover(Novel novel, User aiUser) {
+
+	@Scheduled(cron = "0 5 0,4,8,12,16,20 * * *")
+	public String createCover(Novel novel, User aiUser) {
 
 		List<Paragraph> paragraphs = paragraphRepository.findAdoptedParagraphsByNovelOrderByOldest(novel.getId());
 
