@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Box, CircularProgress, Typography, Pagination } from "@mui/material";
 import NovelList, { Novel } from "../../components/Novel/NovelList";
+import EmptyState from "../EmptyState";
 
 interface NovelApiResponse {
   status: number;
@@ -20,22 +21,20 @@ interface NovelApiResponse {
   timeStamp: string;
 }
 
-interface NovelSearchResultsProps {
-  word: string; //
+interface NovelEssayResultsProps {
+  word: string;
 }
 
 const NOVEL_API = "https://i12b206.p.ssafy.io/api/v1/novels";
 
-const NovelEssayResults: React.FC<NovelSearchResultsProps> = ({ word }) => {
+const NovelEssayResults: React.FC<NovelEssayResultsProps> = ({ word }) => {
   const [novels, setNovels] = useState<Novel[]>([]);
-  const [page, setPage] = useState<number>(0); // 0-based index
+  const [page, setPage] = useState<number>(0);
   const [totalPages, setTotalPages] = useState<number>(0);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const size = 10;
 
-  const size = 10; // 페이지당 10개씩 표시
-
-  // 검색어가 바뀌면 상태 초기화
   useEffect(() => {
     setNovels([]);
     setPage(0);
@@ -47,10 +46,8 @@ const NovelEssayResults: React.FC<NovelSearchResultsProps> = ({ word }) => {
       setLoading(true);
       setError(null);
       try {
-        // 전체인 경우 기본 URL, 그 외에는 /search 엔드포인트 사용
         const apiUrl = word === "전체" ? NOVEL_API : `${NOVEL_API}/search`;
         const params: any = { page, size };
-        // word "전체"가 아니라면 검색 단어로 전달
         if (word !== "전체") {
           params.word = word;
         }
@@ -84,7 +81,7 @@ const NovelEssayResults: React.FC<NovelSearchResultsProps> = ({ word }) => {
     event: React.ChangeEvent<unknown>,
     value: number
   ) => {
-    setPage(value - 1); // Pagination은 1부터 시작하므로 내부 상태는 0부터
+    setPage(value - 1);
   };
 
   if (loading) {
@@ -100,7 +97,7 @@ const NovelEssayResults: React.FC<NovelSearchResultsProps> = ({ word }) => {
   }
 
   if (!loading && novels.length === 0) {
-    return <Typography>검색 결과가 없습니다.</Typography>;
+    return <EmptyState message1="등록된 글이 없습니다." />;
   }
 
   return (

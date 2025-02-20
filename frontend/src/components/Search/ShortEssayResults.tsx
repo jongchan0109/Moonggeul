@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Box, CircularProgress, Typography, Pagination } from "@mui/material";
-import ShortEssayList from "../../components/ShortEssay/ShortEssayList";
+import ShortEssay from "../../components/ShortEssay/ShortEssay";
+import EmptyState from "../EmptyState";
 
 interface ShortEssay {
   shortEssayId: number;
   title: string;
   content: string;
-  // 추가적으로 필요한 필드들...
   hostInfo: {
     userId: number;
     userNickname: string;
@@ -50,18 +50,16 @@ const ShortEssayResults: React.FC<ShortEssayResultsProps> = ({
   const [totalPages, setTotalPages] = useState<number>(0);
   const [loading, setLoading] = useState<boolean>(false);
 
-  // 기본 값: 최신순, size 10
   const sortRule = "latest";
-  const size = 10;
+  const size = 8;
 
-  // 검색어가 변경되면 데이터 초기화
+  // 검색어 변경 시 상태 초기화
   useEffect(() => {
     setShortEssays([]);
     setPage(0);
     setTotalPages(0);
   }, [searchKeyword]);
 
-  // API 호출
   useEffect(() => {
     if (!searchKeyword) return;
     const fetchShortEssays = async () => {
@@ -103,7 +101,7 @@ const ShortEssayResults: React.FC<ShortEssayResultsProps> = ({
     event: React.ChangeEvent<unknown>,
     value: number
   ) => {
-    setPage(value - 1); // MUI Pagination은 1부터 시작하므로
+    setPage(value - 1);
   };
 
   return (
@@ -112,24 +110,29 @@ const ShortEssayResults: React.FC<ShortEssayResultsProps> = ({
         <Box display="flex" justifyContent="center" mt={4}>
           <CircularProgress />
         </Box>
+      ) : shortEssays.length === 0 ? (
+        <EmptyState message1="등록된 글이 없습니다." />
       ) : (
         <>
-          {shortEssays.length === 0 ? (
-            <Typography variant="body1" color="text.secondary">
-              검색 결과가 없습니다.
-            </Typography>
-          ) : (
-            <ShortEssayList
-              posts={shortEssays}
-              fetchMore={() => {}}
-              slidesToShow={4}
-              infinite={false}
-              centerMode={false}
-              initialSlideIndex={0}
-              width="280px"
-              height="370x"
-            />
-          )}
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+              gap: "16px",
+              p: "16px",
+            }}
+          >
+            {shortEssays.map((essay) => (
+              <ShortEssay
+                key={essay.shortEssayId}
+                post={essay}
+                width="300px"
+                height="460px"
+                hideAction={false}
+                hideHeader={false}
+              />
+            ))}
+          </Box>
           {totalPages > 1 && (
             <Box display="flex" justifyContent="center" mt={2}>
               <Pagination
