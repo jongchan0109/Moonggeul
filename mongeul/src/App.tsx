@@ -14,6 +14,7 @@ import SearchPage from "./pages/SearchPage";
 import { Search } from "lucide-react";
 import ShortEssayWritingPage from "./pages/ShortEssayWritingPage";
 import NovelPage from "./pages/NovelPage";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 const App = () => {
   const location = useLocation();
@@ -24,19 +25,24 @@ const App = () => {
       {!hideNavbarPaths.includes(location.pathname) && <Navbar />}
       <Routes>
         <Route path="/" element={<MainPage />} />
-        <Route path="/mypage" element={<MyPage />} />
-        <Route path="/other-user/:userId" element={<OtherUserPage />} />
-        <Route path="/short-essay/" element={<ShortEssayPage />} />
-        <Route path="/long-essay/" element={<LongEssayPage />} />
-        <Route path="/long-essay/writing" element={<LongEssayWritingPage />} />
-        <Route path="/novel/" element={<NovelPage />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/authCallback" element={<AuthCallback />} />
-        <Route path="/search" element={<SearchPage />} />
-        <Route
-          path="/short-essay/writing"
-          element={<ShortEssayWritingPage />}
-        />
+        <Route element={<ProtectedRoute />}>
+          <Route path="/mypage" element={<MyPage />} />
+          <Route path="/other-user/:userId" element={<OtherUserPage />} />
+          <Route path="/short-essay/" element={<ShortEssayPage />} />
+          <Route path="/long-essay/" element={<LongEssayPage />} />
+          <Route
+            path="/long-essay/writing"
+            element={<LongEssayWritingPage />}
+          />
+          <Route path="/novel/" element={<NovelPage />} />
+          <Route path="/authCallback" element={<AuthCallback />} />
+          <Route path="/search" element={<SearchPage />} />
+          <Route
+            path="/short-essay/writing"
+            element={<ShortEssayWritingPage />}
+          />
+        </Route>
       </Routes>
     </div>
   );

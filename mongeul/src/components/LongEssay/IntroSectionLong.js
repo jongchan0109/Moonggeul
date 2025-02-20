@@ -1,5 +1,6 @@
 // src/components/IntroSectionLong.js
 import React from "react";
+import { Link } from "react-router-dom";
 import styles from "../../styles/IntroSectionLong.module.css";
 import Card from "../Card";
 import longImg from "../../assets/longimg.jpg";
@@ -46,9 +47,11 @@ const IntroSectionLong = () => {
             제시된 미션을 수행하며 특별한 이야기를 만들어갑니다.
           </p>
         </div>
-        <Button variant="outlined" className={styles.btn}>
-          장필 참여하기 →
-        </Button>
+        <Link to={`/long-essay/writing`}>
+          <Button variant="outlined" className={styles.btn}>
+            장필 참여하기 →
+          </Button>
+        </Link>
       </div>
 
       <div className={styles.card8Parent}>

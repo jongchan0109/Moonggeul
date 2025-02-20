@@ -267,7 +267,7 @@ const MainPage: React.FC = () => {
       </Box>
 
       {/* 단필 섹션 */}
-      <section>
+      <section className="short-section">
         <Box textAlign="center" mt={10} mb={3}>
           <Typography variant="h5" fontWeight="bold">
             단필
@@ -294,7 +294,7 @@ const MainPage: React.FC = () => {
       </section>
 
       {/* 장필 섹션 */}
-      <section className="section-long">
+      <section className="main-section">
         <Typography variant="h5" fontWeight="bold" mb={2}>
           장필
         </Typography>
@@ -314,7 +314,7 @@ const MainPage: React.FC = () => {
       </section>
 
       {/* 연필 섹션 */}
-      <section className="section">
+      <section className="main-section">
         <Typography variant="h5" fontWeight="bold" mb={2}>
           연필 랭킹
         </Typography>
