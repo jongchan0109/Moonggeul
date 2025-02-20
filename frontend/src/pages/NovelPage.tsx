@@ -29,6 +29,7 @@ const NovelPage: React.FC = () => {
     "스릴러",
     "일상",
     "코믹",
+    "포스트 아포칼립스",
   ];
 
   useEffect(() => {

@@ -5,16 +5,17 @@ import ExpandableSearch from "./ExpandableSearch";
 
 const Navbar: React.FC = () => {
   const navigate = useNavigate();
+  const accessToken = localStorage.getItem("access_token");
+  const isLoggedIn = Boolean(accessToken && accessToken.trim() !== "");
 
   const handleProfileClick = () => {
-    if (window.location.pathname !== "/login") {
+    // 로그인 상태가 아니라면 로그인 페이지로 이동
+    if (!isLoggedIn) {
       localStorage.setItem("lastVisitedPage", window.location.pathname);
-    }
-
-    if (!localStorage.getItem("access_token")) {
       navigate("/login");
     } else {
-      localStorage.setItem("access_token", "");
+      // 로그인 상태라면 로그아웃 처리 후 로그인 페이지로 이동
+      localStorage.removeItem("access_token");
       navigate("/login");
     }
   };
@@ -42,13 +43,8 @@ const Navbar: React.FC = () => {
         </div>
         <div className="navbar-right">
           <ExpandableSearch onSearch={handleSearch} />
-
-          <button
-            className="icon-button"
-            aria-label="프로필"
-            onClick={handleProfileClick}
-          >
-            🧑
+          <button className="icon-button" onClick={handleProfileClick}>
+            {isLoggedIn ? "로그아웃" : "로그인"}
           </button>
         </div>
       </nav>

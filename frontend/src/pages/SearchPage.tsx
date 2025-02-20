@@ -1,6 +1,6 @@
 import React from "react";
 import { Box, Typography, Tabs, Tab } from "@mui/material";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, useNavigate } from "react-router-dom";
 import UserSearchResults from "../components/Search/UserSearchResults";
 import ShortEssayResults from "../components/Search/ShortEssayResults";
 import LongEssayResults from "../components/Search/LongEssayResults";
@@ -10,11 +10,19 @@ type TabValue = "user" | "short" | "long" | "pen";
 
 const SearchPage: React.FC = () => {
   const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const queryNickname = searchParams.get("nickname") || "";
-  const [activeTab, setActiveTab] = React.useState<TabValue>("user");
+  const queryTab = (searchParams.get("tab") as TabValue) || "user";
+
+  // 탭 초기값을 URL의 tab 파라미터로 설정
+  const [activeTab, setActiveTab] = React.useState<TabValue>(queryTab);
 
   const handleTabChange = (event: React.SyntheticEvent, newValue: TabValue) => {
     setActiveTab(newValue);
+    // 탭 전환 시 URL에 nickname과 tab 파라미터를 업데이트
+    navigate(
+      `/search?nickname=${encodeURIComponent(queryNickname)}&tab=${newValue}`
+    );
   };
 
   return (
@@ -35,9 +43,8 @@ const SearchPage: React.FC = () => {
         </Typography>
       )}
 
-      {/* 탭에 따른 내용: 좌우 패딩과 일정 높이 적용 */}
-      <Box sx={{ mt: 2, px: 10, minHeight: "600px" }}>
-        {/* 탭 영역 */}
+      {/* 탭 영역 및 결과 - 내용 영역을 왼쪽 정렬 */}
+      <Box sx={{ mt: 2, px: 10, minHeight: "600px", textAlign: "left" }}>
         <Tabs
           value={activeTab}
           onChange={handleTabChange}

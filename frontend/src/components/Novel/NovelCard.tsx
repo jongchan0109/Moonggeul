@@ -34,10 +34,10 @@ const NovelCard: React.FC<NovelCardProps> = ({
           component="img"
           src={imgUrl ?? ""}
           alt={title}
-          sx={{ width: "100%", height: "140px", objectFit: "cover" }}
+          sx={{ width: "100%", height: "180px", objectFit: "cover" }}
         />
       ) : (
-        <Box sx={{ width: "100%", height: "140px", backgroundColor: "#000" }} />
+        <Box sx={{ width: "100%", height: "180px", backgroundColor: "#000" }} />
       )}
 
       <Box sx={{ p: 1, textAlign: "left" }}>
