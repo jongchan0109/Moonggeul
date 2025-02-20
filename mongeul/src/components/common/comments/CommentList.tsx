@@ -1,9 +1,11 @@
+// src/components/common/comments/CommentList.tsx
 import React, { useRef, useCallback, useEffect, useState } from "react";
-import Comment from "./Comment";
-import { APICommentItem } from "../../../hooks/useLongComments";
+// 기존 import { APICommentItem } from "../../../hooks/useLongComments";
+// 대신 useShortComments에서 내보내는 타입 사용:
+import { ShortCommentItem } from "../../../hooks/useShortComments";
 
 interface CommentListProps {
-  comments: APICommentItem[];
+  comments: ShortCommentItem[]; // 변경: ShortCommentItem[]로 사용
   loadMore: () => void;
   hasMore: boolean;
   loading: boolean;
@@ -20,29 +22,23 @@ const CommentList: React.FC<CommentListProps> = ({
   const scrollRef = useRef<HTMLDivElement>(null);
   const [listHeight, setListHeight] = useState<number>(0);
 
-  // 스크롤 이벤트 핸들러
   const handleScroll = useCallback(() => {
     if (!scrollRef.current || loading || !hasMore) return;
     const { scrollTop, scrollHeight, clientHeight } = scrollRef.current;
-    if (
-      scrollHeight > clientHeight &&
-      scrollHeight - scrollTop <= clientHeight + 50
-    ) {
+    if (scrollHeight - scrollTop <= clientHeight + 50) {
       loadMore();
     }
   }, [loadMore, loading, hasMore]);
 
-  // 창 크기 및 요소 위치에 따라 높이 계산
   const updateHeight = useCallback(() => {
     if (scrollRef.current) {
-      const windowHeight = window.innerHeight; // 창 전체 높이
-      const offsetTop = scrollRef.current.getBoundingClientRect().top; // 요소의 Y 좌표
-      const calculatedHeight = windowHeight - offsetTop - 100; // 하단 여백(100px) 포함
-      setListHeight(Math.max(calculatedHeight, 300)); // 최소 높이(300px) 보장
+      const windowHeight = window.innerHeight;
+      const offsetTop = scrollRef.current.getBoundingClientRect().top;
+      const calculatedHeight = windowHeight - offsetTop - 100;
+      setListHeight(Math.max(calculatedHeight, 300));
     }
   }, []);
 
-  // 창 크기 변경 시 높이 업데이트
   useEffect(() => {
     updateHeight();
     window.addEventListener("resize", updateHeight);
@@ -58,7 +54,7 @@ const CommentList: React.FC<CommentListProps> = ({
       ref={scrollRef}
       onScroll={handleScroll}
       style={{
-        height: `${listHeight}px`, // 동적 높이 적용
+        height: `${listHeight}px`,
         overflowY: "auto",
         padding: "10px",
         border: "1px solid #eee",
@@ -69,13 +65,12 @@ const CommentList: React.FC<CommentListProps> = ({
         <div>댓글이 없습니다.</div>
       ) : (
         comments.map((comment) => (
-          <Comment
-            key={comment.essayCommentId}
-            userName={comment.hostInfo.userNickname}
-            text={comment.content}
-            createdAt={comment.createdAt}
-            userImgUrl={comment.hostInfo.profileImgUrl || ""}
-          />
+          <div key={comment.commentId}>
+            {/* 여기서는 간단하게 댓글 작성자와 내용만 표시합니다.
+                필요에 따라 Comment 컴포넌트를 사용하세요. */}
+            <strong>{comment.hostInfo.userNickname}</strong>
+            <p style={{ margin: 0 }}>{comment.content}</p>
+          </div>
         ))
       )}
       {loading && <p>로딩 중...</p>}
