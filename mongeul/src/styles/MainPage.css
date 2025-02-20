@@ -1,5 +1,3 @@
-/* MainPage.css */
-
 /* 전체 컨테이너 스타일 */
 .main-container {
   width: 80%;
@@ -8,17 +6,16 @@
 }
 
 /* 섹션 스타일 */
-.section {
+.main-section {
   margin-top: 40px;
   margin: 50px;
-  padding-bottom: 80px;
+  padding-bottom: 100px;
 }
 
-/* sort 섹션 스타일 */
-.section-short {
+/* short 스타일 */
+.short-section {
   margin-top: 40px;
-  margin: 50px;
-  padding-bottom: 80px;
+  padding-bottom: 100px;
 }
 
 .section-title {
