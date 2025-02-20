@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import { Box, CircularProgress, Typography, Pagination } from "@mui/material";
+import { Box, CircularProgress, Typography, Button } from "@mui/material";
 import LongEssayList from "../LongEssay/LongEssayList"; // 장필 표시 컴포넌트
 
 interface HostInfo {
@@ -125,6 +125,9 @@ const MyLongEssayList: React.FC<MyLongEssayListProps> = ({ userId }) => {
           />
         </Box>
       )}
+      <Button variant="outlined" sx={{ mt: 2 }}>
+        단필 참여하기 →
+      </Button>
     </Box>
   );
 };
