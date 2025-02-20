@@ -16,15 +16,16 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 100vh;
+  height: 80vh;
 }
 
 /* 제목 */
 .login-title {
   color: #0f0f0f;
   text-align: center;
-  font-size: 36px;
+  font-size: 14px;
   font-style: normal;
+  max-width: 200px;
   font-weight: 700;
   line-height: normal;
 }
@@ -74,4 +75,12 @@ body {
 /* 하단 텍스트 */
 .login-footer {
   font-size: 12px;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
 }

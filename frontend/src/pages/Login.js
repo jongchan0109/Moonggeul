@@ -1,6 +1,8 @@
 import React from "react";
 import axios from "axios";
 import "../styles/Login.css"; // 스타일 파일 경로
+import moonggeul from "../assets/moonggeul.png";
+import moonggeullogo2 from "../assets/moonggeullogo2.png";
 
 const Login = () => {
   const handleGoogleLogin = async () => {
@@ -39,8 +41,17 @@ const Login = () => {
 
   return (
     <div className="login-container">
-      <h1 className="login-title">뭉글</h1>
-      <div className="login-logo">{/* 로고 추가 */}</div>
+      {/* 캐릭터 이미지 */}
+      <div className="login-logo">
+        <img src={moonggeul} alt="Moonggeul Character" />
+        {/* 로고 이미지 */}
+        <img
+          className="login-title"
+          src={moonggeullogo2}
+          alt="Moonggeul Logo"
+        />
+      </div>
+
       <div className="login-buttons">
         {/* 구글 로그인 버튼 */}
         <button className="google-login" onClick={handleGoogleLogin}></button>
