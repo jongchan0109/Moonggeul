@@ -42,12 +42,7 @@ const Navbar: React.FC = () => {
         </div>
         <div className="navbar-right">
           <ExpandableSearch onSearch={handleSearch} />
-          <button className="icon-button" aria-label="다크 모드">
-            🌙
-          </button>
-          <button className="icon-button" aria-label="알림 확인">
-            🔔
-          </button>
+
           <button
             className="icon-button"
             aria-label="프로필"
