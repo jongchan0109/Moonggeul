@@ -1,4 +1,5 @@
-import React, { useState, useEffect, Link } from "react";
+import React, { useState, useEffect} from "react";
+import { Link } from "react-router-dom";
 import { Button, Typography, Box } from "@mui/material";
 import moonggeul from "../assets/moonggeul.png";
 

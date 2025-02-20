@@ -1,10 +1,12 @@
-import React, { useState, useEffect, useRef,navigate  } from "react";
+import React, { useState, useEffect, useRef} from "react";
+import { useNavigate } from 'react-router-dom';
 import { TextField, Typography, Button, Box } from "@mui/material";
 import axios from "axios";
 import html2canvas from 'html2canvas';
 import LoadingPage from "../components/Loading"
 
 const TodayDanpil = ({ text, setText, MAX_CHARS, previewRef }) => {
+    const navigate = useNavigate();
   const [keywords, setKeywords] = useState([]);
   const [activeKeywords, setActiveKeywords] = useState([]);
   const [loading, setLoading] = useState(true);
