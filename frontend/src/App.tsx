@@ -1,5 +1,5 @@
 import React from "react";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation,matchPath } from "react-router-dom";
 import "./App.css";
 import Navbar from "./components/Navbar";
 import MyPage from "./pages/MyPage";
@@ -15,11 +15,12 @@ import { Search } from "lucide-react";
 import ShortEssayWritingPage from "./pages/ShortEssayWritingPage";
 import NovelPage from "./pages/NovelPage";
 import ProtectedRoute from "./components/ProtectedRoute";
-
 import LongEssayReading from "./components/LongEssay/LongEssayReading";
+import NovelReading from "./components/Novel/NovelReading";
+import NovelCurrent from "./components/Novel/NovelReadingCurrent";
 const App = () => {
   const location = useLocation();
-  const hideNavbarPaths = ["/long-essay/writing", "/long-essay/reading/:longEssayId"];
+  const hideNavbarPaths = ["/long-essay/writing", "/long-essay/reading/:longEssayId", "/novel/reading/:novelId", "/novel/current"];
   const shouldHideNavbar = hideNavbarPaths.some((path) =>
     matchPath(path, location.pathname)
   );
@@ -30,10 +31,7 @@ const App = () => {
         <Route path="/" element={<MainPage />} />
         <Route path="/login" element={<Login />} />
         <Route path="/authCallback" element={<AuthCallback />} />
-        <Route
-                path="/long-essay/reading/:longEssayId"
-                element={<LongEssayReading />}
-        />
+
         <Route element={<ProtectedRoute />}>
           <Route path="/mypage" element={<MyPage />} />
           <Route path="/other-user/:userId" element={<OtherUserPage />} />
@@ -49,6 +47,18 @@ const App = () => {
             path="/short-essay/writing"
             element={<ShortEssayWritingPage />}
           />
+          <Route
+            path="/novel/reading/:novelId"
+            element={<NovelReading />}
+          />
+          <Route
+            path="/long-essay/reading/:longEssayId"
+            element={<LongEssayReading />}
+          />
+          <Route
+            path="/novel/current"
+            element={<NovelCurrent />}
+            />
         </Route>
       </Routes>
     </div>
