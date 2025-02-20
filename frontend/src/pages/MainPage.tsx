@@ -288,13 +288,18 @@ const MainPage: React.FC = () => {
             hideAction={true}
           />
         </Box>
-        <Box textAlign="center" mt={4}>
-          <CustomButton text="단필 바로가기 →" to="/short-essay" />
+
+        <Box textAlign="center" sx={{ fontWeight: "bold", mt: 4 }}>
+          <CustomButton
+            text="단필 바로가기 →"
+            to="/short-essay"
+            sx={{ fontWeight: "bold" }}
+          />
         </Box>
       </section>
 
       {/* 장필 섹션 */}
-      <section className="main-section">
+      <section className="full-width-section">
         <Typography variant="h5" fontWeight="bold" mb={2}>
           장필
         </Typography>
@@ -308,15 +313,19 @@ const MainPage: React.FC = () => {
           totalPages={1}
           columns={2}
         />
-        <Box textAlign="center" mt={4}>
-          <CustomButton text="장필 바로가기 →" to="/long-essay" />
+        <Box textAlign="center" sx={{ fontWeight: "bold", mt: 4 }}>
+          <CustomButton
+            text="장필 바로가기 →"
+            to="/long-essay"
+            sx={{ fontWeight: "bold" }}
+          />
         </Box>
       </section>
 
       {/* 연필 섹션 */}
       <section className="main-section">
         <Typography variant="h5" fontWeight="bold" mb={2}>
-          연필 랭킹
+          새로운 연필
         </Typography>
         <Stack direction="row" spacing={1} justifyContent="center" mb={4}>
           {novelCategories.map((category, index) => (
@@ -346,8 +355,13 @@ const MainPage: React.FC = () => {
         ) : (
           <NovelList novels={novels} currentPage={novelPage} columns={4} />
         )}
-        <Box textAlign="center" mt={4}>
-          <CustomButton text="연필 바로가기 →" to="/novel" />
+        {/* 연필 섹션 버튼 */}
+        <Box>
+          <CustomButton
+            text="연필 바로가기 →"
+            to="/novel"
+            sx={{ fontWeight: "bold" }}
+          />
         </Box>
       </section>
     </div>
