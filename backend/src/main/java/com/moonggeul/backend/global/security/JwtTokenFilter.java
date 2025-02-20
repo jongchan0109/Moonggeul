@@ -59,8 +59,8 @@ public class JwtTokenFilter extends OncePerRequestFilter {
 
         );
 
-        if (path.equals("/api/v1/credentials") && "DELETE".equalsIgnoreCase(method)) {
-            return false; // 필터를 타도록 설정
+        if (path.equals("/api/v1/credentials") && "GET".equalsIgnoreCase(method)) {
+            return true; // 필터를 타도록 설정
         }
 
         // ✅ 특정 URL이 GET 요청일 때만 필터 제외
