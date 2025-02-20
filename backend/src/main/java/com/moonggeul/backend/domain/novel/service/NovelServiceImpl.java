@@ -42,7 +42,6 @@ import org.springframework.data.domain.Slice;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.multipart.MultipartFile;
 
 import com.moonggeul.backend.domain.novel.domain.Novel;
 import com.moonggeul.backend.domain.novel.domain.NovelCategory;
@@ -118,12 +117,12 @@ public class NovelServiceImpl implements NovelService {
 		}
 	}
 
-	@Scheduled(cron = "0 0 0,4,8,12,16,20 * * *")
+	@Scheduled(cron = "0 5 0,4,8,12,16,20 * * *")
 	public void createNovelCover () {
 
 		User aiUser = userUtils.getUserById(aiId);
 
-		List<Novel> novels = novelRepository.findByTitleIsNullAndIsEndTrue();
+		List<Novel> novels = novelRepository.findByImgUrlIsNullAndIsEndTrue();
 		for (Novel novel : novels) {
 			Map<String, Object> map = new ConcurrentHashMap<>();
 			Map<String, Object> workflow = new HashMap<>();
@@ -236,28 +235,6 @@ public class NovelServiceImpl implements NovelService {
 	}
 
 
-	@Scheduled(cron = "0 5 0,4,8,12,16,20 * * *")
-	public String createCover(Novel novel, User aiUser) {
-
-		List<Paragraph> paragraphs = paragraphRepository.findAdoptedParagraphsByNovelOrderByOldest(novel.getId());
-
-		StringBuilder sb = new StringBuilder();
-
-		for (Paragraph paragraph : paragraphs) {
-			sb.append(paragraph.getContent());
-			sb.append("\n");
-		}
-
-		Map<String, Object> request = new HashMap<>();
-		request.put("category", novel.getCategory());
-		request.put("title", novel.getTitle());
-		request.put("content", sb.toString());
-
-		Map<String, Object> response = novelClient.createNovelCover(request);
-
-		MultipartFile file = (MultipartFile)response.get("file");
-		return imageUtils.uploadImage(file, aiUser).getImageUrl();
-	}
 
 	private static NovelCategory getCategory() {
 		DayOfWeek today = LocalDate.now().getDayOfWeek();

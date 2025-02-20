@@ -33,4 +33,6 @@ public interface NovelRepository extends JpaRepository<Novel, Long> {
 
 
 	List<Novel> findByTitleIsNullAndIsEndTrue();
+
+	List<Novel> findByImgUrlIsNullAndIsEndTrue();
 }
