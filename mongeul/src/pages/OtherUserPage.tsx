@@ -33,14 +33,14 @@ export interface FollowUser {
 }
 
 const OtherUserPage = () => {
-  // URL 파라미터에서 타 회원의 userId를 가져옴
+  // URL 파라미터에서 타 회원의 userId를 문자열로 받음
   const { userId } = useParams<{ userId: string }>();
 
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // 팔로잉/팔로워 모달 관련 상태 (MyPage와 동일한 방식)
+  // 팔로잉/팔로워 모달 관련 상태
   const [isFollowModalOpen, setIsFollowModalOpen] = useState(false);
   const [followingList, setFollowingList] = useState<FollowUser[]>([]);
   const [followerList, setFollowerList] = useState<FollowUser[]>([]);
@@ -58,7 +58,7 @@ const OtherUserPage = () => {
     const fetchUserProfile = async () => {
       if (!userId) return; // userId가 없으면 요청하지 않음
       try {
-        // 요청 URL은 v1/users/{userId} (문서 [3] 참조)
+        // 요청 URL은 https://i12b206.p.ssafy.io/api/v1/users/{userId}
         const response = await axios.get(
           `https://i12b206.p.ssafy.io/api/v1/users/${userId}`,
           {
@@ -69,7 +69,7 @@ const OtherUserPage = () => {
             },
           }
         );
-        // 응답에서 타 회원 프로필 정보 반환
+        // 응답 데이터에서 타 회원 프로필 정보 설정
         setUserProfile(response.data.data);
       } catch (err) {
         setError("타 사용자 정보를 불러오는 데 실패했습니다.");
@@ -160,15 +160,50 @@ const OtherUserPage = () => {
     setActiveTab(newValue);
   };
 
-  // 타 회원 페이지에서 팔로우/언팔로우 상태를 토글하는 함수
+  // 팔로우/언팔로우 API 연결 함수
   const handleFollowToggle = async () => {
     if (!userProfile) return;
     try {
-      // 실제 API 호출 로직은 이곳에 추가 필요 – 현재는 상태 토글 시뮬레이션 구현
-      setUserProfile({
-        ...userProfile,
-        isFollowed: !userProfile.isFollowed,
-      });
+      if (!userProfile.isFollowed) {
+        // 팔로우 API 호출 (POST)
+        // 요청 URL: https://i12b206.p.ssafy.io/api/v1/users/{toId}/follow
+        await axios.post(
+          `https://i12b206.p.ssafy.io/api/v1/users/${userProfile.userId}/follow`,
+          null, // 요청 본문 없음
+          {
+            headers: {
+              Accept: "application/json",
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${localStorage.getItem("access_token")}`,
+            },
+          }
+        );
+        // API 호출 성공 시 팔로우 상태 업데이트 및 팔로워 수 1 증가
+        setUserProfile({
+          ...userProfile,
+          isFollowed: true,
+          followerCount: userProfile.followerCount + 1,
+        });
+      } else {
+        // 언팔로우 API 호출 (DELETE)
+        // 요청 URL: https://i12b206.p.ssafy.io/api/v1/users/{toId}/follow
+        await axios.delete(
+          `https://i12b206.p.ssafy.io/api/v1/users/${userProfile.userId}/follow`,
+          {
+            headers: {
+              Accept: "application/json",
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${localStorage.getItem("access_token")}`,
+            },
+          }
+        );
+        // API 호출 성공 시 팔로우 상태 업데이트 및 팔로워 수 1 감소
+        setUserProfile({
+          ...userProfile,
+          isFollowed: false,
+          followerCount: userProfile.followerCount - 1,
+        });
+      }
     } catch (err) {
       console.error("팔로우 상태 변경 실패", err);
     }
@@ -182,6 +217,7 @@ const OtherUserPage = () => {
 
   return (
     <div className="my-page">
+      {/* MyPage와 동일한 레이아웃 적용 */}
       <h1 className="page-title">{userProfile.nickname}님의 페이지</h1>
       <div className="profile-container">
         <img
@@ -192,7 +228,7 @@ const OtherUserPage = () => {
         <div className="profile-info">
           <div className="nickname-container">
             <h3 className="nickname">{userProfile.nickname}</h3>
-            {/* 본인 페이지가 아닐 경우에만 팔로우 버튼 표시 */}
+            {/* 본인 페이지가 아니라면 팔로우/언팔로우 버튼 표시 */}
             {!userProfile.isOwner && (
               <button
                 className={`follow-btn ${
