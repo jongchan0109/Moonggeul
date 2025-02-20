@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import CommentList from "./CommentList";
 import CommentInput from "./CommentInput";
-import { useComments } from "../../../hooks/useLongComments";
+import { useShortComments } from "../../../hooks/useShortComments";
 import "./CommentPopup.css";
 
 type CommentPopupProps = {
@@ -16,15 +16,15 @@ const CommentPopup: React.FC<CommentPopupProps> = ({
   onClose,
   essayId,
 }) => {
-  const { comments, loading, error, loadMore, postComment, hasMore } =
-    useComments(essayId);
+  const { comments, loading, error, loadComments, postComment, hasMore } =
+    useShortComments(essayId);
   const [newComment, setNewComment] = useState("");
 
   if (!isOpen) return null;
 
   const handlePostComment = () => {
     if (newComment.trim() !== "") {
-      postComment(newComment);
+      postComment(newComment.trim());
       setNewComment("");
     }
   };
@@ -36,11 +36,31 @@ const CommentPopup: React.FC<CommentPopupProps> = ({
     >
       <div className="comment-popup-content">
         <div className="comment-popup-container">
-          <h2 className="comment-popup-header">댓글</h2>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              marginBottom: "8px",
+            }}
+          >
+            <h2 className="comment-popup-header">댓글</h2>
+            <button
+              onClick={onClose}
+              style={{
+                background: "none", // 배경색 제거
+                border: "none",
+                cursor: "pointer",
+                color: "#333",
+                fontSize: "16px",
+              }}
+            >
+              닫기
+            </button>
+          </div>
           <div className="comment-popup-list">
             <CommentList
-              comments={comments}
-              loadMore={loadMore}
+              comments={comments} // 이제 ShortCommentItem[] 타입과 일치
+              loadMore={loadComments} // loadComments 함수 전달
               hasMore={hasMore}
               loading={loading}
               error={error}
@@ -50,9 +70,8 @@ const CommentPopup: React.FC<CommentPopupProps> = ({
             <CommentInput
               label="댓글 입력"
               value={newComment}
-              onChange={(value) => setNewComment(value)}
-              onEnter={handlePostComment}
-              onClick={handlePostComment}
+              onChange={(value: string) => setNewComment(value)}
+              onSubmit={handlePostComment}
             />
           </div>
         </div>

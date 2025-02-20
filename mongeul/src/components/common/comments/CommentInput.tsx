@@ -1,25 +1,23 @@
-// src/components/common/comments/CommentInput.tsx
 import React from "react";
 
-type CommentInputProps = {
+export type CommentInputProps = {
   label?: string;
   value: string;
   onChange: (newValue: string) => void;
-  onEnter?: () => void; // Enter 키 입력 시 호출되는 함수
-  onClick?: () => void; // 버튼 클릭 시 호출되는 함수
+  onSubmit: () => void;
 };
 
 const CommentInput: React.FC<CommentInputProps> = ({
   label = "댓글 입력",
   value,
   onChange,
-  onEnter,
-  onClick,
+  onSubmit,
 }) => {
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter" && onEnter) {
+  const handleKeyUp = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
       e.preventDefault();
-      onEnter();
+      console.log("Enter pressed");
+      onSubmit();
     }
   };
 
@@ -30,7 +28,7 @@ const CommentInput: React.FC<CommentInputProps> = ({
         type="text"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        onKeyDown={handleKeyDown}
+        onKeyUp={handleKeyUp}
         placeholder="댓글을 입력하세요..."
         style={{
           flexGrow: 1,
@@ -39,15 +37,14 @@ const CommentInput: React.FC<CommentInputProps> = ({
           border: "1px solid #ccc",
         }}
       />
-      {/* 클릭 가능한 버튼 추가 */}
       <button
-        onClick={onClick}
+        onClick={onSubmit}
         style={{
           padding: "8px 16px",
-          backgroundColor: "#333",
-          color: "#fff",
+          background: "none", // 배경색 없음
+          border: "1px solid #333",
+          color: "#333",
           borderRadius: "4px",
-          border: "none",
           cursor: "pointer",
         }}
       >
