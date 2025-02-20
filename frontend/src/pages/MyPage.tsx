@@ -1,18 +1,7 @@
 // src/pages/MyPage.tsx
 import React, { useEffect, useState } from "react";
-import {
-  Tabs,
-  Tab,
-  Box,
-  Button,
-  Stack,
-  CircularProgress,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-} from "@mui/material";
-import { useNavigate, Link } from "react-router-dom";
+import { Tabs, Tab, Box, Button, CircularProgress } from "@mui/material";
+import { Link } from "react-router-dom";
 import axios from "axios";
 import "../styles/MyPage.css";
 import FollowModal from "../components/FollowModal";
@@ -56,11 +45,6 @@ const MyPage = () => {
   const [currentFollowType, setCurrentFollowType] = useState<
     "following" | "follower"
   >("following");
-
-  // 회원 탈퇴 모달 상태
-  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
-
-  const navigate = useNavigate();
 
   // 사용자 정보 로드
   useEffect(() => {
@@ -166,29 +150,6 @@ const MyPage = () => {
     setActiveTab(newValue);
   };
 
-  // 회원 탈퇴 모달 열기
-  const openDeleteModal = () => {
-    setIsDeleteModalOpen(true);
-  };
-
-  // 회원 탈퇴 API 호출 후 로그인 페이지 이동하기
-  const handleDeleteAccount = async () => {
-    try {
-      const access_token = localStorage.getItem("access_token");
-      await axios.delete("https://i12b206.p.ssafy.io/api/v1/credentials", {
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${access_token}`,
-        },
-      });
-      localStorage.removeItem("access_token");
-      navigate("/login");
-    } catch (error) {
-      console.error("회원 탈퇴 실패:", error);
-    }
-  };
-
   if (isLoading) {
     return <Loading />;
   }
@@ -259,6 +220,7 @@ const MyPage = () => {
           </Box>
         </>
       )}
+
       {isEditModalOpen && userProfile && (
         <EditModal
           userProfile={userProfile}
@@ -266,6 +228,7 @@ const MyPage = () => {
           onUpdate={(updatedData) => setUserProfile(updatedData)}
         />
       )}
+
       {isFollowModalOpen && (
         <FollowModal
           title={modalTitle}
@@ -278,55 +241,30 @@ const MyPage = () => {
         />
       )}
 
-      {/* // 참여하기 버튼들 (탭에 따라 다르게 보임) */}
+      {/* 탭에 따라 참여하기 버튼이 다르게 보임 */}
       <div className="button-container">
         {activeTab === "short" && (
           <Link to={`/short-essay/writing`}>
-            <Button variant="outlined" sx={{ mt: 2 }}>
+            <Button variant="outlined" sx={{ mt: 2, fontWeight: "bold" }}>
               단필 참여하기 →
             </Button>
           </Link>
         )}
         {activeTab === "long" && (
           <Link to={`/long-essay/writing`}>
-            <Button variant="outlined" sx={{ mt: 2 }}>
+            <Button variant="outlined" sx={{ mt: 2, fontWeight: "bold" }}>
               장필 참여하기 →
             </Button>
           </Link>
         )}
         {activeTab === "pen" && (
           <Link to={`/novel/writing`}>
-            <Button variant="outlined" sx={{ mt: 2 }}>
+            <Button variant="outlined" sx={{ mt: 2, fontWeight: "bold" }}>
               연필 참여하기 →
             </Button>
           </Link>
         )}
       </div>
-      <div className="button-container">
-        <h5 onClick={openDeleteModal}>회원 탈퇴</h5>
-      </div>
-      <Dialog
-        open={isDeleteModalOpen}
-        onClose={() => setIsDeleteModalOpen(false)}
-      >
-        <DialogTitle sx={{ fontWeight: "bold" }}>회원 탈퇴 확인</DialogTitle>
-        <DialogContent>정말로 회원 탈퇴하시겠습니까?</DialogContent>
-        <DialogActions>
-          <Button
-            onClick={() => setIsDeleteModalOpen(false)}
-            sx={{ color: "#268bd2" }}
-          >
-            아니요
-          </Button>
-          <Button
-            onClick={handleDeleteAccount}
-            sx={{ color: "#d33682" }}
-            autoFocus
-          >
-            네!
-          </Button>
-        </DialogActions>
-      </Dialog>
     </div>
   );
 };
