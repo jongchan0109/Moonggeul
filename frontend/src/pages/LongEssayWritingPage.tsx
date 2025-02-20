@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import "../styles/LongEssayWritingPage.css";
 import fullScreenIcon from "../assets/icons/button-fullscreen.png";
 import miniScreenIcon from "../assets/icons/button-minimize.png";
@@ -189,14 +190,16 @@ const LongEssayWritingPage: React.FC = () => {
                 >
                   임시저장
                 </button>
-                <button
-                  onClick={() => {
-                    handleSave();
-                    setShowSaveOptions(false);
-                  }}
-                >
-                  저장
-                </button>
+                <Link to="/long-essay" style={{ textDecoration: "none" }}>
+                  <button
+                    onClick={() => {
+                      handleSave();
+                      setShowSaveOptions(false);
+                    }}
+                  >
+                    저장
+                  </button>
+                </Link>
               </div>
             )}
           </div>
