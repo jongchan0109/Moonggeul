@@ -106,7 +106,7 @@ services:
     depends_on:
       - prometheus
     networks:
-      - moonggeul-network'
+      - moonggeul-network
     
   node-exporter:
     image: prom/node-exporter:latest

@@ -86,7 +86,6 @@ pipeline {
                         ssh -o StrictHostKeyChecking=no ${DEPLOY_HOST} '
                             cd ${DEPLOY_PATH} &&
                             docker compose down --remove-orphans &&
-                            docker network create moonggeul-network || true &&
                             docker compose pull &&
                             docker compose up -d &&
                             docker image prune -f &&
