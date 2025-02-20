@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
 
 import feign.Headers;
 
-@FeignClient(name = "solarProClient", url = "${ai.image.server}")
+@FeignClient(name = "solarProClient", url = "https://api.openai.com/v1")
 public interface SolarProClient {
 
 	@PostMapping("/chat/completions")

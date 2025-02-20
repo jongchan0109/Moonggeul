@@ -6,7 +6,7 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
-@FeignClient(name = "NovelClient", url = "http://ai-server.com")
+@FeignClient(name = "NovelClient", url = "${ai.image.server}")
 public interface NovelClient {
 
 	@PostMapping("/thumbnails")
