@@ -42,12 +42,20 @@ public class StompHandler implements ChannelInterceptor {
         }
         else if (StompCommand.SUBSCRIBE == accessor.getCommand()) {
 
+            String destination = accessor.getDestination();
+
+            if (destination != null && destination.startsWith("/sub/chat/room/")) {
+                String paragraphId = destination.replace("/sub/chat/room/", ""); // 📌 `paragraphId` 추출
+                log.info("📩 구독한 채팅방 ID: {}", paragraphId);
+            }
+
+            log.info("✅ 구독 완료");
+
 //            String rawHeader = accessor.getFirstNativeHeader(jwtProperties.getHeader());
 //
 //            String token = jwtTokenProvider.resolveTokenWeb(rawHeader);
 //
 //            jwtTokenProvider.validateToken(token);
-
             //String roomId = (String)message.getHeaders().get(SIMP_DESTINATION);
 
             log.info("==========구독 완=========={}","test");
