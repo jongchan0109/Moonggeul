@@ -10,7 +10,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 
 # npm 캐시 사용을 위해 node_modules 볼륨 설정
-RUN npm ci --omit=dev
+RUN npm install
 
 # 전체 소스 복사
 COPY . .
