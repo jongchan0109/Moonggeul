@@ -45,7 +45,7 @@ public class JwtTokenFilter extends OncePerRequestFilter {
         List<String> excludePaths = Arrays.asList(
                 "/api/v1/credentials/test-login",
                 "/api/v1/credentials/sign-up-test",
-                "/api/v1/credentials",
+                //"/api/v1/credentials",
                 "/api/v1/credentials/oauth/link/kakao",
                 "/api/v1/credentials/oauth/kakao",
                 "/api/v1/credentials/oauth/link/google",
@@ -58,6 +58,14 @@ public class JwtTokenFilter extends OncePerRequestFilter {
                 "/actuator/prometheus"
 
         );
+
+        if (path.equals("/api/v1/credentials") && "GET".equalsIgnoreCase(method)) {
+            return true; // 필터를 타도록 설정
+        }
+
+        if (path.equals("/api/v1/short-essays/not-login") && "GET".equalsIgnoreCase(method)) {
+            return true; // 필터를 타도록 설정
+        }
 
         // ✅ 특정 URL이 GET 요청일 때만 필터 제외
         if (path.equals("/api/v1/essays") && "GET".equalsIgnoreCase(method)) {

@@ -95,9 +95,14 @@ public class CredentialController {
         return credentialService.tokenRefresh(tokenRefreshRequest.getRefreshToken());
     }
 
+//    @DeleteMapping
+//    public void deleteUser(@RequestParam(value = "oauth_access_token", required = false) String token) {
+//        credentialService.deleteUser(token);
+//    }
+
     @DeleteMapping
-    public void deleteUser(@RequestParam(value = "oauth_access_token", required = false) String token) {
-        credentialService.deleteUser(token);
+    public void deleteUser() {
+        credentialService.delete();
     }
 
 }
