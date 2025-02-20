@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
 
 import feign.Headers;
 
-@FeignClient(name = "solarProClient", url = "https://api.openai.com/v1")
+@FeignClient(name = "solarProClient", url = "https://api.upstage.ai/v1/solar")
 public interface SolarProClient {
 
 	@PostMapping("/chat/completions")
@@ -17,3 +17,5 @@ public interface SolarProClient {
 	Map<String, Object> chat(@RequestHeader("Authorization") String apiKey,
 		@RequestBody Map<String, Object> request);
 }
+
+

@@ -77,7 +77,7 @@ public class NovelServiceImpl implements NovelService {
 	private Long aiId;
 
 
-	@Scheduled(cron = "0 0 0,4,8,12,16,20 * * *")
+	// @Scheduled(cron = "0 0 0,4,8,12,16,20 * * *")
 	public void createNovel() {
 		User aiUser = userUtils.getUserById(aiId); // AI 유저
 
@@ -107,7 +107,7 @@ public class NovelServiceImpl implements NovelService {
 		paragraphRepository.save(paragraph);
 	}
 
-	@Scheduled(cron = "0 1 0,4,8,12,16,20 * * *")
+	// @Scheduled(cron = "0 1 0,4,8,12,16,20 * * *")
 	public void createNovelTitle() {
 
 		List<Novel> novels = novelRepository.findByTitleIsNullAndIsEndTrue();
@@ -117,7 +117,7 @@ public class NovelServiceImpl implements NovelService {
 		}
 	}
 
-	@Scheduled(cron = "0 5 0,4,8,12,16,20 * * *")
+	// @Scheduled(cron = "0 5 0,4,8,12,16,20 * * *")
 	public void createNovelCover () {
 
 		User aiUser = userUtils.getUserById(aiId);
