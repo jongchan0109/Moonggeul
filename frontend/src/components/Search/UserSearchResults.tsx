@@ -1,6 +1,8 @@
+// src/components/UserSearchResults.tsx
 import React, { useEffect, useState } from "react";
-import axios from "axios";
 import { Box, CircularProgress, Typography, Pagination } from "@mui/material";
+import { Link } from "react-router-dom";
+import axios from "axios";
 
 interface UserData {
   userId: number;
@@ -122,17 +124,19 @@ const UserSearchResults: React.FC<UserSearchResultsProps> = ({
             }}
           >
             {user.profileImgUrl ? (
-              <img
-                src={user.profileImgUrl}
-                alt="프로필"
-                style={{
-                  width: "80px",
-                  height: "80px",
-                  borderRadius: "50%",
-                  objectFit: "cover",
-                  margin: "0 auto 8px",
-                }}
-              />
+              <Link to={`/other-user/${user.userId}`}>
+                <img
+                  src={user.profileImgUrl}
+                  alt="프로필"
+                  style={{
+                    width: "80px",
+                    height: "80px",
+                    borderRadius: "50%",
+                    objectFit: "cover",
+                    margin: "0 auto 8px",
+                  }}
+                />
+              </Link>
             ) : (
               <div
                 style={{

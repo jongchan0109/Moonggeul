@@ -11,7 +11,6 @@ import {
   Box,
 } from "@mui/material";
 import LockIcon from "@mui/icons-material/Lock";
-import loginBanner from "../assets/moonggeullogo2.png";
 import loginmooggeul from "../assets/moonggeul.png";
 
 const ProtectedRoute: React.FC = () => {

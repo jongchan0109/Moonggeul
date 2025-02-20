@@ -125,9 +125,6 @@ const MyLongEssayList: React.FC<MyLongEssayListProps> = ({ userId }) => {
           />
         </Box>
       )}
-      <Button variant="outlined" sx={{ mt: 2 }}>
-        단필 참여하기 →
-      </Button>
     </Box>
   );
 };
