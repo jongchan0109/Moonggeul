@@ -1,4 +1,6 @@
-import React, { useState, useEffect } from "react";
+// src/components/ShortEssay/ShortEssayAction.tsx
+
+import React, { useEffect, useState } from "react";
 import FavoriteIcon from "@mui/icons-material/Favorite";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import ChatBubbleOutlineIcon from "@mui/icons-material/ChatBubbleOutline";
@@ -11,7 +13,9 @@ interface ShortEssayActionProps {
   initialLikeCount: number;
   commentCount: number;
   createdAt: string;
-  isLiked: boolean; // API에서 받은 필드 이름에 맞게 수정
+  isLiked: boolean;
+  // 댓글 아이콘 클릭 시 호출되는 콜백 (ShortEssay 컴포넌트에서 props로 넘겨줌)
+  onCommentClick?: () => void;
 }
 
 const formatTimeAgo = (dateString: string): string => {
@@ -33,17 +37,19 @@ const ShortEssayAction: React.FC<ShortEssayActionProps> = ({
   commentCount,
   createdAt,
   isLiked: initialIsLiked,
+  onCommentClick,
 }) => {
   const [likeCount, setLikeCount] = useState<number>(initialLikeCount);
   const [isLiked, setIsLiked] = useState<boolean>(initialIsLiked);
   const [loading, setLoading] = useState<boolean>(false);
 
-  // 부모에서 받은 값이 변경되면 상태 업데이트
+  // 부모에서 받은 likeCount, isLiked 값이 변경되면 동기화
   useEffect(() => {
     setLikeCount(initialLikeCount);
     setIsLiked(initialIsLiked);
   }, [initialLikeCount, initialIsLiked]);
 
+  // 좋아요 토글
   const handleLikeToggle = async () => {
     if (loading) return;
     setLoading(true);
@@ -57,6 +63,7 @@ const ShortEssayAction: React.FC<ShortEssayActionProps> = ({
 
     try {
       if (!previousLiked) {
+        // 좋아요 등록
         await axios.post(
           `https://i12b206.p.ssafy.io/api/v1/short-essays/${shortEssayId}/like`,
           {},
@@ -69,6 +76,7 @@ const ShortEssayAction: React.FC<ShortEssayActionProps> = ({
           }
         );
       } else {
+        // 좋아요 취소
         await axios.delete(
           `https://i12b206.p.ssafy.io/api/v1/short-essays/${shortEssayId}/like`,
           {
@@ -82,14 +90,17 @@ const ShortEssayAction: React.FC<ShortEssayActionProps> = ({
       }
     } catch (error: any) {
       console.error("좋아요 요청 실패:", error);
+      // 실패 시 원상 복구
       setIsLiked(previousLiked);
       setLikeCount(previousLikeCount);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   return (
     <div className="short-essay-action">
+      {/* 좋아요 버튼 */}
       <button
         className="short-essay-icon"
         onClick={handleLikeToggle}
@@ -102,10 +113,18 @@ const ShortEssayAction: React.FC<ShortEssayActionProps> = ({
         )}
         <span className="icon-text">{likeCount}</span>
       </button>
-      <div className="short-essay-icon">
+
+      {/* 댓글 버튼 */}
+      <button
+        className="short-essay-icon"
+        onClick={onCommentClick} // 클릭 시 부모로부터 받은 콜백 호출
+        style={{ background: "none", border: "none", cursor: "pointer" }}
+      >
         <ChatBubbleOutlineIcon fontSize="small" />
         <span className="icon-text">{commentCount}</span>
-      </div>
+      </button>
+
+      {/* 작성 시간 */}
       <div className="short-essay-time">
         <HourglassEmptyIcon fontSize="small" />
         <span>{formatTimeAgo(createdAt)}</span>

@@ -6,7 +6,7 @@ interface ShortEssayContentProps {
   imgUrl?: string;
   currentKeywords?: string[];
   keywords?: string[];
-  content?: string; // ✅ 추가됨
+  content?: string; //  추가됨
   parentWidth?: string;
   parentHeight?: string;
 }
@@ -15,7 +15,7 @@ const ShortEssayContent: React.FC<ShortEssayContentProps> = ({
   imgUrl,
   currentKeywords = [],
   keywords = [],
-  content = "", // ✅ 기본값 추가
+  content = "", //  기본값 추가
   parentWidth = "400px",
   parentHeight = "550px",
 }) => {
