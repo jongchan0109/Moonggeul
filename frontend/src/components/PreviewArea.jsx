@@ -1,6 +1,6 @@
 import "../styles/ShortEssay.css";
 
-const PreviewArea = ({ text, background }) => {
+const PreviewArea = ({ text, background, textColor }) => {
   return (
     <div
       className="preview-area"
@@ -8,9 +8,12 @@ const PreviewArea = ({ text, background }) => {
         backgroundImage: background,
         backgroundSize: "cover",
         backgroundPosition: "center",
+        color: textColor,
       }}
     >
-      <p className="preview-text">{text}</p>
+      <p className="preview-text" style={{ color: textColor }}>
+        {text}
+      </p>
     </div>
   );
 };

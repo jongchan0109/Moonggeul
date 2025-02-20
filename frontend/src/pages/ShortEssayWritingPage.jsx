@@ -15,6 +15,7 @@ const ShortEssayWritingPage = () => {
   const [generatedBackground, setGeneratedBackground] = useState(null);
   const [showExplanation, setShowExplanation] = useState(false);
   const previewRef = useRef(null);
+  const [selectedColor, setSelectedColor] = useState("#000000");
 
   const handleTextChange = useCallback((newText) => {
     setText(newText);
@@ -71,7 +72,7 @@ const ShortEssayWritingPage = () => {
 
   const explanationCardStyle = {
     marginTop: "20px",
-    maxWidth: "300px",
+    minWidth: "500px",
     padding: "20px",
     borderRadius: "10px",
     boxShadow: "0 4px 8px rgba(0,0,0,0.1)",
@@ -82,7 +83,9 @@ const ShortEssayWritingPage = () => {
   };
 
   const moonggeulStyle = {
-    width: "100px",
+    width: "100px", // 기본 크기
+    maxWidth: "120px",
+    minWidth: "80px",
     cursor: "pointer",
     transition: "transform 0.2s ease",
   };
@@ -91,72 +94,125 @@ const ShortEssayWritingPage = () => {
     transform: "scale(1.05)",
   };
 
+  const colorOptions = [
+    "#fff",
+    "#000000",
+    "#FF5733",
+    "#3498DB",
+    "#2ECC71",
+    "#F1C40F",
+  ];
+
   return (
     <div className="container">
-      <div className="left-panel">
-        <div ref={previewRef} style={{ width: "100%", marginTop: "30px" }}>
-          <PreviewArea text={previewText} background={currentBackground} />
-        </div>
-        <PlaceholderText
-          onTextChange={handleTextChange}
-          maxLength={30}
-          isLoading={isLoading}
-          onGenerate={handleGenerateBackground}
-        />
-      </div>
-      <div className="right-panel">
-        <TextEditor
-          text={previewText}
-          setText={setPreviewText}
-          MAX_CHARS={MAX_CHARS}
-          previewRef={previewRef}
-        />
-        <BackgroundCarousel
-          currentBgIndex={currentBgIndex}
-          setCurrentBgIndex={handleBgIndexChange}
-        />
-        {/* 뭉글이 영역 (오른쪽 하단) */}
+      <div className="container">
+        {/* 컬러칩 영역 (오른쪽 상단) */}
         <div
           style={{
             position: "absolute",
-            bottom: "20px",
-            right: "20px",
+            bottom: "140px", // 뭉글이 위에 위치
+            right: "52px",
             display: "flex",
-            alignItems: "flex-end",
+            flexDirection: "column", //  세로 정렬
+            alignItems: "center",
+            gap: "8px",
           }}
         >
-          {showExplanation && (
+          {colorOptions.map((color) => (
             <div
+              key={color}
               style={{
-                ...explanationCardStyle,
-                marginRight: "100px",
-                transform: showExplanation
-                  ? "translateX(0)"
-                  : "translateX(100%)",
-                opacity: showExplanation ? 1 : 0,
+                width: "25px",
+                height: "25px",
+                borderRadius: "50%",
+                backgroundColor: color,
+                cursor: "pointer",
+                outline: selectedColor === color ? "3px solid #333" : "none",
+                transition: "transform 0.2s ease-in-out",
               }}
-            >
-              <h3 style={{ marginBottom: "10px", fontWeight: "600" }}>
-                뭉글이가 알려주는 글쓰기 팁
-              </h3>
-              <p style={{ lineHeight: 1.6 }}>
-                안녕하세요! 저는 뭉글이입니다. 이 공간에서는 글쓰기에 도움이
-                되는 키워드와 배경을 제공해드려요. 현대적인 디자인과 깔끔한
-                레이아웃으로 구성된 이 페이지에서, 여러분의 창의적인 아이디어가
-                빛나길 바랍니다.
-              </p>
-            </div>
-          )}
-          <img
-            src={moonggeul}
-            alt="Moonggeul"
-            style={moonggeulStyle}
-            onClick={toggleExplanation}
-            onMouseOver={(e) =>
-              (e.currentTarget.style.transform = moonggeulHoverStyle.transform)
-            }
-            onMouseOut={(e) => (e.currentTarget.style.transform = "none")}
+              onClick={() => setSelectedColor(color)}
+              onMouseOver={(e) =>
+                (e.currentTarget.style.transform = "scale(1.2)")
+              }
+              onMouseOut={(e) => (e.currentTarget.style.transform = "none")}
+            />
+          ))}
+        </div>
+
+        <div className="left-panel">
+          <div ref={previewRef} style={{ width: "100%", marginTop: "30px" }}>
+            <PreviewArea
+              text={previewText}
+              background={currentBackground}
+              textColor={selectedColor}
+            />
+          </div>
+          <PlaceholderText
+            onTextChange={handleTextChange}
+            maxLength={30}
+            isLoading={isLoading}
+            onGenerate={handleGenerateBackground}
           />
+        </div>
+        <div className="right-panel">
+          <TextEditor
+            text={previewText}
+            setText={setPreviewText}
+            MAX_CHARS={MAX_CHARS}
+            previewRef={previewRef}
+          />
+          <BackgroundCarousel
+            currentBgIndex={currentBgIndex}
+            setCurrentBgIndex={handleBgIndexChange}
+          />
+          {/* 뭉글이 영역 (오른쪽 하단) */}
+          <div
+            style={{
+              position: "absolute",
+              bottom: "20px",
+              right: "20px",
+              display: "flex",
+              alignItems: "flex-end",
+            }}
+          >
+            {showExplanation && (
+              <div
+                style={{
+                  ...explanationCardStyle,
+                  marginRight: "100px",
+                  transform: showExplanation
+                    ? "translateX(0)"
+                    : "translateX(100%)",
+                  opacity: showExplanation ? 1 : 0,
+                }}
+              >
+                <h3 style={{ marginBottom: "10px", fontWeight: "600px" }}>
+                  뭉글이가 알려주는 글쓰기 팁
+                </h3>
+                <p style={{ lineHeight: 1.6 }}>
+                  {"안녕하세요! 저는 뭉글이입니다.\n이 공간에서는 글쓰기에 도움이 되는 키워드와 배경을 제공해드려요.\n현대적인 디자인과 깔끔한 레이아웃으로 구성된 이 페이지에서,\n여러분의 창의적인 아이디어가 빛나길 바랍니다."
+                    .split("\n")
+                    .map((line, index) => (
+                      <React.Fragment key={index}>
+                        {line}
+                        <br />
+                      </React.Fragment>
+                    ))}
+                </p>
+              </div>
+            )}
+            <img
+              src={moonggeul}
+              alt="Moonggeul"
+              style={moonggeulStyle}
+              onClick={toggleExplanation}
+              onMouseOver={(e) =>
+                (e.currentTarget.style.transform =
+                  moonggeulHoverStyle.transform)
+              }
+              onMouseOut={(e) => (e.currentTarget.style.transform = "none")}
+            />
+          </div>
         </div>
       </div>
     </div>
