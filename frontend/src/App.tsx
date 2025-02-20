@@ -15,11 +15,15 @@ import { Search } from "lucide-react";
 import ShortEssayWritingPage from "./pages/ShortEssayWritingPage";
 import NovelPage from "./pages/NovelPage";
 import ProtectedRoute from "./components/ProtectedRoute";
+import { matchPath } from "react-router-dom";
 
 import LongEssayReading from "./components/LongEssay/LongEssayReading";
 const App = () => {
   const location = useLocation();
-  const hideNavbarPaths = ["/long-essay/writing", "/long-essay/reading/:longEssayId"];
+  const hideNavbarPaths = [
+    "/long-essay/writing",
+    "/long-essay/reading/:longEssayId",
+  ];
   const shouldHideNavbar = hideNavbarPaths.some((path) =>
     matchPath(path, location.pathname)
   );
@@ -31,8 +35,8 @@ const App = () => {
         <Route path="/login" element={<Login />} />
         <Route path="/authCallback" element={<AuthCallback />} />
         <Route
-                path="/long-essay/reading/:longEssayId"
-                element={<LongEssayReading />}
+          path="/long-essay/reading/:longEssayId"
+          element={<LongEssayReading />}
         />
         <Route element={<ProtectedRoute />}>
           <Route path="/mypage" element={<MyPage />} />
