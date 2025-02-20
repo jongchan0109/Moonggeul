@@ -77,7 +77,7 @@ const ShortEssayResults: React.FC<ShortEssayResultsProps> = ({
             },
             params: {
               sortRule,
-              keyword: searchKeyword,
+              word: searchKeyword,
               size,
               page,
             },
