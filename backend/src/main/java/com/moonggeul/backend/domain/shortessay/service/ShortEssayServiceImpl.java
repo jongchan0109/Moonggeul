@@ -329,11 +329,12 @@ public class ShortEssayServiceImpl implements ShortEssayService {
 		);
 
 		Map<String, Object> request = new HashMap<>();
-		request.put("model", "solar-pro");
+		request.put("model", "solar-1-mini-chat");
 		request.put("messages", List.of(
 			Map.of("role", "system", "content", "정확한 JSON 형식으로만 응답하세요."),
 			Map.of("role", "user", "content", prompt)
 		));
+
 
 		Map<String, Object> chat = solarProClient.chat("Bearer " + API_KEY, request);
 
