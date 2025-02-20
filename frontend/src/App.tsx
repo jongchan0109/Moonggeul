@@ -16,17 +16,24 @@ import ShortEssayWritingPage from "./pages/ShortEssayWritingPage";
 import NovelPage from "./pages/NovelPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 
+import LongEssayReading from "./components/LongEssay/LongEssayReading";
 const App = () => {
   const location = useLocation();
-  const hideNavbarPaths = ["/long-essay/writing"];
-
+  const hideNavbarPaths = ["/long-essay/writing", "/long-essay/reading/:longEssayId"];
+  const shouldHideNavbar = hideNavbarPaths.some((path) =>
+    matchPath(path, location.pathname)
+  );
   return (
     <div className="App">
-      {!hideNavbarPaths.includes(location.pathname) && <Navbar />}
+      {!shouldHideNavbar && <Navbar />}
       <Routes>
         <Route path="/" element={<MainPage />} />
         <Route path="/login" element={<Login />} />
         <Route path="/authCallback" element={<AuthCallback />} />
+        <Route
+                path="/long-essay/reading/:longEssayId"
+                element={<LongEssayReading />}
+        />
         <Route element={<ProtectedRoute />}>
           <Route path="/mypage" element={<MyPage />} />
           <Route path="/other-user/:userId" element={<OtherUserPage />} />

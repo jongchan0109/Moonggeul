@@ -1,12 +1,12 @@
-import React, { useState, useEffect, useRef} from "react";
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect, useRef } from "react";
 import { TextField, Typography, Button, Box } from "@mui/material";
 import axios from "axios";
 import html2canvas from 'html2canvas';
 import LoadingPage from "../components/Loading"
+import { useNavigate } from 'react-router-dom';
 
 const TodayDanpil = ({ text, setText, MAX_CHARS, previewRef }) => {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
   const [keywords, setKeywords] = useState([]);
   const [activeKeywords, setActiveKeywords] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -76,6 +76,8 @@ const TodayDanpil = ({ text, setText, MAX_CHARS, previewRef }) => {
     try {
       // 프리뷰 영역을 이미지로 캡처
       const canvas = await html2canvas(previewRef.current, {
+        useCORS: true, 
+        allowTaint: false,
         scale: 2, // 더 선명한 이미지를 위해
       });
       
@@ -106,10 +108,10 @@ const TodayDanpil = ({ text, setText, MAX_CHARS, previewRef }) => {
       }, {
         headers: { Authorization: `Bearer ${accessToken}` },
       });
-
+      navigate('/short-essay');
       // 성공 메시지 또는 리다이렉션 처리
       alert('성공적으로 저장되었습니다!');
-       navigate('/short-essay');
+      
     } catch (error) {
       console.error('Export failed:', error);
       alert('내보내기에 실패했습니다.');
