@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import "./App.css";
 import Navbar from "./components/Navbar";
 import MyPage from "./pages/MyPage";
+import OtherUserPage from "./pages/OtherUserPage";
 import LongEssayWritingPage from "./pages/LongEssayWritingPage";
 import MainPage from "./pages/MainPage";
 import LongEssayPage from "./pages/LongEssayPage";
@@ -11,7 +12,7 @@ import Login from "./pages/Login";
 import AuthCallback from "./hooks/AuthCallback";
 import SearchPage from "./pages/SearchPage";
 import { Search } from "lucide-react";
-import ShortEssayWritingPage from "./pages/ShortEssayWritingPage"
+import ShortEssayWritingPage from "./pages/ShortEssayWritingPage";
 import NovelPage from "./pages/NovelPage";
 
 const App = () => {
@@ -24,6 +25,7 @@ const App = () => {
       <Routes>
         <Route path="/" element={<MainPage />} />
         <Route path="/mypage" element={<MyPage />} />
+        <Route path="/other-user/:userId" element={<OtherUserPage />} />
         <Route path="/short-essay/" element={<ShortEssayPage />} />
         <Route path="/long-essay/" element={<LongEssayPage />} />
         <Route path="/long-essay/writing" element={<LongEssayWritingPage />} />
@@ -31,7 +33,10 @@ const App = () => {
         <Route path="/login" element={<Login />} />
         <Route path="/authCallback" element={<AuthCallback />} />
         <Route path="/search" element={<SearchPage />} />
-        <Route path="/short-essay/writing" element={<ShortEssayWritingPage />} />
+        <Route
+          path="/short-essay/writing"
+          element={<ShortEssayWritingPage />}
+        />
       </Routes>
     </div>
   );
