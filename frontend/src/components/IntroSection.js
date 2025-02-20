@@ -1,4 +1,4 @@
-import React, { useState, useEffect} from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Button, Typography, Box } from "@mui/material";
 import moonggeul from "../assets/moonggeul.png";
@@ -131,10 +131,10 @@ const IntroSection = () => {
         <Typography variant="body1" color="#444" gutterBottom>
           간단한 키워드 선택으로 당신만의 이야기를 담아보세요.
         </Typography>
-        <Link to={`/long-essay/writing`}>
-        <Button variant="outlined" sx={{ mt: 2 }}>
-          단필 참여하기 →
-        </Button>
+        <Link to={`/short-essay/writing`}>
+          <Button variant="outlined" sx={{ mt: 2 }}>
+            단필 참여하기 →
+          </Button>
         </Link>
       </Box>
 
