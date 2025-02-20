@@ -33,7 +33,8 @@ const ShortEssayWritingPage = () => {
       });
 
       const data = await response.json();
-      
+      console.log(data)
+      console.log(data.data.uploadUrl)
       if (data.success) {
         setGeneratedBackground(data.data.uploadUrl);
         setCurrentBgIndex(-1); // 캐러셀 선택 해제
@@ -45,9 +46,10 @@ const ShortEssayWritingPage = () => {
     }
   };
 
-  // 실제 사용할 배경 결정
-  const currentBackground = generatedBackground || backgrounds[currentBgIndex];
-
+  const currentBackground = generatedBackground
+  ? `linear-gradient(rgba(255, 255, 255,0.3), rgba(255, 255, 255, 0.3)), url(${generatedBackground})`
+  : backgrounds[currentBgIndex];
+  
   // 캐러셀에서 배경 선택 시
   const handleBgIndexChange = (newIndex) => {
     setCurrentBgIndex(newIndex);
