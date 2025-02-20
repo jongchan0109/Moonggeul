@@ -183,6 +183,12 @@ public class CredentialService {
         oauthStrategy.unLink(unlinkRequest);
     }
 
+    @Transactional
+    public void delete() {
+        User user = userUtils.getUserFromSecurityContext();
+        deleteUserData(user);
+    }
+
     private void verifyUserOauthIdWithAccessToken(String oauthAccessToken, String oauthId, UserInfoToOauthDto userInfo) {
 
         if(oauthAccessToken == null) {
