@@ -26,6 +26,7 @@ const App = () => {
       <Routes>
         <Route path="/" element={<MainPage />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/authCallback" element={<AuthCallback />} />
         <Route element={<ProtectedRoute />}>
           <Route path="/mypage" element={<MyPage />} />
           <Route path="/other-user/:userId" element={<OtherUserPage />} />
@@ -36,7 +37,6 @@ const App = () => {
             element={<LongEssayWritingPage />}
           />
           <Route path="/novel/" element={<NovelPage />} />
-          <Route path="/authCallback" element={<AuthCallback />} />
           <Route path="/search" element={<SearchPage />} />
           <Route
             path="/short-essay/writing"
