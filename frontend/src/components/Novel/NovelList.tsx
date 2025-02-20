@@ -2,7 +2,7 @@
 import React from "react";
 import { Box, Typography } from "@mui/material";
 import NovelCard from "./NovelCard";
-
+import {Link} from "react-router-dom";
 // Novel 타입을 export합니다.
 export interface Novel {
   novelId: number;
@@ -42,6 +42,7 @@ const NovelList: React.FC<NovelListProps> = ({
       );
     }
     return novels.map((novel, idx) => (
+        <Link to={`/novel/reading/${novel.novelId}`} style={{ textDecoration: "none", color:"inherit"}}>
       <NovelCard
         key={novel.novelId}
         category={novel.category}
@@ -50,9 +51,9 @@ const NovelList: React.FC<NovelListProps> = ({
         likeCount={novel.likeCount}
         isNew={currentPage === 0 && idx < 6}
       />
+      </Link>
     ));
   };
-
   return (
     <Box sx={{ p: 2 }}>
       {columns ? (

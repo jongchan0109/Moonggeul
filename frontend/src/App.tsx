@@ -1,5 +1,11 @@
 import React from "react";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import {
+  BrowserRouter,
+  Route,
+  Routes,
+  useLocation,
+  matchPath,
+} from "react-router-dom";
 import "./App.css";
 import Navbar from "./components/Navbar";
 import MyPage from "./pages/MyPage";
@@ -15,10 +21,11 @@ import { Search } from "lucide-react";
 import ShortEssayWritingPage from "./pages/ShortEssayWritingPage";
 import NovelPage from "./pages/NovelPage";
 import ProtectedRoute from "./components/ProtectedRoute";
-import { matchPath } from "react-router-dom";
+import LongEssayReading from "./components/LongEssay/LongEssayReading";
+import NovelReading from "./components/Novel/NovelReading";
+import NovelCurrent from "./components/Novel/NovelReadingCurrent";
 import ScrollToTopButton from "./components/ScrollToTopButton";
 
-import LongEssayReading from "./components/LongEssay/LongEssayReading";
 const App = () => {
   const location = useLocation();
   const hideNavbarPaths = [
@@ -54,6 +61,12 @@ const App = () => {
             path="/short-essay/writing"
             element={<ShortEssayWritingPage />}
           />
+          <Route path="/novel/reading/:novelId" element={<NovelReading />} />
+          <Route
+            path="/long-essay/reading/:longEssayId"
+            element={<LongEssayReading />}
+          />
+          <Route path="/novel/current" element={<NovelCurrent />} />
         </Route>
       </Routes>
     </div>
