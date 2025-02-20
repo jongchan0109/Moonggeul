@@ -157,12 +157,11 @@ public class NovelServiceImpl implements NovelService {
 			workflow.put("accessToken", token);
 
 			map.put("workflow", workflow);
+			response = novelClient.createNovelCover(map);
 
 			Map<String, Object> data = (Map<String, Object>)response.get("data");
 			novel.writeNovelCover((String)data.get("imageUrl"));
 		}
-
-
 
 	}
 
