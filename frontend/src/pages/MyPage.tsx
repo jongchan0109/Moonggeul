@@ -171,7 +171,7 @@ const MyPage = () => {
     setIsDeleteModalOpen(true);
   };
 
-  // 회원 탈퇴 API 호출 후 로그인 페이지 이동
+  // 회원 탈퇴 API 호출 후 로그인 페이지 이동하기
   const handleDeleteAccount = async () => {
     try {
       const access_token = localStorage.getItem("access_token");
