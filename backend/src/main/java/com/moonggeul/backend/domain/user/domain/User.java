@@ -1,5 +1,9 @@
 package com.moonggeul.backend.domain.user.domain;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import com.moonggeul.backend.domain.user.domain.vo.UserInfoVo;
 import com.moonggeul.backend.global.database.BaseEntity;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
@@ -24,22 +28,67 @@ public class User extends BaseEntity {
 
     private String oauthId;
 
-    private String profilePath;
+    private String profileImgUrl;
+
+    private String biography;
 
     @Enumerated(EnumType.STRING)
     private final AccountRole accountRole = AccountRole.USER;
+
+    @OneToMany(mappedBy = "toUser", cascade = CascadeType.ALL)
+    private final List<Follow> followerList = new ArrayList<>();
+
+    @OneToMany(mappedBy = "fromUser", cascade = CascadeType.ALL)
+    private final List<Follow> followingList = new ArrayList<>();
 
     @Builder
     public User(
             String nickname,
             String oauthProvider,
             String oauthId,
-            String profilePath
+            String profileImgUrl
     ) {
         this.nickname = nickname;
         this.oauthProvider = oauthProvider;
         this.oauthId = oauthId;
-        this.profilePath = profilePath;
+        this.profileImgUrl = profileImgUrl;
     }
 
+    public UserInfoVo getUserInfo() {
+        return UserInfoVo.builder()
+            .userId(id)
+            .nickname(nickname)
+            .role(accountRole.getValue())
+            .oauthProvider(oauthProvider)
+            .oauthId(oauthId)
+            .profileImgUrl(profileImgUrl)
+            .biography(biography)
+            .followerCount(followerList.size())
+            .followingCount(followingList.size())
+            .createdAt(getCreatedAt())
+            .lastModifiedAt(getLastModifiedAt())
+            .build();
+    }
+
+    public void update(String nickname, String profileImgUrl, String biography) {
+        this.nickname = nickname;
+        this.profileImgUrl = profileImgUrl;
+        this.biography = biography;
+    }
+
+    public void addFollowingList(Follow follow) {
+        this.followingList.add(follow);
+    }
+
+    public void addFollowerList(Follow follow) {
+        this.followerList.add(follow);
+    }
+
+    public void removeFollowing(Follow follow) {
+        this.followingList.remove(follow);
+    }
+
+    public void removeFollower(Follow follow) {
+        this.followerList.remove(follow);
+    }
 }
