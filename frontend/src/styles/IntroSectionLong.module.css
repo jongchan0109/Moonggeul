@@ -1,0 +1,238 @@
+.groupChild {
+  position: absolute;
+  /* top: calc(50% - 336.5px);
+  left: calc(50% - 637px); */
+  border-radius: 10px;
+  width: 1273px;
+  height: 400px;
+  object-fit: cover;
+}
+
+.groupItem {
+  position: absolute;
+  top: 0px;
+  left: 1px;
+  border-radius: 10px;
+  background-color: rgba(0, 0, 0, 0.3);
+  width: 1273px;
+  height: 400px;
+}
+
+.rectangleParent {
+  position: absolute;
+  top: calc(50% - 370px);
+  left: calc(50% - 636.5px);
+  margin-top: 20px;
+  width: 1274px;
+  height: 400px;
+}
+
+.badge {
+  border-radius: 30px;
+  background-color: #d1fae5;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  color: #065f46;
+}
+
+.p {
+  margin: 0;
+}
+
+.btn {
+  margin-top: 10px !important;
+  background-color: #ffff !important;
+  color: #555 !important;
+  border-color: #777 !important;
+  opacity: 95%;
+}
+.div {
+  font-size: 36px; /* 메인 타이틀 강조 */
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.div1 {
+  font-size: 18px;
+  font-weight: 400;
+  color: #e5e7eb;
+  line-height: 1.5;
+}
+
+.parent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 16px;
+  font-size: 36px;
+  color: #fff;
+}
+
+/* 소개 칸 위치 - 사진을 기준으로 조정 */
+.frameParent {
+  position: absolute;
+  top: 25%; /* 위치 중앙보다 약간 아래 */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* 중앙 정렬 */
+  text-align: center;
+  gap: 18px; /* 적절한 간격 추가 */
+}
+
+/* // Card 내에 있는 제목 */
+.startABlog {
+  align-self: stretch;
+  position: relative;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* 카드 내에 있는 내용 */
+.anUiuxCaseContainer {
+  align-self: stretch;
+  position: relative;
+  font-size: 14px;
+  line-height: 20px;
+  color: #6b7280;
+}
+
+/* 카드 */
+.card8 {
+  width: 331px;
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.15);
+  border-radius: 24px;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 32px;
+  box-sizing: border-box;
+  gap: 12px;
+  transition: transform 0.3s ease-in-out, background-color 0.3s ease-in-out;
+}
+
+/* 카드 list */
+.card8Parent {
+  position: absolute;
+  top: 400px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center; /* 가운데 정렬 */
+  gap: 28px;
+  width: max-content;
+}
+
+.cardlarge3 {
+  width: 100%;
+  position: relative;
+  border-radius: 40px;
+  height: 740px;
+  text-align: center;
+  font-size: 12px;
+  font-family: Poppins;
+}
+
+- LongEssay.css
+/* src/styles/LongEssay.css */
+
+.article-card {
+  border: 1px solid #ddd;
+  padding: 16px;
+  margin: 16px 0;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.article-title {
+  margin: 0 0 8px 0;
+  font-size: 20px;
+  color: #333;
+}
+
+.article-keywords {
+  margin-bottom: 8px;
+}
+
+.article-content {
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.article-footer {
+  display: flex;
+  justify-content: flex-start; /* 왼쪽 정렬 */
+  font-size: 12px;
+  color: #777;
+}
+
+.article-likes {
+  margin-right: 16px; /* 공감과 댓글 사이 간격 */
+}
+
+.missionTitle {
+  font-size: 18px;
+  font-weight: bold;
+  color: #065f46;
+  text-shadow: 2px 2px 5px rgba(205, 235, 233, 0.5);
+  text-decoration: underline; /* 밑줄 추가 */
+  text-underline-offset: 4px; /* 밑줄과 글자 사이 거리 조정 */
+}
+
+/* 카드 hover 시 배경 색을 버튼 색상과 동일하게 변경 */
+.activeCard {
+  background-color: #d1fae5 !important;
+  color: #065f46 !important;
+  border-color: #777 !important;
+  border-radius: 20px;
+  opacity: 90%;
+  transition: background-color 0.3s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.activeCard:hover {
+  transform: translateY(-5px);
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.typing-effect {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  font-weight: bold;
+  font-size: 22px;
+  color: #f1c40f; /* 강조할 색상 */
+  border-right: 3px solid #f1c40f;
+  animation: typing 2s steps(30, end), blink 0.75s step-end infinite;
+}
+
+@keyframes blink {
+  from,
+  to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: #f1c40f;
+  }
+}

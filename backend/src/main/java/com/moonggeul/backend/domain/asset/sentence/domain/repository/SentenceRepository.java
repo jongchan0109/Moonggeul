@@ -1,0 +1,13 @@
+package com.moonggeul.backend.domain.asset.sentence.domain.repository;
+
+import com.moonggeul.backend.domain.asset.sentence.domain.Sentence;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+
+import java.util.Optional;
+
+public interface SentenceRepository extends JpaRepository<Sentence, Long> {
+
+	@Query(value = "SELECT * FROM sentences ORDER BY RAND() LIMIT 1", nativeQuery = true)
+	Optional<Sentence> findRandomSentence();
+}

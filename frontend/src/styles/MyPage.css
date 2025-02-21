@@ -1,0 +1,86 @@
+.my-page {
+  padding: 40px;
+  margin: 0 auto;
+  font-family: "Arial", sans-serif;
+  background-color: #faf6ed; /* 배경색 */
+}
+
+.user-information {
+  padding: 0px 50px;
+}
+
+.page-title {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.error {
+  color: red;
+  font-size: 16px;
+  margin-bottom: 20px; /* 에러 메시지는 상단에 표시 */
+}
+
+.profile-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex: 1 0 0;
+  align-self: stretch;
+  margin-left: 16px;
+}
+
+.profile-image {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin-top: 5px;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.nickname {
+  font-size: 18px;
+  font-weight: bold;
+  text-align: left;
+}
+
+.follow-stats {
+  display: flex;
+  gap: 15px;
+}
+
+.follow-stats span {
+  font-size: 14px;
+}
+
+.biography-section {
+  text-align: left;
+  margin-left: 16px;
+}
+
+.biography-section h3 {
+  font-size: 18px;
+}
+
+.biography-section p {
+  margin-top: 10px;
+}
+
+.button-container {
+  display: flex;
+  justify-content: flex-end; /* 버튼을 오른쪽 정렬 */
+}
+
+.edit-button {
+  margin-top: 20px; /* 버튼과 위 요소 간격 */
+  padding: 10px 20px;
+
+  background-color: #f4f4f4;
+  border: none;
+  font-weight: bold;
+}

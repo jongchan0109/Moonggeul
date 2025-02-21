@@ -1,0 +1,41 @@
+.essay-list-container {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.essay-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.essay-item {
+  padding: 16px;
+  border-bottom: 1px solid #ddd;
+}
+
+.essay-title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #333;
+}
+
+.essay-content {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+  margin-top: 5px;
+}
+
+.essay-keywords {
+  margin-top: 8px;
+}
+
+.essay-footer {
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+  color: #999;
+  margin-top: 10px;
+}
