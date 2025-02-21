@@ -34,18 +34,20 @@ const ShortEssayContent: React.FC<ShortEssayContentProps> = ({
   return (
     <div style={{ marginTop: "10px", width: "100%" }}>
       {/* 키워드 표시 */}
-      {currentKeywords.length > 0 && (
+      {keywords.length > 0 && (
         <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap" }}>
-          {currentKeywords.slice(0, 3).map((tag, index) => (
+          {keywords.slice(0, 3).map((tag, index) => (
             <Chip
               key={index}
               label={`# ${tag}`}
               variant="outlined"
               onClick={() => handleKeywordClick(tag)} // 클릭 이벤트
               sx={{
-                backgroundColor: keywords.includes(tag) ? "#e0e0e0" : "#fff",
+                backgroundColor: currentKeywords.includes(tag)
+                  ? "#e0e0e0"
+                  : "#fff",
                 color: "#333",
-                fontWeight: keywords.includes(tag) ? "bold" : "normal",
+                fontWeight: currentKeywords.includes(tag) ? "bold" : "normal",
                 cursor: "pointer", // 마우스 포인터 표시
               }}
             />
