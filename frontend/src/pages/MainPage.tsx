@@ -18,6 +18,7 @@ import "../styles/MainPage.css";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import IntroNovel from "../components/Novel/IntroNovel";
+import { Link } from "react-router-dom";
 
 // assets 폴더의 파일들
 import banner1 from "../assets/banners/banner1.jpg";
@@ -248,9 +249,20 @@ const MainPage: React.FC = () => {
                     },
                   }}
                 >
-                  <Typography variant="body1" sx={{ fontWeight: "bold" }}>
-                    {banner.section} 참여하기
-                  </Typography>
+                  <Link
+                    to={
+                      banner.section === "단필"
+                        ? "/short-essay/writing"
+                        : banner.section === "장필"
+                        ? "/long-essay/writing"
+                        : "/novel/current"
+                    }
+                    style={{ textDecoration: "none", color: "inherit" }}
+                  >
+                    <Typography variant="body1" sx={{ fontWeight: "bold" }}>
+                      {banner.section} 참여하기
+                    </Typography>
+                  </Link>
                 </Box>
                 {/* 큰 글씨 */}
                 <Typography variant="h4" sx={{ fontWeight: "bold" }}>
