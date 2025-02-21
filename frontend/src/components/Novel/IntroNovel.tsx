@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Button, Avatar, Typography, Box, Container } from "@mui/material";
-
+import { Link } from "react-router-dom";
 import "../../styles/Novel/IntroNovel.css";
 import moonggeul from "../../assets/moonggeul.png";
 
@@ -73,9 +73,11 @@ const IntroNovel: React.FC = () => {
           <br />
           쉽게 참여하고, 빠른 완성을 경험해보세요.
         </Typography>
+        <Link to="/novel/current">
         <Button variant="outlined" className="intro-novel-button">
           연필 참여하기 →
         </Button>
+        </Link>
       </Box>
     </Container>
   );

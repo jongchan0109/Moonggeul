@@ -1,132 +1,109 @@
-# Mongeul: 함께 만드는 글, 함께 읽는 글
+<img src="https://velog.velcdn.com/images/jongchan/post/11c52c99-f5cb-4aef-b50e-d53fbde4aa3c/image.png" width="200" />
 
-## ✨ 프로젝트 개요
-**Mongeul**는 실시간 릴레이 소설, 투표 기반 스토리 발전, 일일 백일장 등 다양한 글쓰기와 독서 활동을 즐길 수 있는 플랫폼입니다. 사용자는 AI의 도움을 받아 글을 작성하고, 다른 사람들과 함께 이야기를 만들어나갈 수 있습니다.
+# Moonggeul: 함께 만드는 글, 함께 읽는 글!
+
+
+
+## ✨ 프로젝트 목표 및 비전
+### 🚨 문제 상황
+**1. 글쓰기에 대한 심리적 장벽**
+많은 사람들이 글쓰기를 시작하려 할 때, 주제를 정하는 어려움이나 무엇을 써야 할지 모르는 막막함을 겪습니다. 이 문제는 나이와 관계없이 모든 연령대에서 공통적으로 발생하는 문제입니다. 결과적으로 글쓰기를 시작하는 데 있어 심리적 장벽이 크게 작용합니다.
+
+**2. 긴 글쓰기에 대한 부담**
+현재 존재하는 글쓰기 플랫폼은 대부분 긴 글쓰기를 중심으로 설계되어 있어, 초보자나 간단한 글쓰기를 원하는 사람들에게 진입 장벽을 높입니다. 이로 인해 많은 사람들이 글쓰기에 대해 거부감을 느끼고, 그로 인해 지속적인 글쓰기 참여가 어려워집니다.
+
+**3. 글쓰기 재미의 부족**
+글쓰기의 창작 과정에서의 재미와 몰입을 제공하는 요소가 부족한 기존의 글쓰기 플랫폼에서는 사용자가 지속적으로 참여하기 어려운 상황입니다. 또한, 창작을 즐기는 대신 평가와 압박을 더 많이 느끼게 되며, 창작의 즐거움이 줄어듭니다.
+
+**4. SNS와의 차별화 필요**
+SNS에서는 짧은 콘텐츠가 주를 이루지만, 창작 과정에서의 성취감이나 몰입을 제공하는 데 한계가 있습니다. 사람들은 짧은 콘텐츠 소비에 익숙하지만, 창작에 대한 몰입감을 제공할 수 있는 플랫폼은 부족한 상황입니다.
+
+
+### ⭐️ 목표
+**1. 글쓰기 진입 장벽 낮추기**
+사용자들이 글쓰기를 시작할 때 느끼는 주제 선정의 어려움과 막막함을 해소하기 위해, 간단한 주제 추천 시스템과 자유롭게 글을 시작할 수 있는 공간을 제공하여, 글쓰기에 대한 심리적 장벽을 낮추는 것을 목표로 합니다.
+
+**2. 간단한 글쓰기를 통한 글쓰기 습관 형성**
+긴 글을 쓰는 것에 대한 부담감을 줄이기 위해, 사용자가 짧은 글을 쉽게 작성하고 공유할 수 있는 환경을 제공합니다. 이를 통해 사용자들이 작은 글쓰기부터 시작하고, 점차 글쓰기에 대한 자신감과 습관을 형성할 수 있도록 돕습니다.
+
+**3. 창작의 재미와 몰입 제공**
+글쓰기가 단순히 결과물을 만드는 과정이 아닌, 창작의 즐거움과 몰입을 제공할 수 있는 기능을 추가합니다. 사용자가 글을 쓰는 동안 실시간 피드백을 받을 수 있는 시스템을 통해, 사용자가 창작에 더 몰입할 수 있도록 유도합니다.
+
+**4. SNS와 차별화된 창작 플랫폼 구축**
+기존의 SNS와는 차별화된 글쓰기 플랫폼을 구축하여, 사용자가 짧은 콘텐츠 소비가 아닌, 창작과 공유를 중심으로 참여할 수 있도록 유도합니다. 이를 통해 사용자가 자신의 창작물을 자랑스럽게 느끼며, 지속적으로 글쓰기에 참여하게 합니다.
+
+---
 
 ## 🎯 주요 기능
 
 ### 1️⃣ 릴레이 소설 공간
-- **실시간 참여**: 선착순으로 사용자들이 이어 쓴 소설을 실시간으로 창작하고 공유.
+실시간 참여와 상호작용: 사용자는 실시간으로 서로 협력하여 소설을 작성할 수 있는 공간을 제공합니다. 이 기능은 사용자들이 각자의 아이디어와 스타일을 반영해 공동 작업을 통해 소설을 이어 나갈 수 있게 해줍니다. 작성된 내용에 대해 다른 사용자들이 실시간으로 리뷰를 달거나 피드백을 제공할 수 있어, 창작 과정에서의 상호작용이 활발하게 이루어집니다. 이를 통해 사용자는 글쓰기에 대한 두려움을 줄이고, 창작의 재미를 느낄 수 있습니다.
 
 ### 2️⃣ 투표 기반 릴레이 소설
-- **카테고리 및 투표 시스템**: 작성된 글 중 가장 많은 투표를 받은 글이 다음날의 스토리로 이어짐.
+사용자 투표로 결정되는 이야기 전개: 작성된 글 중에서 사용자들이 투표를 통해 가장 선호하는 내용을 선정합니다. 그 후, 가장 많은 투표를 받은 글이 소설의 다음 부분으로 추가되는 방식입니다. 이는 독자와 작성자가 함께 참여하는 참여형 콘텐츠로, 독자는 소설의 진행 과정에 직접 영향을 미칠 수 있습니다. 이 기능은 소설의 흐름에 더 많은 관심을 유도하고, 사용자들 간의 커뮤니케이션을 활발히 만듭니다.
 
-### 3️⃣ 일일 백일장
-- **숏폼 기반 글쓰기**: 매일 제공되는 새로운 주제를 활용해 짧은 글 작성 및 공유.
+### 3️⃣ 키워드 기반 짧은 글쓰기
+정해진 키워드를 통해 창의력 발산: 사용자는 4시간마다 제공되는 3개의 키워드를 기반으로 짧은 글을 작성할 수 있습니다. 각 키워드는 주어진 주제에 맞는 글을 쓸 수 있도록 돕는 창작의 힌트가 되며, 이를 잘 반영했는지 시스템에서 확인할 수 있는 기능이 제공됩니다. 사용자는 주어진 시간 안에 글을 작성하고, 자신의 글이 어떻게 반영되었는지를 평가받을 수 있습니다. 이 기능은 글쓰기의 부담을 줄여주고, 짧고 간결한 창작물을 통해 꾸준한 글쓰기 습관을 기를 수 있게 도와줍니다.
 
-### 4️⃣ 개인 원고지
-- **롱폼 글 작성**: AI의 도움을 받아 자유롭게 글을 작성할 수 있는 공간 제공.
+### 4️⃣ 미션 기반 긴 글쓰기
+AI 기반 미션 수행을 통한 긴 글 작성: 이 기능은 사용자가 AI가 제공하는 미션을 해결하며 긴 글을 작성하는 방식입니다. 미션은 특정한 주제나 스타일을 요구하며, 사용자는 그에 맞는 긴 글을 작성하면서 점차적인 글쓰기 능력을 향상시킬 수 있습니다.
 
-### 5️⃣ 독서 토의 및 토론 공간
-- **AI 요약 서비스**: 스캔한 텍스트를 기반으로 토론하고 주요 내용을 요약.
 
 ---
 
-## 🏗️ 프로젝트 구조
 
-```plaintext
-📂 Mongeul
-├── 📁 frontend/               # 프론트엔드: React 기반 UI 코드
-│   ├── 📁 public/             # 정적 파일
-│   ├── 📁 src/                # React 컴포넌트와 페이지
-│   │   ├ 📁 components/.      # 재사용 가능한 UI 컴포넌트
-│   │   ├ 📁 assets/           # 이미지, 폰트, 동영상 등 정적 리소스
-│   │   ├ 📁 hooks/            # 커스텀 훅 및 React 훅
-│   │   ├ 📁 pages/            # 개별 페이지 단위 컴포넌트
-│   │   ├ 📁 constants/        # 전역 상수
-│   │   ├ 📁 styles/           # 전역 또는 페이지별 스타일 파일(css)
-│   │   ├ 📁 utils/            # 유틸리티
-│   │   ├ App.js
-│   │   └ index.js
-│   ├── .gitignore
-│.  ├── README.md              # 프로젝트 설명 및 실행 가이드
-│   └── package.json           # 프론트엔드 의존성 및 스크립트.  
-│
-├── 📁 backend/                # 백엔드: Spring Boot 기반 API 서버
-│   ├── 📁 src/                # 백엔드 소스 코드
-│   ├── 📁 resources/          # 설정 파일 (application.yml 등)
-│   └── build.gradle           # 백엔드 빌드 설정
-│
-├── 📁 database/               # 데이터베이스 관련 파일
-│   ├── init.sql               # 초기 스키마 및 데이터
-│   └── README.md              # DB 구조 설명
-│
-├── 📁 infra/                  # 인프라 설정 파일
-│   ├── Dockerfile             # Docker 이미지 빌드 파일
-│   ├── docker-compose.yml     # 로컬 환경 구성 파일
-│   └── deploy/                # AWS EC2 배포 스크립트
-│
-└── README.md                  # 프로젝트 설명
-```
-
----
-
-## 🚀 시작하기
-
-
-### 1️⃣ **백엔드 실행**
-1. `backend` 디렉토리로 이동:
-   ```bash
-   cd backend
-   ```
-2. 의존성 설치 및 서버 실행:
-   ```bash
-   ./gradlew bootRun
-   ```
-
-### 2️⃣ **프론트엔드 실행**
-1. `frontend` 디렉토리로 이동:
-   ```bash
-   cd ../frontend
-   ```
-2. 의존성 설치:
-   ```bash
-   npm install
-   ```
-3. 개발 서버 실행:
-   ```bash
-   npm start
-   ```
-
-### 3️⃣ **브라우저에서 확인**
-- 프론트엔드 실행 후 브라우저에서 아래 주소를 열어 확인:
-  👉 **http://localhost:3000**
-
----
-
-## 🛠️ 로컬 실행 환경
-
-### 필수 사항
-- **Node.js**: 18 이상
-- **Java**: 21 이상
-
-### 권장 브라우저
-- Google Chrome 최신 버전
-- Microsoft Edge 최신 버전
-
----
 
 ## 📌 기술 스택
 
-### **Frontend**
-- React, JavaScript, HTML5, Tailwind CSS
 
-### **Backend**
-- Java 21, Spring Boot 3.3.7, Spring Data JPA
-- Grafana, Prometheus
+<div align="center">
+  
+  # 📚 STACKS
+  
+  ## 🔹 Languages
+  <img src="https://img.shields.io/badge/java-007396?style=for-the-badge&logo=java&logoColor=white"> 
+  <img src="https://img.shields.io/badge/python-3776AB?style=for-the-badge&logo=python&logoColor=white"> 
+  
+  ## 🌐 Frontend
+  <img src="https://img.shields.io/badge/html5-E34F26?style=for-the-badge&logo=html5&logoColor=white"> 
+  <img src="https://img.shields.io/badge/css-1572B6?style=for-the-badge&logo=css3&logoColor=white"> 
+  <img src="https://img.shields.io/badge/javascript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black"> 
 
-### **Database**
-- MySQL, Redis
+  ## 🛠 Backend & Frameworks
+  <img src="https://img.shields.io/badge/spring-6DB33F?style=for-the-badge&logo=spring&logoColor=white"> 
+  <img src="https://img.shields.io/badge/flask-000000?style=for-the-badge&logo=flask&logoColor=white">
+  <img src="https://img.shields.io/badge/node.js-339933?style=for-the-badge&logo=Node.js&logoColor=white">
+  
+  ## 🗄 Databases
+  <img src="https://img.shields.io/badge/mysql-4479A1?style=for-the-badge&logo=mysql&logoColor=white"> 
+  
+  <img src = "https://img.shields.io/badge/redis-DC382D?style=for-the-badge&logo=redis&logoColor=white">
 
-### **Infra**
-- Ubuntu 24.04, Docker, AWS EC2
+  ## 🎨 UI Frameworks
+  <img src="https://img.shields.io/badge/react-61DAFB?style=for-the-badge&logo=react&logoColor=black"> 
+
+  ## ☁ DevOps & Tools
+  <img src="https://img.shields.io/badge/linux-FCC624?style=for-the-badge&logo=linux&logoColor=black"> 
+  <img src="https://img.shields.io/badge/amazonaws-232F3E?style=for-the-badge&logo=amazonaws&logoColor=white"> 
+
+  ## 🔗 Version Control & Others
+  <img src="https://img.shields.io/badge/git-F05032?style=for-the-badge&logo=git&logoColor=white">
+
+</div>
+
+
 
 ---
 
-## 📆 개발 일정 및 목업
-- **목업**: https://www.figma.com/design/jdETmgyjGSXUpMzxKxLRhU/자율?node-id=3-2&t=AysjwK27P0sfxejJ-1
-- **기능 명세서**: https://burly-pirate-cc2.notion.site/2e00e217a012429baab265d05a50175f
----
+## 💿 ERD
+
+![](https://velog.velcdn.com/images/jongchan/post/f5652c17-78f9-4755-862a-745e960e3ab8/image.png)
+
+
+## 🏠 시스템 아키텍처
+![](https://velog.velcdn.com/images/jongchan/post/4e92587e-d94d-4715-8cb7-6029ca75d459/image.png)
+
+
 
 ## 🧑‍💻 팀 구성
 - **PM & Tech Lead**: 김다현
