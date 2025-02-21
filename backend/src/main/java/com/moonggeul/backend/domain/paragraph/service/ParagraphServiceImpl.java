@@ -185,7 +185,7 @@ public class ParagraphServiceImpl implements ParagraphService {
 		return paragraphs.map((paragraph) -> createResponse(paragraph, currentUser));
 	}
 
-	// @Scheduled(cron = "0 5,15,25,35,45,55 * * * *")
+	@Scheduled(cron = "0 5,15,25,35,45,55 * * * *")
 	public void timeout() {
 
 		List<Paragraph> paragraphs = paragraphRepository.findTopParagraphByLikesNotEnded();
@@ -218,7 +218,7 @@ public class ParagraphServiceImpl implements ParagraphService {
 		paragraphRepository.updateAllParagraphsToClosed();
 	}
 
-	// @Scheduled(cron = "0 0,10,20,40,50 * * * *")
+	@Scheduled(cron = "0 0,10,20,40,50 * * * *")
 	public void adapt() {
 
 		List<Paragraph> paragraphs = paragraphRepository.findTopParagraphByLikesNotEnded();
