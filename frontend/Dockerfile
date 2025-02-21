@@ -30,6 +30,8 @@ COPY nginx-front.conf /etc/nginx/nginx.conf
 # React 빌드 산출물 복사
 COPY --from=builder /app/build /usr/share/nginx/html
 
+RUN chmod 644 /usr/share/nginx/html/favicon.ico
+
 # 실행 포트
 EXPOSE 80
 
